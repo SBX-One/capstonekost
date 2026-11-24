@@ -1,119 +1,164 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 
-// Controller Imports
+// Authentication
 use App\Http\Controllers\Api\V1\Auth\AuthController;
-use App\Http\Controllers\Api\V1\Admin\Room\RoomController as AdminRoomController;
-use App\Http\Controllers\Api\V1\Tenant\Room\RoomController as TenantRoomController;
+
+// Meta
 use App\Http\Controllers\Api\V1\Meta\RoomsMetaController;
-use App\Http\Controllers\Api\V1\Tenant\Booking\BookingController as TenantBookingController;
+
+// Admin Controllers
+use App\Http\Controllers\Api\V1\Admin\Room\RoomController as AdminRoomController;
 use App\Http\Controllers\Api\V1\Admin\Booking\BookingController as AdminBookingController;
 use App\Http\Controllers\Api\V1\Admin\Dashboard\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Api\V1\Tenant\Dashboard\DashboardController as TenantDashboardController;
-use App\Http\Controllers\Api\V1\Tenant\Payment\PaymentController as TenantPaymentController;
 use App\Http\Controllers\Api\V1\Admin\Payment\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Api\V1\Admin\Facility\FacilityController;
-use App\Http\Controllers\Api\V1\Tenant\Issue\IssueController as TenantIssueController;
 use App\Http\Controllers\Api\V1\Admin\Issue\IssueController as AdminIssueController;
 
-Route::post('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/refresh', [AuthController::class, 'refresh'])->name('refresh');
+// Tenant Controllers
+use App\Http\Controllers\Api\V1\Tenant\Room\RoomController as TenantRoomController;
+use App\Http\Controllers\Api\V1\Tenant\Booking\BookingController as TenantBookingController;
+use App\Http\Controllers\Api\V1\Tenant\Dashboard\DashboardController as TenantDashboardController;
+use App\Http\Controllers\Api\V1\Tenant\Payment\PaymentController as TenantPaymentController;
+use App\Http\Controllers\Api\V1\Tenant\Issue\IssueController as TenantIssueController;
 
-Route::get('/rooms/meta', [RoomsMetaController::class, 'meta'])->name('meta');
 
-Route::prefix('/tenant')
-    ->name('tenant.')->group(function () {
-    Route::get('/rooms', [TenantRoomController::class, 'index'])->name('index');
-    Route::get('/rooms/{id}', [TenantRoomController::class, 'show'])->name('show');
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
+
+// Authentication
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/refresh', [AuthController::class, 'refresh']);
+
+// Metadata
+Route::get('/rooms/meta', [RoomsMetaController::class, 'meta']);
+
+// Public Rooms
+Route::prefix('tenant/rooms')->controller(TenantRoomController::class)->group(function () {
+    Route::get('/', 'index');
+    Route::get('/{id}', 'show');
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('auth:api')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::prefix('/admin')
-        ->middleware('role:admin')
-        ->name('admin.')->group(function () {
-            // =-=-=-=-=-=-=-=-= ROOMS =-=-=-=-=-=-=-=-=
-            Route::post('/create', [AdminRoomController::class, 'create'])->name('create');
-            Route::get('/rooms', [AdminRoomController::class, 'index'])->name('index');
-            Route::get('/rooms/export', [AdminRoomController::class, 'export']);
-            Route::get('/rooms/{id}', [AdminRoomController::class, 'show'])->name('show');
-            Route::patch('/update/{id}', [AdminRoomController::class, 'update'])->name('update');
-            Route::delete('/delete', [AdminRoomController::class, 'delete'])->name('delete');
+    Route::post('/logout', [AuthController::class, 'logout']);
 
-            Route::prefix('/rooms')
-                ->name('rooms.')->group(function () {
-                    // =-=-=-=-=-=-=-=-= ROOMS =-=-=-=-=-=-=-=-=
-                    Route::get('/', [AdminRoomController::class, 'index'])->name('index');
-                    Route::get('/detail/{id}', [AdminRoomController::class, 'detail'])->name('detail');
-                    Route::get('/{id}', [AdminRoomController::class, 'show'])->name('show');
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Routes
+    |--------------------------------------------------------------------------
+    */
 
-                    // =-=-=-=-=-=-=-=-= BOOKINGS =-=-=-=-=-=-=-=-=
-                    Route::post('/bookings/reject', [AdminBookingController::class, 'reject'])->name('reject');
-                    Route::post('/bookings/approve', [AdminBookingController::class, 'approve'])->name('approve');
+    Route::prefix('admin')->middleware('role:admin')
+        ->group(function () {
 
-                    // =-=-=-=-=-=-=-=-= FACILITY =-=-=-=-=-=-=-=-=
-                    Route::post('/facilities/add', [FacilityController::class, 'add']);
+            // Dashboard
+            Route::get('/dashboard', [AdminDashboardController::class, 'index']);
+
+            // Rooms
+            Route::prefix('rooms')->controller(AdminRoomController::class)
+                ->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::post('/', 'create')->name('store');
+                    Route::get('/export', 'export')->name('export');
+                    Route::get('/{id}', 'show')->name('show');
+                    Route::get('/{id}/detail', 'detail')->name('detail');
+                    Route::patch('/{id}', 'update')->name('update');
+                    Route::delete('/', 'delete')->name('destroy');
                 });
 
-            Route::prefix('/bookings')
-                ->name('bookings.')->group(function () {
-                    // =-=-=-=-=-=-=-=-= BOOKINGS =-=-=-=-=-=-=-=-=
-                    Route::get('/', [AdminBookingController::class, 'index'])->name('index');
-                    Route::get('/detail', [AdminBookingController::class, 'show'])->name('show');
-                    Route::get('/export', [AdminBookingController::class, 'export']);
-                });
-            
-            Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+            // Room Facilities
+            Route::post('/rooms/facilities', [FacilityController::class, 'add']);
 
-            // =-=-=-=-=-=-=-=-= PAYMENTS =-=-=-=-=-=-=-=-=
-            Route::prefix('/payments')
-                ->name('payments.')->group(function () {
-                    Route::get('/', [AdminPaymentController::class, 'showList'])->name('list');
-                    Route::get('/detail', [AdminPaymentController::class, 'showDetail'])->name('list');
-                    Route::get('/record', [AdminPaymentController::class, 'listBookings']);
-                    Route::post('/record', [AdminPaymentController::class, 'recordPayment']);
-                    Route::get('/export', [AdminPaymentController::class, 'export']);
+            // Bookings
+            Route::prefix('bookings')->controller(AdminBookingController::class)
+                ->group(function () {
+                    Route::get('/', 'index');
+                    Route::get('/detail', 'show');
+                    Route::get('/export', 'export');
+                    Route::post('/approve', 'approve');
+                    Route::post('/reject', 'reject');
                 });
 
-            // =-=-=-=-=-=-=-=-= ISSUES =-=-=-=-=-=-=-=-=
-            Route::prefix('/issues')
-                ->name('payments.')->group(function () {
-                    Route::get('/', [AdminIssueController::class, 'showList']);
-                    Route::get('/detail', [AdminIssueController::class, 'showDetail']);
-                    Route::post('/handle', [AdminIssueController::class, 'issueHandle']);
-                    Route::patch('/resolve', [AdminIssueController::class, 'issueResolve']);
-                });
-    });
-
-    Route::prefix('/tenant')
-        ->middleware('role:tenant')
-        ->name('tenant.')->group(function () {
-            Route::get('/bookings', [TenantBookingController::class, 'index'])->name('index');
-            Route::get('/rooms/book/detail', [TenantBookingController::class, 'detail'])->name('detail');
-            Route::get('/rooms/book/{id}', [TenantBookingController::class, 'show'])->name('show');
-            Route::post('/rooms/book/{id}', [TenantBookingController::class, 'book'])->name('book');
-            Route::post('/rooms/book/cancel/{id}', [TenantBookingController::class, 'cancel'])->name('cancel');
-            Route::get('/dashboard', [TenantDashboardController::class, 'index'])->name('dashboard');
-
-            // =-=-=-=-=-=-=-=-= PAYMENTS =-=-=-=-=-=-=-=-=
-            Route::prefix('/payments')
-                ->name('payments.')->group(function () {
-                    Route::get('/', [TenantPaymentController::class, 'showList'])->name('list');
-                    Route::get('/detail', [TenantPaymentController::class, 'showDetail']);
-                    Route::get('/current/{id}', [TenantPaymentController::class, 'showCurrentPayment'])->name('list');
-                    Route::patch('/confirm', [TenantPaymentController::class, 'confirmPlan']);
+            // Payments
+            Route::prefix('payments')->controller(AdminPaymentController::class)
+                ->group(function () {
+                    Route::get('/', 'showList');
+                    Route::get('/detail', 'showDetail');
+                    Route::get('/records', 'listBookings');
+                    Route::post('/records', 'recordPayment');
+                    Route::get('/export', 'export');
                 });
 
-            // =-=-=-=-=-=-=-=-= ISSUES =-=-=-=-=-=-=-=-=
-            Route::prefix('/issues')
-                ->name('issues.')->group(function () {
-                    Route::get('/', [TenantIssueController::class, 'showList']);
-                    Route::get('/detail', [TenantIssueController::class, 'showDetail']);
-                    Route::get('/form', [TenantIssueController::class, 'fetchActiveRooms']);
-                    Route::post('/', [TenantIssueController::class, 'issueReport']);
+            // Issues
+            Route::prefix('issues')->controller(AdminIssueController::class)
+                ->group(function () {
+                    Route::get('/', 'showList');
+                    Route::get('/detail', 'showDetail');
+                    Route::post('/handle', 'issueHandle');
+                    Route::patch('/resolve', 'issueResolve');
                 });
         });
-}); 
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Tenant Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::prefix('tenant')->middleware('role:tenant')
+        ->group(function () {
+
+            // Dashboard
+            Route::get('/dashboard', [TenantDashboardController::class, 'index']);
+
+            // Bookings
+            Route::prefix('bookings')->controller(TenantBookingController::class)
+                ->group(function () {
+                    Route::get('/', 'index');
+                });
+
+            // Room Booking
+            Route::prefix('rooms/book')->controller(TenantBookingController::class)
+                ->group(function () {
+                    Route::get('/detail', 'detail');
+                    Route::get('/{id}', 'show');
+                    Route::post('/{id}', 'book');
+                    Route::post('/cancel/{id}', 'cancel');
+                });
+
+
+            // Payments
+            Route::prefix('payments')->controller(TenantPaymentController::class)
+                ->group(function () {
+                    Route::get('/', 'showList');
+                    Route::get('/detail', 'showDetail');
+                    Route::get('/current/{id}', 'showCurrentPayment');
+                    Route::patch('/confirm', 'confirmPlan');
+                });
+
+
+            // Issues
+            Route::prefix('issues')->controller(TenantIssueController::class)
+                ->group(function () {
+                    Route::get('/', 'showList');
+                    Route::get('/detail', 'showDetail');
+                    Route::get('/form', 'fetchActiveRooms');
+                    Route::post('/', 'issueReport');
+                });
+        });
+});
