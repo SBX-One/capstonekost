@@ -19,6 +19,8 @@ class IssueShowDetailResource extends JsonResource
             'issues_information' => [
                 'location' => $this->resource['location_name'],
                 'created_at' => $this->resource['created_at'],
+                'in_progress_at' => $this->resource['response'] ? $this->resource['response']->created_at : null,
+                'resolved_at' => $this->resource['status'] == 'resolved' ? $this->resource['response']->updated_at : null,
                 'description' => $this->resource['description'],
                 'status' => $this->resource['status'],
                 'image_paths' => $this->resource['imagePaths']->map(fn ($image) => [
@@ -35,7 +37,7 @@ class IssueShowDetailResource extends JsonResource
                         'id' => $image->id,
                         'image_path' => $image->image_path,
                         'sort_order' => $image->sort_order
-                    ])
+                    ]),
                 ]
                 : null,
         ];

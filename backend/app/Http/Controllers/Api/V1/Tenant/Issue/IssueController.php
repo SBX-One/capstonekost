@@ -123,7 +123,7 @@ class IssueController extends Controller
             ->select('id', 'location_name', 'created_at', 'description', 'status')
             ->with([
                 'imagePaths' => fn ($q) => $q->select('id', 'issue_id', 'image_path', 'sort_order'),
-                'response' => fn ($q) => $q->select('id', 'issue_id', 'response'),
+                'response' => fn ($q) => $q->select('id', 'issue_id', 'response', 'created_at', 'updated_at'),
                 'response.imagePaths' => fn ($q) => $q->select('id', 'response_id', 'image_path', 'sort_order')
             ])
             ->where('user_id', $userId)

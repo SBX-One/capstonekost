@@ -56,7 +56,7 @@ class IssueController extends Controller
             ->with([
                 'user' => fn ($q) => $q->select('id', 'name', 'email', 'phone'),
                 'imagePaths' => fn ($q) => $q->select('id', 'issue_id', 'image_path', 'sort_order'),
-                'response' => fn ($q) => $q->select('id', 'issue_id', 'response'),
+                'response' => fn ($q) => $q->select('id', 'issue_id', 'response', 'created_at', 'updated_at'),
                 'response.imagePaths' => fn ($q) => $q->select('id', 'response_id', 'image_path', 'sort_order')
             ])
             ->whereIn('id', $payload['id'])
