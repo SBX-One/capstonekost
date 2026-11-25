@@ -119,6 +119,12 @@ class RoomController extends Controller
                     );
                 }
             )
+            ->when(
+                isset($requestQuery['status']),
+                function ($query) use ($requestQuery) {
+                    $query->where('status', $requestQuery['status']);
+                }
+            )
             ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->paginate(9);
             
