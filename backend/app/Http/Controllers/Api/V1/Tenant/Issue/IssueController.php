@@ -37,6 +37,32 @@ class IssueController extends Controller
             ->where('status', 'active')
             ->get();
 
+        $additionalPlaces = [
+            'Hallway Floor 1',
+            'Hallway Floor 2',
+            'Hallway Floor 3',
+            'Shared Bathroom Floor 1',
+            'Shared Bathroom Floor 2',
+            'Shared Bathroom Floor 3',
+            'Shared Kitchen Floor 1',
+            'Shared Kitchen Floor 2',
+            'Shared Kitchen Floor 3',
+            'Parking',
+        ];
+
+        foreach ($additionalPlaces as $name) {
+            $rooms[] = (object) [
+                'id' => null,
+                'user_id' => $userId,
+                'room_id' => null,
+                'status' => 'active',
+                'room' => (object) [
+                    'id' => null,
+                    'name' => $name,
+                ],
+            ];
+        }
+
         return FetchActiveRoomsResource::collection($rooms);
     }
 

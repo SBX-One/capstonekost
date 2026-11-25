@@ -15,8 +15,8 @@ class FetchActiveRoomsResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->resource['room']->id,
-            'name' => $this->resource['room']->name
+            'id' => $this->resource->room->id, //? $this->resource->room->id : null,
+            'name' => $this->resource->room->name
         ];
     }
 }
