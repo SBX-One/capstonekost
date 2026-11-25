@@ -17,7 +17,8 @@ class PaymentListBookingsResource extends JsonResource
         return [
             'id' => $this->resource['id'],
             'name' => $this->resource->contact['name'],
-            'room' => $this->resource->room['name']
+            'room' => $this->resource->room['name'],
+            'remaining_balance' => $this->resource->roomBill['amount_left']
         ];
     }
 }

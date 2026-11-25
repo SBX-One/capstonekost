@@ -73,11 +73,12 @@ class PaymentController extends Controller
             ->with([
                 'room' => fn ($q) => $q->select('id', 'name', 'price'),
                 'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name'),
-                'roomBill' => fn ($q) => $q->select('id', 'booking_record_id', 'payment_plan')
+                'roomBill' => fn ($q) => $q->select('id', 'booking_record_id', 'payment_plan', 'amount_left')
             ])
             ->whereIn('status', ['approved', 'active', 'overdue'])
             ->whereHas('roomBill', function ($q) {
                 $q->whereIn('payment_plan', ['monthly', 'full']);
+                $q->where('amount_left', '>', 0);
             })
             ->get();
 
