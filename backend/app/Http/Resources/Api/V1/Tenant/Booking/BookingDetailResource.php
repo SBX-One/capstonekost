@@ -70,7 +70,7 @@ class BookingDetailResource extends JsonResource
                 ]
             ),
             'payment_overview' => $this->whenLoaded(
-                'roomBill',
+                'roomBill.paymentRecord',
                 fn ($bill) => [
                     'latest_payment' => $bill->paymentRecord->created_at,
                     'status' => $bill->status,
