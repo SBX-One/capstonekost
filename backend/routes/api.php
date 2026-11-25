@@ -98,7 +98,7 @@ Route::middleware('auth:api')->group(function () {
                 ->group(function () {
                     Route::get('/', 'showList');
                     Route::get('/detail', 'showDetail');
-                    Route::get('/records', 'listBookings');
+                    Route::get('/record', 'listBookings');
                     Route::post('/record', 'recordPayment');
                     Route::get('/export', 'export');
                 });
