@@ -26,8 +26,16 @@ class PaymentShowListRequest extends FormRequest
             'filter' => [
                 'nullable',
                 'string',
-                'in:unpaid,partial,overdue,paid'
+                'in:unpaid,partial,overdue,paid,cancelled'
             ]
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'filter.string' => 'The filter must be a string.',
+            'filter.in' => 'The selected filter is invalid. Allowed values are: unpaid, partial, overdue, paid, cancelled.',
         ];
     }
 }
