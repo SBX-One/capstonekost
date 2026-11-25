@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1\Admin\Booking;
 
+// Laravel Imports
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 // Model Imports
@@ -28,7 +28,24 @@ class BookingController extends Controller
 {
     public function index(BookingIndexRequest $request)
     {
-        $bookingData = BookingRecord::query()
+        $payload        = $request->validated();
+        
+        $bookingData    = BookingRecord::query()
+            ->select(
+                'id', 'room_id', 'user_id', 'move_in', 'move_out', 
+                'rental_duration', 'status', 'total', 'created_at'
+            )
+            ->with([
+                'room'      => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'contact'   => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'name', 'phone_number', 'email'
+                ),
+                'user'      => fn ($q) => $q->select(
+                    'id', 'name', 'email'
+                )
+            ])
             ->when($request->filled('search'), function ($query) use ($request) {
                 return $query->whereHas('room', function ($query) use ($request) {
                     $query->where(
@@ -39,19 +56,10 @@ class BookingController extends Controller
             ->when($request->filled('status'), function ($query) use ($request) {
                 return $query->where('status', $request->validated('status'));
             })
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total', 'created_at')
-            ->with([
-                'room' => fn ($q) => $q->select('id', 'name'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'phone_number', 'email'),
-                'user' => fn ($q) => $q->select('id', 'name', 'email')
-            ])
             ->orderByDesc('created_at')
             ->paginate(10);
         
-        return BookingIndexResource::collection($bookingData)
-            ->additional([
-                'message' => 'Booking records successfully retrieved'
-            ]);
+        return BookingIndexResource::collection($bookingData);
     }
 
     public function show(BookingShowDetailRequest $request)
