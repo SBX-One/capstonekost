@@ -81,7 +81,7 @@ Route::middleware('auth:api')->group(function () {
                 });
 
             // Room Facilities
-            Route::post('/rooms/facilities', [FacilityController::class, 'add']);
+            Route::post('/rooms/facilities/add', [FacilityController::class, 'add']);
 
             // Bookings
             Route::prefix('bookings')->controller(AdminBookingController::class)
