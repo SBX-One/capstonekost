@@ -71,13 +71,13 @@ Route::middleware('auth:api')->group(function () {
             // Rooms
             Route::prefix('rooms')->controller(AdminRoomController::class)
                 ->group(function () {
-                    Route::get('/', 'index')->name('index');
-                    Route::post('/', 'create')->name('store');
-                    Route::get('/export', 'export')->name('export');
-                    Route::get('/{id}', 'show')->name('show');
-                    Route::get('/{id}/detail', 'detail')->name('detail');
-                    Route::patch('/{id}', 'update')->name('update');
-                    Route::delete('/', 'delete')->name('destroy');
+                    Route::get('/', 'index');
+                    Route::post('/create', 'create');
+                    Route::get('/export', 'export');
+                    Route::get('/{id}', 'show');
+                    Route::get('/detail/{id}', 'detail');
+                    Route::patch('/update/{id}', 'update');
+                    Route::delete('/delete', 'delete');
                 });
 
             // Room Facilities
