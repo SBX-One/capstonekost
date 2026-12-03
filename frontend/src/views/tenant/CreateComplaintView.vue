@@ -103,10 +103,12 @@ const submitForm = async () => {
     const formData = new FormData();
 
     Object.entries(cleanData).forEach(([key, value]) => {
-        if (key !== 'images' && value !== null && value !== undefined && value !== '') {
+        if (key !== 'images' && key !== 'room_id' && value !== null && value !== undefined && value !== '') {
             formData.append(key, value);
         }
     });
+
+    formData.append('room_id', cleanData.room_id ?? '');
 
     cleanData.images.forEach((file, index) => {
         if (file) formData.append(`images[${index}]`, file);
