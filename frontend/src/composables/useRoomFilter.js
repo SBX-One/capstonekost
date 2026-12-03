@@ -1,111 +1,141 @@
 import { reactive, watch, toRefs } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { watchDebounced } from '@vueuse/core';
 import { sanitizeText } from '@/utils/sanitizers';
 
-export function useRoomFilter(onParamsChange) {
-    const route = useRoute()
-    const router = useRouter()
+const MANAGED_KEYS = ['search', 'room_type', 'floor', 'min_price', 'max_price', 'status', 'facilities'];
+const FILTER_WRITE_DEBOUNCE_MS = 400;
 
-    const parseFacilities = (val) => (Array.isArray(val) ? val : val ? [val] : [])
+const parseFacilities = val => (Array.isArray(val) ? val : val ? [val] : []);
+
+const normalizeQueryValue = value => {
+    if (Array.isArray(value)) return value[0] ?? '';
+    return value ?? '';
+};
+
+const stableQueryKey = query =>
+    Object.keys(query)
+        .sort()
+        .map(key => `${key}=${Array.isArray(query[key]) ? [...query[key]].sort().join(',') : query[key]}`)
+        .join('&');
+
+const isSameQuery = (a, b) => stableQueryKey(a) === stableQueryKey(b);
+
+export function useRoomFilter(onParamsChange) {
+    const route = useRoute();
+    const router = useRouter();
 
     const state = reactive({
-        search: route.query.search || '',
-        roomType: route.query.room_type || '',
-        floor: route.query.floor || '',
-        minPrice: route.query.min_price || '',
-        maxPrice: route.query.max_price || '',
-        status: route.query.status || '',
+        search: normalizeQueryValue(route.query.search),
+        roomType: normalizeQueryValue(route.query.room_type),
+        floor: normalizeQueryValue(route.query.floor),
+        minPrice: normalizeQueryValue(route.query.min_price),
+        maxPrice: normalizeQueryValue(route.query.max_price),
+        status: normalizeQueryValue(route.query.status),
         facilities: parseFacilities(route.query.facilities)
-    })
+    });
 
-    let isSyncing = false
+    const getCleanQuery = () => ({
+        search: state.search.trim() ? sanitizeText(state.search) : undefined,
+        room_type: state.roomType || undefined,
+        floor: state.floor || undefined,
+        min_price: state.minPrice || undefined,
+        max_price: state.maxPrice || undefined,
+        status: state.status || undefined,
+        facilities: state.facilities.length > 0 ? [...state.facilities] : undefined
+    });
 
-    const getCleanQuery = () => {
-        const payload = {
-            search: state.search.trim() ? sanitizeText(state.search) : undefined,
-            room_type: state.roomType || undefined,
-            floor: state.floor || undefined,
-            min_price: state.minPrice || undefined,
-            max_price: state.maxPrice || undefined,
-            status: state.status || undefined,
-            facilities: state.facilities.length > 0 ? [...state.facilities] : undefined
-        }
-        return Object.fromEntries(Object.entries(payload).filter(([_, value]) => value !== undefined && value !== ''))
-    }
+    const buildNextQuery = () => {
+        const currentQuery = router.currentRoute.value.query;
+        const nextQuery = {};
 
-    watch(
-        () => [state.roomType, state.floor, state.minPrice, state.maxPrice, state.status, state.facilities],
-        async () => {
-            if (isSyncing) return
+        Object.keys(currentQuery).forEach(key => {
+            if (!MANAGED_KEYS.includes(key) && key !== 'page') nextQuery[key] = currentQuery[key];
+        });
 
-            const currentUrlQuery = router.currentRoute.value.query
-            const newQuery = { ...currentUrlQuery, ...getCleanQuery() }
+        const cleanParams = getCleanQuery();
+        MANAGED_KEYS.forEach(key => {
+            if (cleanParams[key] !== undefined) nextQuery[key] = cleanParams[key];
+        });
 
-            Object.keys(state).forEach(key => {
-                const urlKey = key === 'roomType' ? 'room_type' : key === 'minPrice' ? 'min_price' : key === 'maxPrice' ? 'max_price' : key
-                if (!newQuery[urlKey] || (Array.isArray(newQuery[urlKey]) && newQuery[urlKey].length === 0)) {
-                    delete newQuery[urlKey]
-                }
-            })
-            delete newQuery.page
+        return nextQuery;
+    };
 
-            if (JSON.stringify(currentUrlQuery) !== JSON.stringify(newQuery)) {
-                isSyncing = true
-                await router.replace({ query: newQuery }).catch(() => { })
-                isSyncing = false
-            }
+    watchDebounced(
+        state,
+        () => {
+            const currentQuery = router.currentRoute.value.query;
+            const nextQuery = buildNextQuery();
+            if (isSameQuery(currentQuery, nextQuery)) return;
+            router.replace({ query: nextQuery }).catch(() => {});
         },
-        { deep: true }
-    )
+        { debounce: FILTER_WRITE_DEBOUNCE_MS }
+    );
 
     watch(
-        () => [
-            route.query.search,
-            route.query.room_type,
-            route.query.floor,
-            route.query.min_price,
-            route.query.max_price,
-            route.query.status,
-            route.query.facilities
+        [
+            () => normalizeQueryValue(route.query.search),
+            () => normalizeQueryValue(route.query.room_type),
+            () => normalizeQueryValue(route.query.floor),
+            () => normalizeQueryValue(route.query.min_price),
+            () => normalizeQueryValue(route.query.max_price),
+            () => normalizeQueryValue(route.query.status),
+            () => JSON.stringify(parseFacilities(route.query.facilities))
         ],
         ([qSearch, qRoomType, qFloor, qMinPrice, qMaxPrice, qStatus, qFacilities]) => {
-            isSyncing = true
+            state.search = qSearch;
+            state.roomType = qRoomType;
+            state.floor = qFloor;
+            state.minPrice = qMinPrice;
+            state.maxPrice = qMaxPrice;
+            state.status = qStatus;
 
-            state.search = qSearch || ''
-            state.roomType = qRoomType || ''
-            state.floor = qFloor || ''
-            state.minPrice = qMinPrice || ''
-            state.maxPrice = qMaxPrice || ''
-            state.status = qStatus || ''
-            const newFac = parseFacilities(qFacilities)
-            if (JSON.stringify(state.facilities) !== JSON.stringify(newFac)) {
-                state.facilities = newFac
+            const newFacilities = JSON.parse(qFacilities);
+            if (JSON.stringify(state.facilities) !== JSON.stringify(newFacilities)) {
+                state.facilities = newFacilities;
             }
 
-            isSyncing = false
+            if (onParamsChange) onParamsChange();
+        }
+    );
 
-            if (onParamsChange) onParamsChange()
-        },
-        { deep: true, immediate: false }
-    )
+    function hasActiveFilters() {
+        return Boolean(
+            state.search.trim() ||
+                state.roomType ||
+                state.floor ||
+                state.minPrice ||
+                state.maxPrice ||
+                state.status ||
+                state.facilities.length > 0
+        );
+    }
 
-    function resetFilters() {
-        const query = { ...router.currentRoute.value.query }
-        delete query.search
-        delete query.room_type
-        delete query.floor
-        delete query.min_price
-        delete query.max_price
-        delete query.status
-        delete query.facilities
-        delete query.page
-        router.replace({ query }).catch(() => { })
+    async function resetFilters() {
+        const hadActiveFilters = hasActiveFilters();
+
+        state.search = '';
+        state.roomType = '';
+        state.floor = '';
+        state.minPrice = '';
+        state.maxPrice = '';
+        state.status = '';
+        state.facilities = [];
+
+        const currentQuery = router.currentRoute.value.query;
+        const nextQuery = buildNextQuery();
+
+        if (isSameQuery(currentQuery, nextQuery)) {
+            if (hadActiveFilters && onParamsChange) onParamsChange();
+            return;
+        }
+
+        await router.replace({ query: nextQuery }).catch(() => {});
     }
 
     return {
         ...toRefs(state),
-        handleFilterChange: () => { },
         resetFilters,
         getCleanParams: getCleanQuery
-    }
+    };
 }
