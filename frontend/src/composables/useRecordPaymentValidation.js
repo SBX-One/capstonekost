@@ -6,6 +6,7 @@ import {
     maxLength,
     isPositiveInteger,
     isStrictIsoDate,
+    oneOf,
     createAmountRangeValidator
 } from '@/utils/validators'
 import { formatRupiah } from '@/utils/formatters'
@@ -41,16 +42,7 @@ export function useRecordPaymentValidation(formData, options = {}) {
         ],
         method: [
             v => required(v, 'Payment Method'),
-            v => {
-                const normalized = String(v || '').trim().toLowerCase()
-                if (!VALID_PAYMENT_METHODS.includes(normalized)) {
-                    return {
-                        valid: false,
-                        message: 'Payment Method must be either Cash or Bank Transfer.'
-                    }
-                }
-                return { valid: true, message: '' }
-            }
+            oneOf(VALID_PAYMENT_METHODS, 'Payment Method must be either Cash or Bank Transfer.')
         ],
         notes: [
             v => maxLength(v, 255, 'Notes')

@@ -106,7 +106,6 @@ export function usePaymentCountdown(deadlineSource) {
     });
 
     return {
-        remainingSeconds,
         formattedRemainingTime,
         formattedDeadline,
         isApproaching,

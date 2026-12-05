@@ -1,9 +1,8 @@
 import { useValidation } from '@/composables/useValidation'
 import { required, isNumeric, minValue, maxLength, validateFileArray } from '@/utils/validators'
-import { useRoom } from '@/composables/useRoom'
+import { formatRupiah } from '@/utils/formatters'
 
 export function useRoomValidation(isEdit = false) {
-    const { formatRupiah } = useRoom()
 
     const rules = {
         name: [

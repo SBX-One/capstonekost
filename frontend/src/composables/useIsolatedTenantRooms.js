@@ -4,10 +4,8 @@ import apiClient from '@/services/api';
 export function useIsolatedTenantRooms() {
     const localRoomMap = ref(new Map());
     const localRooms = computed(() => Array.from(localRoomMap.value.values()));
-    const totalCount = ref(0);
 
     const isLocalFetching = ref(false);
-    const localError = ref(null);
 
     const localCache = new Map();
     let abortController = null;
@@ -29,7 +27,6 @@ export function useIsolatedTenantRooms() {
             });
 
             localRoomMap.value = newMap;
-            totalCount.value = cached.total;
             isLocalFetching.value = false;
             return;
         }
@@ -39,7 +36,6 @@ export function useIsolatedTenantRooms() {
         abortController = currentController;
 
         isLocalFetching.value = true;
-        localError.value = null;
 
         try {
             const rawParams = {
@@ -71,9 +67,6 @@ export function useIsolatedTenantRooms() {
 
             localRoomMap.value = newMap;
 
-            const metaTotal = responseData.meta?.total ?? response.headers?.['x-total-count'];
-            totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length;
-
             if (localCache.size >= 50) {
                 const firstKey = localCache.keys().next().value;
                 localCache.delete(firstKey);
@@ -82,15 +75,12 @@ export function useIsolatedTenantRooms() {
             if (rawList.length > 0) {
                 localCache.set(cacheKey, {
                     list: rawList,
-                    total: totalCount.value,
                 });
             }
         } catch (err) {
             if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
                 return;
             }
-
-            localError.value = err.response?.data?.message || 'Failed to load isolated rooms';
         } finally {
             if (abortController === currentController) {
                 isLocalFetching.value = false;
@@ -103,11 +93,8 @@ export function useIsolatedTenantRooms() {
     };
 
     return {
-        localRoomMap,
         localRooms,
-        totalCount,
         isLocalFetching,
-        localError,
         fetchIsolatedRooms,
         abortIsolatedFetch
     };

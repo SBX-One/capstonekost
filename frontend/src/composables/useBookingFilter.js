@@ -70,30 +70,8 @@ export function useBookingFilter(onParamsChange) {
         }
     );
 
-    function hasActiveFilters() {
-        return Boolean(state.search.trim() || state.status);
-    }
-
-    async function resetFilters() {
-        const hadActiveFilters = hasActiveFilters();
-
-        state.search = '';
-        state.status = '';
-
-        const currentQuery = router.currentRoute.value.query;
-        const nextQuery = buildNextQuery();
-
-        if (isSameQuery(currentQuery, nextQuery)) {
-            if (hadActiveFilters && onParamsChange) onParamsChange();
-            return;
-        }
-
-        await router.replace({ query: nextQuery }).catch(() => {});
-    }
-
     return {
         ...toRefs(state),
-        resetFilters,
         getCleanParams: getCleanQuery
     };
 }

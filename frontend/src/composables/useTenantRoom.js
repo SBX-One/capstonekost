@@ -7,42 +7,26 @@ export function useTenantRoom() {
     const router = useRouter();
 
     const {
-        roomMap,
         rooms,
         isFetching,
-        error,
-        totalCount,
-        totalRooms
+        isFetchingDetail,
+        totalCount
     } = storeToRefs(tenantRoomStore);
 
     function navigateToDetail(id) {
         router.push({ name: 'tenant-room-detail', params: { id } });
     }
 
-    function formatRupiah(price) {
-        if (!price && price !== 0) return 'Rp 0';
-        return new Intl.NumberFormat('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            maximumFractionDigits: 0
-        }).format(price);
-    }
-
-
     return {
-        roomMap,
         rooms,
         isFetching,
-        error,
+        isFetchingDetail,
         totalCount,
-        totalRooms,
 
         getRoomById: tenantRoomStore.getRoomById,
         fetchTenantRooms: tenantRoomStore.fetchTenantRooms,
         fetchTenantRoomById: tenantRoomStore.fetchTenantRoomById,
-        clearCache: tenantRoomStore.clearCache,
 
-        navigateToDetail,
-        formatRupiah
+        navigateToDetail
     };
 }

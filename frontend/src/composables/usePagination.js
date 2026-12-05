@@ -11,7 +11,10 @@ export function usePagination(defaultPerPage = 10, onPageChangeCallback) {
     };
 
     const page = ref(parsePage(route.query.page));
-    const perPage = computed(() => defaultPerPage);
+    const perPage = computed(() => {
+        const safePerPage = Number(defaultPerPage);
+        return Number.isFinite(safePerPage) && safePerPage > 0 ? safePerPage : 1;
+    });
 
     watch(
         () => route.query.page,

@@ -4,7 +4,7 @@ import { useTenantComplaintStore } from '@/stores/tenantComplaintStore';
 import { formatDate, formatDateTime } from '@/utils/formatters';
 import { normalizeImages } from '@/utils/imageUtils';
 
-export const TENANT_COMPLAINT_FILTER_TABS = [
+const TENANT_COMPLAINT_FILTER_TABS = [
     { label: 'All', value: 'all' },
     { label: 'Open', value: 'open' },
     { label: 'In Progress', value: 'progress' },
@@ -44,7 +44,6 @@ export function useTenantComplaint() {
         error,
         validationErrors,
         totalCount,
-        totalIssues,
     } = storeToRefs(tenantComplaintStore);
 
     function normalizeIssueCard(item) {
@@ -157,11 +156,7 @@ export function useTenantComplaint() {
     }
 
     return {
-        issuesMap,
-        issues,
         formattedIssues,
-        issueDetails,
-        activeRooms,
         activeRoomOptions,
         isFetching,
         isFetchingDetail,
@@ -170,12 +165,8 @@ export function useTenantComplaint() {
         error,
         validationErrors,
         totalCount,
-        totalIssues,
 
         filterTabs: TENANT_COMPLAINT_FILTER_TABS,
-        normalizeIssueCard,
-        normalizeIssueDetail,
-        getRawIssueDetailById,
         getIssueDetailById,
 
         fetchIssues: tenantComplaintStore.fetchIssues,
@@ -184,6 +175,5 @@ export function useTenantComplaint() {
         createIssue: tenantComplaintStore.createIssue,
         clearError: tenantComplaintStore.clearError,
         clearValidationErrors: tenantComplaintStore.clearValidationErrors,
-        clearCache: tenantComplaintStore.clearCache,
     };
 }

@@ -11,7 +11,7 @@ import {
     formatDuration,
 } from '@/utils/formatters';
 
-export const PAYMENT_FILTER_TABS = [
+const PAYMENT_FILTER_TABS = [
     { label: 'All', value: 'all' },
     { label: 'Unpaid', value: 'unpaid' },
     { label: 'Partially Paid', value: 'partial' },
@@ -164,7 +164,6 @@ export function useTenantPayment() {
     const tenantPaymentStore = useTenantPaymentStore();
 
     const {
-        paymentsMap,
         payments,
         currentPayments,
         paymentDetails,
@@ -175,8 +174,6 @@ export function useTenantPayment() {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
-        counts,
     } = storeToRefs(tenantPaymentStore);
 
     function getRawCurrentPaymentById(id) {
@@ -378,11 +375,7 @@ export function useTenantPayment() {
     );
 
     return {
-        paymentsMap,
-        payments,
         formattedPayments,
-        currentPayments,
-        paymentDetails,
         isFetching,
         isFetchingCurrent,
         isFetchingDetail,
@@ -390,18 +383,10 @@ export function useTenantPayment() {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
-        counts,
 
         filterTabs: PAYMENT_FILTER_TABS,
-        getRawCurrentPaymentById,
         getCurrentPaymentById,
-        getRawPaymentDetailById,
         getPaymentDetailById,
-        normalizePaymentCard,
-        normalizeCurrentPayment,
-        normalizePaymentDetail,
-        formatRupiah,
 
         fetchPayments: tenantPaymentStore.fetchPayments,
         fetchCurrentPayment: tenantPaymentStore.fetchCurrentPayment,
@@ -409,6 +394,5 @@ export function useTenantPayment() {
         confirmPaymentPlan: tenantPaymentStore.confirmPaymentPlan,
         clearError: tenantPaymentStore.clearError,
         clearValidationErrors: tenantPaymentStore.clearValidationErrors,
-        clearCache: tenantPaymentStore.clearCache,
     };
 }

@@ -133,8 +133,15 @@ export function useRoomFilter(onParamsChange) {
         await router.replace({ query: nextQuery }).catch(() => {});
     }
 
+    const stateRefs = toRefs(state);
+
     return {
-        ...toRefs(state),
+        roomType: stateRefs.roomType,
+        floor: stateRefs.floor,
+        minPrice: stateRefs.minPrice,
+        maxPrice: stateRefs.maxPrice,
+        status: stateRefs.status,
+        facilities: stateRefs.facilities,
         resetFilters,
         getCleanParams: getCleanQuery
     };

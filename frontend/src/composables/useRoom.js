@@ -8,17 +8,14 @@ export function useRoom() {
     const router = useRouter()
 
     const {
-        roomMap,
         rooms,
         isFetching,
         isFetchingDetail,
         isMutating,
-        isMutatingFacility,
         isExporting,
         error,
         validationErrors,
-        totalCount,
-        totalRooms
+        totalCount
     } = storeToRefs(roomStore)
 
     async function exportRooms(rawParams = {}) {
@@ -34,27 +31,15 @@ export function useRoom() {
         router.push({ name: 'admin-room-edit', params: { id } })
     }
 
-    function formatRupiah(price) {
-        if (!price && price !== 0) return 'Rp 0';
-        return new Intl.NumberFormat('id-ID', {
-            style: 'currency',
-            currency: 'IDR',
-            maximumFractionDigits: 0
-        }).format(price)
-    }
-
     return {
-        roomMap,
         rooms,
         isFetching,
         isFetchingDetail,
         isMutating,
-        isMutatingFacility,
         isExporting,
         error,
         validationErrors,
         totalCount,
-        totalRooms,
 
         fetchRooms: roomStore.fetchRooms,
         fetchRoomById: roomStore.fetchRoomById,
@@ -68,7 +53,6 @@ export function useRoom() {
         clearValidationErrors: roomStore.clearValidationErrors,
 
         navigateToCreate,
-        navigateToEdit,
-        formatRupiah
+        navigateToEdit
     }
 }

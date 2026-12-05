@@ -1,13 +1,12 @@
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
-import { useRoom } from '@/composables/useRoom';
+import { formatRupiah } from '@/utils/formatters';
 
 const metaData = ref({
     prices: [],
     floors: [],
     roomTypes: [],
     facilities: [],
-    utilities: [],
     statuses: [],
     bookingStatuses: [],
     cancelReasons: [],
@@ -15,17 +14,13 @@ const metaData = ref({
 });
 
 const isMetaFetching = ref(false);
-const metaError = ref(null);
 const hasFetchedMeta = ref(false);
 
 export function useRoomMeta() {
-    const { formatRupiah } = useRoom();
-
     const fetchRoomMeta = async (forceRefresh = false) => {
         if (isMetaFetching.value || (hasFetchedMeta.value && !forceRefresh)) return;
 
         isMetaFetching.value = true;
-        metaError.value = null;
 
         try {
             const response = await apiClient.get('/rooms/meta');
@@ -56,7 +51,6 @@ export function useRoomMeta() {
             }
 
             if (data.facilities) metaData.value.facilities = data.facilities;
-            if (data.utilities) metaData.value.utilities = data.utilities;
 
             if (data.room_statuses) {
                 metaData.value.statuses = data.room_statuses.map(status => ({
@@ -87,9 +81,7 @@ export function useRoomMeta() {
             }
 
             hasFetchedMeta.value = true;
-        } catch (err) {
-            console.error('Failed to fetch room metadata:', err);
-            metaError.value = err?.response?.data?.message || 'Failed to load filter options.';
+        } catch {
             hasFetchedMeta.value = false;
         } finally {
             isMetaFetching.value = false;
@@ -101,14 +93,12 @@ export function useRoomMeta() {
         floors: computed(() => metaData.value.floors),
         priceRanges: computed(() => metaData.value.prices),
         facilities: computed(() => metaData.value.facilities),
-        utilities: computed(() => metaData.value.utilities),
         statuses: computed(() => metaData.value.statuses),
         bookingStatuses: computed(() => metaData.value.bookingStatuses),
         cancelReasons: computed(() => metaData.value.cancelReasons),
         rejectReasons: computed(() => metaData.value.rejectReasons),
 
         isMetaFetching,
-        metaError,
         fetchRoomMeta
     };
 }

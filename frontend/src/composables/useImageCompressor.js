@@ -40,8 +40,7 @@ export function useImageCompressor() {
             });
 
             return finalFile;
-        } catch (error) {
-            console.error('Image compression failed:', error);
+        } catch {
             compressError.value = 'Failed to process and optimize the image. Please try again.';
             return null;
         } finally {

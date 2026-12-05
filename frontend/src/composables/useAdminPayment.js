@@ -11,17 +11,11 @@ import {
     sanitizeRecordPaymentPayload,
     sanitizeExportPaymentParams,
 } from '@/utils/sanitizers';
+import { downloadBlob } from '@/utils/downloadUtils';
 
-export const PAYMENT_METHOD_OPTIONS = [
+const PAYMENT_METHOD_OPTIONS = [
     { label: 'Cash', value: 'cash' },
     { label: 'Bank Transfer', value: 'transfer' },
-];
-
-export const EXPORT_PAYMENT_STATUS_OPTIONS = [
-    { label: 'All Statuses', value: 'all' },
-    { label: 'Unpaid', value: 'unpaid' },
-    { label: 'Partially Paid', value: 'partially paid' },
-    { label: 'Paid', value: 'paid' },
 ];
 
 const PAYMENT_METHOD_LABELS = {
@@ -95,7 +89,6 @@ export function useAdminPayment() {
     const adminPaymentStore = useAdminPaymentStore();
 
     const {
-        paymentsMap,
         payments,
         paymentDetails,
         recordableBookings,
@@ -107,7 +100,6 @@ export function useAdminPayment() {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
     } = storeToRefs(adminPaymentStore);
 
     function normalizePaymentRow(item) {
@@ -237,31 +229,11 @@ export function useAdminPayment() {
             return false;
         }
 
-        if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-            const blobUrl = window.URL.createObjectURL(result.blob);
-            const link = document.createElement('a');
-            link.href = blobUrl;
-            link.setAttribute('download', result.filename || 'payments.csv');
-            link.style.display = 'none';
-
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-
-            setTimeout(() => {
-                window.URL.revokeObjectURL(blobUrl);
-            }, 100);
-        }
-
-        return true;
+        return downloadBlob(result.blob, result.filename || 'payments.csv');
     }
 
     return {
-        paymentsMap,
-        payments,
         formattedPayments,
-        paymentDetails,
-        recordableBookings,
         bookingDropdownOptions,
         isFetching,
         isFetchingDetail,
@@ -271,28 +243,18 @@ export function useAdminPayment() {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
 
         paymentMethodOptions: PAYMENT_METHOD_OPTIONS,
-        exportStatusOptions: EXPORT_PAYMENT_STATUS_OPTIONS,
 
-        normalizePaymentRow,
-        normalizePaymentDetail,
-        normalizeRecordableBooking,
-        getRawPaymentDetailById,
         getPaymentDetailById,
         getRecordableBookingById,
-        formatRupiah,
 
         fetchPayments: adminPaymentStore.fetchPayments,
         fetchPaymentDetails: adminPaymentStore.fetchPaymentDetails,
         fetchRecordableBookings: adminPaymentStore.fetchRecordableBookings,
-        createPaymentRecord: adminPaymentStore.createPaymentRecord,
         submitPaymentRecord,
-        exportPayments: adminPaymentStore.exportPayments,
         downloadPaymentsCsv,
         clearError: adminPaymentStore.clearError,
         clearValidationErrors: adminPaymentStore.clearValidationErrors,
-        clearCache: adminPaymentStore.clearCache,
     };
 }

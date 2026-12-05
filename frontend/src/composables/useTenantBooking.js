@@ -8,15 +8,11 @@ export function useTenantBooking() {
 
     const {
         recentBooking,
-        historyBookingsMap,
         historyBookings,
         isFetching,
         isMutating,
         error,
-        validationErrors,
-        totalCount,
-        totalHistoryBookings,
-        bookingDetails
+        totalCount
     } = storeToRefs(tenantBookingStore)
 
     function navigateToRoomDetail(roomId) {
@@ -25,23 +21,17 @@ export function useTenantBooking() {
 
     return {
         recentBooking,
-        historyBookingsMap,
         historyBookings,
         isFetching,
         isMutating,
         error,
-        validationErrors,
         totalCount,
-        totalHistoryBookings,
-        bookingDetails,
 
         fetchBookings: tenantBookingStore.fetchBookings,
         fetchBookingDetails: tenantBookingStore.fetchBookingDetails,
         submitBooking: tenantBookingStore.submitBooking,
         cancelBooking: tenantBookingStore.cancelBooking,
         clearError: tenantBookingStore.clearError,
-        clearValidationErrors: tenantBookingStore.clearValidationErrors,
-        clearCache: tenantBookingStore.clearCache,
 
         navigateToRoomDetail
     }

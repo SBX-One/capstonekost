@@ -4,7 +4,7 @@ import { useAdminComplaintStore } from '@/stores/adminComplaintStore';
 import { formatDate, formatDateTime } from '@/utils/formatters';
 import { normalizeImages } from '@/utils/imageUtils';
 
-export const ADMIN_COMPLAINT_FILTER_TABS = [
+const ADMIN_COMPLAINT_FILTER_TABS = [
     { label: 'All', value: 'all' },
     { label: 'Open', value: 'open' },
     { label: 'In Progress', value: 'in_progress' },
@@ -42,7 +42,6 @@ export function useAdminComplaint() {
         error,
         validationErrors,
         totalCount,
-        totalIssues,
     } = storeToRefs(adminComplaintStore);
 
     function normalizeIssueRow(item) {
@@ -140,22 +139,15 @@ export function useAdminComplaint() {
     }
 
     return {
-        issuesMap,
-        issues,
         formattedIssues,
-        issueDetails,
         isFetching,
         isFetchingDetail,
         isMutating,
         error,
         validationErrors,
         totalCount,
-        totalIssues,
 
         filterTabs: ADMIN_COMPLAINT_FILTER_TABS,
-        normalizeIssueRow,
-        normalizeIssueDetail,
-        getRawIssueDetailById,
         getIssueDetailById,
 
         fetchIssues: adminComplaintStore.fetchIssues,
@@ -164,6 +156,5 @@ export function useAdminComplaint() {
         resolveIssue: adminComplaintStore.resolveIssue,
         clearError: adminComplaintStore.clearError,
         clearValidationErrors: adminComplaintStore.clearValidationErrors,
-        clearCache: adminComplaintStore.clearCache,
     };
 }

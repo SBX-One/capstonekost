@@ -1,23 +1,18 @@
 import { storeToRefs } from 'pinia';
-import { useRouter } from 'vue-router';
 import { useBookingStore } from '@/stores/bookingStore';
 import { sanitizeExportBookingParams } from '@/utils/sanitizers';
 
 export function useAdminBooking() {
     const bookingStore = useBookingStore()
-    const router = useRouter()
 
     const {
-        bookingsMap,
         bookings,
         isFetching,
         isMutating,
         isExporting,
         error,
         validationErrors,
-        totalCount,
-        totalBookings,
-        bookingDetails
+        totalCount
     } = storeToRefs(bookingStore)
 
     async function exportBookings(rawParams = {}) {
@@ -25,12 +20,7 @@ export function useAdminBooking() {
         return bookingStore.exportBookings(cleanPayload)
     }
 
-    function navigateToDetail(id) {
-        router.push({ name: 'admin-booking-detail', params: { id } })
-    }
-
     return {
-        bookingsMap,
         bookings,
         isFetching,
         isMutating,
@@ -38,8 +28,6 @@ export function useAdminBooking() {
         error,
         validationErrors,
         totalCount,
-        totalBookings,
-        bookingDetails,
 
         fetchBookings: bookingStore.fetchBookings,
         fetchBookingDetails: bookingStore.fetchBookingDetails,
@@ -47,9 +35,6 @@ export function useAdminBooking() {
         rejectBookings: bookingStore.rejectBookings,
         exportBookings,
         clearError: bookingStore.clearError,
-        clearValidationErrors: bookingStore.clearValidationErrors,
-        clearCache: bookingStore.clearCache,
-
-        navigateToDetail
+        clearValidationErrors: bookingStore.clearValidationErrors
     }
 }

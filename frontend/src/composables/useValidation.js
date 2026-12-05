@@ -3,15 +3,12 @@ import { validate } from "@/utils/validators"
 
 export function useValidation(rules) {
     const errors = reactive({})
-    const touched = reactive({})
 
     Object.keys(rules).forEach(field => {
         errors[field] = ''
-        touched[field] = false
     })
 
     function validateField(field, value) {
-        touched[field] = true
         const fieldRules = rules[field] || []
 
         const result = validate(value, fieldRules)
@@ -24,7 +21,6 @@ export function useValidation(rules) {
         let isValid = true
 
         Object.keys(rules).forEach(field => {
-            touched[field] = true
             const fieldRules = rules[field] || []
 
             const result = validate(formData[field], fieldRules)
@@ -44,7 +40,6 @@ export function useValidation(rules) {
 
     function setFieldError(field, message) {
         if (field in errors) {
-            touched[field] = true
             errors[field] = message
         }
     }
@@ -59,13 +54,11 @@ export function useValidation(rules) {
     function clearErrors() {
         Object.keys(rules).forEach(field => {
             errors[field] = ''
-            touched[field] = false
         })
     }
 
     return {
         errors,
-        touched,
         validateField,
         validateAll,
         isValid,
