@@ -2,7 +2,7 @@ import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useAdminComplaintStore } from '@/stores/adminComplaintStore';
 import { formatDate, formatDateTime } from '@/utils/formatters';
-import { normalizeIssueImages } from '@/utils/imageUtils';
+import { normalizeImages } from '@/utils/imageUtils';
 
 export const ADMIN_COMPLAINT_FILTER_TABS = [
     { label: 'All', value: 'all' },
@@ -48,7 +48,7 @@ export function useAdminComplaint() {
     function normalizeIssueRow(item) {
         if (!item) return null;
 
-        const images = normalizeIssueImages(item.image_path || item.image_paths);
+        const images = normalizeImages(item.image_path || item.image_paths);
 
         return {
             id: item.id,
@@ -80,7 +80,7 @@ export function useAdminComplaint() {
         const fallback = issuesMap.value.get(Number(targetId)) || {};
         const status = normalizeStatus(fallback.status || info.status || item.status);
 
-        const images = normalizeIssueImages(
+        const images = normalizeImages(
             info.image_path || info.image_paths || item.image_path || item.image_paths || fallback.image_path
         );
 
@@ -88,7 +88,7 @@ export function useAdminComplaint() {
             ? {
                 id: item.admin_response.id ?? null,
                 description: item.admin_response.description || item.admin_response.response || '',
-                images: normalizeIssueImages(item.admin_response.image_path || item.admin_response.image_paths),
+                images: normalizeImages(item.admin_response.image_path || item.admin_response.image_paths),
             }
             : null;
 

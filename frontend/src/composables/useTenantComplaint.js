@@ -2,7 +2,7 @@ import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useTenantComplaintStore } from '@/stores/tenantComplaintStore';
 import { formatDate, formatDateTime } from '@/utils/formatters';
-import { normalizeIssueImages } from '@/utils/imageUtils';
+import { normalizeImages } from '@/utils/imageUtils';
 
 export const TENANT_COMPLAINT_FILTER_TABS = [
     { label: 'All', value: 'all' },
@@ -50,7 +50,7 @@ export function useTenantComplaint() {
     function normalizeIssueCard(item) {
         if (!item) return null;
 
-        const images = normalizeIssueImages(item.image_path || item.image_paths);
+        const images = normalizeImages(item.image_path || item.image_paths);
 
         return {
             id: item.id,
@@ -77,7 +77,7 @@ export function useTenantComplaint() {
         const fallback = issuesMap.value.get(Number(targetId)) || {};
         const status = normalizeStatus(info.status || item.status || fallback.status);
 
-        const images = normalizeIssueImages(
+        const images = normalizeImages(
             info.image_paths || info.image_path || item.image_paths || item.image_path || fallback.image_path
         );
 
@@ -85,7 +85,7 @@ export function useTenantComplaint() {
             ? {
                 id: item.admin_response.id ?? null,
                 description: item.admin_response.response || item.admin_response.description || '',
-                images: normalizeIssueImages(item.admin_response.image_paths || item.admin_response.image_path),
+                images: normalizeImages(item.admin_response.image_paths || item.admin_response.image_path),
             }
             : null;
 
