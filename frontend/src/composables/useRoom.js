@@ -11,6 +11,7 @@ export function useRoom() {
         roomMap,
         rooms,
         isFetching,
+        isFetchingDetail,
         isMutating,
         isMutatingFacility,
         isExporting,
@@ -46,6 +47,7 @@ export function useRoom() {
         roomMap,
         rooms,
         isFetching,
+        isFetchingDetail,
         isMutating,
         isMutatingFacility,
         isExporting,
@@ -56,6 +58,7 @@ export function useRoom() {
 
         fetchRooms: roomStore.fetchRooms,
         fetchRoomById: roomStore.fetchRoomById,
+        fetchRoomDetail: roomStore.fetchRoomDetail,
         createRoom: roomStore.createRoom,
         updateRoom: roomStore.updateRoom,
         addFacility: roomStore.addFacility,

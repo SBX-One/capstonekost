@@ -5,9 +5,11 @@ import { immutableSet } from "@/utils/mapUtils";
 
 export const useRoomStore = defineStore('room', () => {
     let controller = null
+    let detailController = null
 
     const roomMap = ref(new Map())
     const isFetching = ref(false)
+    const isFetchingDetail = ref(false)
     const isMutating = ref(false)
     const isMutatingFacility = ref(false)
     const isExporting = ref(false)
@@ -221,6 +223,53 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    async function fetchRoomDetail(id) {
+        const numericId = getValidNumericId(id)
+        if (!numericId) {
+            error.value = 'Invalid room ID'
+            return null
+        }
+
+        detailController?.abort()
+        const currentController = new AbortController()
+        detailController = currentController
+
+        isFetchingDetail.value = true
+        error.value = null
+
+        try {
+            const response = await apiClient.get(`/admin/rooms/detail/${numericId}`, {
+                signal: currentController.signal,
+            })
+
+            const payload = response.data?.data ?? response.data
+            if (!payload || typeof payload !== 'object') {
+                return null
+            }
+
+            const roomData = payload.room || payload
+            if (roomData && roomData.id) {
+                roomMap.value = immutableSet(roomMap.value, roomData.id, roomData)
+            }
+
+            return {
+                room: roomData,
+                booking_record: payload.booking_record ?? [],
+            }
+        } catch (err) {
+            if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                return undefined
+            }
+
+            error.value = err.response?.data?.message || 'Failed to fetch room details'
+            return null
+        } finally {
+            if (detailController === currentController) {
+                isFetchingDetail.value = false
+            }
+        }
+    }
+
     function extractValidationErrors(err) {
         return extractValidationErrorsFromObject(err.response?.data)
     }
@@ -419,6 +468,7 @@ export const useRoomStore = defineStore('room', () => {
         roomMap,
         rooms,
         isFetching,
+        isFetchingDetail,
         isMutating,
         isMutatingFacility,
         isExporting,
@@ -429,6 +479,7 @@ export const useRoomStore = defineStore('room', () => {
         getRoomById,
         fetchRooms,
         fetchRoomById,
+        fetchRoomDetail,
         createRoom,
         updateRoom,
         addFacility,
