@@ -5,20 +5,17 @@ import { immutableSet } from '@/utils/mapUtils';
 
 export const useTenantRoomStore = defineStore('tenantRoom', () => {
     let controller = null;
+    let detailController = null;
 
     const roomMap = ref(new Map());
 
     const isFetching = ref(false);
+    const isFetchingDetail = ref(false);
     const error = ref(null);
     const totalCount = ref(0);
     const cache = new Map();
 
     const rooms = computed(() => Array.from(roomMap.value.values()));
-    const totalRooms = computed(() => roomMap.value.size);
-
-    function clearCache() {
-        cache.clear();
-    }
 
     function getRoomById(id) {
         const numericId = Number(id)
@@ -132,11 +129,17 @@ export const useTenantRoomStore = defineStore('tenantRoom', () => {
             return roomMap.value.get(numericId);
         }
 
-        isFetching.value = true;
+        detailController?.abort();
+        const currentController = new AbortController();
+        detailController = currentController;
+
+        isFetchingDetail.value = true;
         error.value = null;
 
         try {
-            const response = await apiClient.get(`/tenant/rooms/${numericId}`);
+            const response = await apiClient.get(`/tenant/rooms/${numericId}`, {
+                signal: currentController.signal,
+            });
             const responseData = response.data;
             const roomData = Array.isArray(responseData.data)
                 ? responseData.data[0]
@@ -147,23 +150,25 @@ export const useTenantRoomStore = defineStore('tenantRoom', () => {
             }
             return roomData;
         } catch (err) {
+            if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                return null;
+            }
             error.value = err.response?.data?.message || 'Failed to fetch room details'
             return null;
         } finally {
-            isFetching.value = false;
+            if (detailController === currentController) {
+                isFetchingDetail.value = false;
+            }
         }
     }
 
     return {
-        roomMap,
         rooms,
         isFetching,
-        error,
+        isFetchingDetail,
         totalCount,
-        totalRooms,
         getRoomById,
         fetchTenantRooms,
         fetchTenantRoomById,
-        clearCache,
     };
 });

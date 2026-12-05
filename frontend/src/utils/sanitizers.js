@@ -1,29 +1,29 @@
-export function trimString(value) {
+function trimString(value) {
     if (typeof value !== 'string') return value
     return value.trim()
 }
 
-export function stripTags(value) {
+function stripTags(value) {
     if (typeof value !== 'string') return value
     return value.replace(/<[^>]*>/g, '')
 }
 
-export function sanitizeEmail(email) {
+function sanitizeEmail(email) {
     if (typeof email !== 'string') return email
     return email.trim().toLowerCase()
 }
 
-export function sanitizePhone(phone) {
+function sanitizePhone(phone) {
     if (typeof phone !== 'string') return phone
     return phone.trim().replace(/[^0-9+\-\s]/g, '')
 }
 
 export function sanitizeNumber(value, defaultValue = 0) {
     const num = Number(value)
-    return isNaN(num) ? defaultValue : num
+    return Number.isFinite(num) ? num : defaultValue
 }
 
-export function escapeHtml(text) {
+function escapeHtml(text) {
     if (typeof text !== 'string') return text
 
     const htmlEntities = {
@@ -57,16 +57,18 @@ export function sanitizeAuthPayload(data) {
 export function sanitizeRoomPayload(data) {
     if (!data || typeof data !== 'object') return {}
 
+    const hasValue = val => val !== null && val !== undefined && val !== ''
+
     return {
         ...data,
-        name: data.name ? sanitizeText(data.name) : '',
-        room_type: data.room_type ? sanitizeNumber(data.room_type, null) : null,
-        floor: data.floor ? sanitizeNumber(data.floor, null) : null,
-        price: data.price ? sanitizeNumber(data.price, 0) : 0,
+        name: hasValue(data.name) ? sanitizeText(data.name) : '',
+        room_type: hasValue(data.room_type) ? sanitizeNumber(data.room_type, null) : null,
+        floor: hasValue(data.floor) ? sanitizeNumber(data.floor, null) : null,
+        price: hasValue(data.price) ? sanitizeNumber(data.price, 0) : 0,
         status: data.status === 'occupied' ? 'occupied' : 'available',
-        overview: data.overview ? sanitizeText(data.overview) : '',
-        description: data.description ? sanitizeText(data.description) : '',
-        rules: data.rules ? sanitizeText(data.rules) : '',
+        overview: hasValue(data.overview) ? sanitizeText(data.overview) : '',
+        description: hasValue(data.description) ? sanitizeText(data.description) : '',
+        rules: hasValue(data.rules) ? sanitizeText(data.rules) : '',
         facilities: Array.isArray(data.facilities) ? data.facilities.map(id => sanitizeNumber(id)).filter(Boolean) : []
     }
 }
@@ -89,9 +91,13 @@ export function sanitizeRecordPaymentPayload(data) {
     const cleanedNotes = typeof data.notes === 'string' ? sanitizeText(data.notes) : ''
 
     return {
-        bookings_id: data.bookings_id ? sanitizeNumber(data.bookings_id, null) : null,
+        bookings_id: data.bookings_id !== null && data.bookings_id !== undefined && data.bookings_id !== ''
+            ? sanitizeNumber(data.bookings_id, null)
+            : null,
         payment_date: data.payment_date ? trimString(String(data.payment_date)) : '',
-        amount: data.amount ? Math.trunc(sanitizeNumber(data.amount, 0)) : 0,
+        amount: data.amount !== null && data.amount !== undefined && data.amount !== ''
+            ? Math.trunc(sanitizeNumber(data.amount, 0))
+            : 0,
         method: ['transfer', 'cash'].includes(rawMethod) ? rawMethod : '',
         notes: cleanedNotes || null
     }

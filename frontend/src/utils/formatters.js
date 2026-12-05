@@ -1,5 +1,7 @@
 import dayjs from 'dayjs';
 
+export const WHATSAPP_CONTACT_NUMBER = '6281234567890';
+
 export function parseApiDate(dateInput) {
     if (!dateInput) return dayjs('');
     if (typeof dateInput === 'string') {
@@ -26,6 +28,10 @@ export function formatRupiah(amount) {
     })
         .format(safeAmount)
         .replace(/\u00a0|\s+/g, '');
+}
+
+export function formatRupiahDigits(amount) {
+    return formatRupiah(amount).replace(/^Rp\s?/, '').trim();
 }
 
 export function formatDate(dateInput, format = 'D MMM YYYY') {
@@ -71,7 +77,7 @@ export function formatDuration(months) {
     return `${count} ${count === 1 ? 'Month' : 'Months'}`;
 }
 
-export function formatWhatsAppNumber(phoneInput) {
+function formatWhatsAppNumber(phoneInput) {
     if (phoneInput === null || phoneInput === undefined) return '';
     const digitsOnly = String(phoneInput).replace(/\D/g, '');
 

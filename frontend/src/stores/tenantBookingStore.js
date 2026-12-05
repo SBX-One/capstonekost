@@ -1,10 +1,18 @@
 import { defineStore } from 'pinia';
-import { ref, computed, toRaw } from 'vue';
+import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
 import { immutableSet } from '@/utils/mapUtils';
+import {
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    unwrapList,
+    evictOldestCacheEntry,
+} from '@/stores/helpers';
 
 export const useTenantBookingStore = defineStore('tenantBooking', () => {
     let controller = null;
+    let detailController = null;
     const listCache = new Map();
     const bookingDetails = ref(new Map());
 
@@ -12,32 +20,13 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
     const historyBookingsMap = ref(new Map());
 
     const isFetching = ref(false);
+    const isFetchingDetail = ref(false);
     const isMutating = ref(false);
     const error = ref(null);
     const validationErrors = ref({});
     const totalCount = ref(0);
 
     const historyBookings = computed(() => Array.from(historyBookingsMap.value.values()));
-    const totalHistoryBookings = computed(() => historyBookingsMap.value.size);
-
-    function getValidNumericIds(payloadIds) {
-        const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
-        return idArray.reduce((acc, item) => {
-            if (typeof item === 'number' || typeof item === 'string') {
-                const num = Number(item);
-                if (Number.isInteger(num) && num > 0) acc.push(num);
-            }
-            return acc;
-        }, []);
-    }
-
-    function extractValidationErrors(err) {
-        const data = err.response?.data;
-        if (!data) return {};
-        if (data.errors && typeof data.errors === 'object') return data.errors;
-        if (data.fields && typeof data.fields === 'object') return data.fields;
-        return {};
-    }
 
     function clearCache() {
         listCache.clear();
@@ -122,10 +111,7 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
             const metaTotal = historyPaginated.meta?.total ?? historyPaginated.total ?? response.headers?.['x-total-count'];
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawHistoryList.length;
 
-            if (listCache.size >= 50) {
-                const firstKey = listCache.keys().next().value;
-                listCache.delete(firstKey);
-            }
+            evictOldestCacheEntry(listCache);
 
             if (rawHistoryList.length > 0 || recentBooking.value) {
                 listCache.set(cacheKey, {
@@ -158,18 +144,21 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         const missingIds = validNumericIds.filter(id => !bookingDetails.value.has(id));
 
         if (missingIds.length > 0) {
-            isFetching.value = true;
+            detailController?.abort();
+            const currentController = new AbortController();
+            detailController = currentController;
+
+            isFetchingDetail.value = true;
             error.value = null;
 
             try {
                 const response = await apiClient.get('/tenant/rooms/book/detail', {
-                    params: { id: missingIds }
+                    params: { id: missingIds },
+                    signal: currentController.signal,
                 })
 
                 const responseData = response.data;
-                const fetchedList = Array.isArray(responseData.data)
-                    ? responseData.data
-                    : (Array.isArray(responseData) ? responseData : []);
+                const fetchedList = unwrapList(responseData);
 
                 const nextDetailsMap = new Map(bookingDetails.value);
 
@@ -180,19 +169,25 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
                         const bookingId = detailData.booking_record.id;
 
                         if (nextDetailsMap.size >= 50 && !nextDetailsMap.has(bookingId)) {
-                            const firstKey = nextDetailsMap.keys().next().value;
-                            nextDetailsMap.delete(firstKey);
+                            evictOldestCacheEntry(nextDetailsMap);
                         }
 
-                        nextDetailsMap.set(bookingId, structuredClone(toRaw(detailData)));
+                        nextDetailsMap.set(bookingId, cloneRaw(detailData));
                     }
                 });
 
                 bookingDetails.value = nextDetailsMap
             } catch (err) {
+                if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                    return validNumericIds
+                        .map(id => bookingDetails.value.get(id))
+                        .filter(Boolean);
+                }
                 error.value = err.response?.data?.message || 'Failed to fetch booking details.';
             } finally {
-                isFetching.value = false;
+                if (detailController === currentController) {
+                    isFetchingDetail.value = false;
+                }
             }
         }
 
@@ -251,14 +246,14 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         validationErrors.value = {};
 
         const isRecent = recentBooking.value?.id === numericId;
-        const backupRecent = isRecent ? structuredClone(toRaw(recentBooking.value)) : null;
+        const backupRecent = isRecent ? cloneRaw(recentBooking.value) : null;
 
         const backupHistory = historyBookingsMap.value.has(numericId)
-            ? structuredClone(toRaw(historyBookingsMap.value.get(numericId)))
+            ? cloneRaw(historyBookingsMap.value.get(numericId))
             : null;
 
         const backupDetail = bookingDetails.value.has(numericId)
-            ? structuredClone(toRaw(bookingDetails.value.get(numericId)))
+            ? cloneRaw(bookingDetails.value.get(numericId))
             : null;
 
         if (isRecent && recentBooking.value.booking_records) {
@@ -298,28 +293,18 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         error.value = null
     }
 
-    function clearValidationErrors() {
-        validationErrors.value = {}
-    }
-
     return {
         recentBooking,
-        historyBookingsMap,
         historyBookings,
         isFetching,
         isMutating,
         error,
-        validationErrors,
         totalCount,
-        totalHistoryBookings,
-        bookingDetails,
 
         fetchBookings,
         fetchBookingDetails,
         submitBooking,
         cancelBooking,
-        clearError,
-        clearValidationErrors,
-        clearCache
+        clearError
     }
 })

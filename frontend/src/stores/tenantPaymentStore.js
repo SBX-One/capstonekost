@@ -1,11 +1,20 @@
 import { defineStore } from 'pinia';
-import { ref, computed, toRaw } from 'vue';
+import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
 import { immutableSet } from '@/utils/mapUtils';
+import {
+    getValidNumericId,
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    unwrapList,
+    evictOldestCacheEntry,
+} from '@/stores/helpers';
 
 export const useTenantPaymentStore = defineStore('tenantPayment', () => {
     let listController = null;
     let currentController = null;
+    let detailController = null;
 
     const paymentsMap = ref(new Map());
     const currentPayments = ref(new Map());
@@ -22,41 +31,6 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
     const counts = ref(0);
 
     const payments = computed(() => Array.from(paymentsMap.value.values()));
-    const totalPayments = computed(() => paymentsMap.value.size);
-
-    function getValidNumericId(id) {
-        if (typeof id === 'number' || typeof id === 'string') {
-            const num = Number(id);
-            if (Number.isInteger(num) && num > 0) {
-                return num;
-            }
-        }
-        return null;
-    }
-
-    function getValidNumericIds(payloadIds) {
-        const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
-        return idArray.reduce((acc, item) => {
-            const num = getValidNumericId(item);
-            if (num) acc.push(num);
-            return acc;
-        }, []);
-    }
-
-    function extractValidationErrors(err) {
-        const data = err.response?.data;
-        if (!data || typeof data !== 'object') return {};
-        if (data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) return data.errors;
-        if (data.error && typeof data.error === 'object' && !Array.isArray(data.error)) return data.error;
-        if (data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)) return data.fields;
-        return {};
-    }
-
-    function clearCache() {
-        listCache.clear();
-        currentPayments.value.clear();
-        paymentDetails.value.clear();
-    }
 
     function clearError() {
         error.value = null;
@@ -81,7 +55,7 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
 
             cached.list.forEach(item => {
                 if (item && item.id) {
-                    newMap.set(item.id, structuredClone(item));
+                    newMap.set(item.id, cloneRaw(item));
                 }
             });
 
@@ -116,9 +90,7 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
             });
 
             const responseData = response.data;
-            const rawList = Array.isArray(responseData.data)
-                ? responseData.data
-                : (Array.isArray(responseData) ? responseData : []);
+            const rawList = unwrapList(responseData);
 
             const newMap = new Map();
             rawList.forEach(item => {
@@ -133,14 +105,11 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length;
             counts.value = responseData.counts !== undefined ? parseInt(responseData.counts, 10) : totalCount.value;
 
-            if (listCache.size >= 50) {
-                const firstKey = listCache.keys().next().value;
-                listCache.delete(firstKey);
-            }
+            evictOldestCacheEntry(listCache);
 
             if (rawList.length > 0) {
                 listCache.set(cacheKey, {
-                    list: structuredClone(rawList),
+                    list: cloneRaw(rawList),
                     total: totalCount.value,
                     counts: counts.value,
                 });
@@ -218,12 +187,17 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
         const missingIds = validNumericIds.filter(id => !paymentDetails.value.has(id));
 
         if (missingIds.length > 0) {
+            detailController?.abort();
+            const currentDetailController = new AbortController();
+            detailController = currentDetailController;
+
             isFetchingDetail.value = true;
             error.value = null;
 
             try {
                 const response = await apiClient.get('/tenant/payments/detail', {
                     params: { id: missingIds },
+                    signal: currentDetailController.signal,
                 });
 
                 const responseData = response.data;
@@ -248,18 +222,24 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
 
                     cacheKeys.forEach(key => {
                         if (nextDetailsMap.size >= 50 && !nextDetailsMap.has(key)) {
-                            const firstKey = nextDetailsMap.keys().next().value;
-                            nextDetailsMap.delete(firstKey);
+                            evictOldestCacheEntry(nextDetailsMap);
                         }
-                        nextDetailsMap.set(key, structuredClone(toRaw(detailData)));
+                        nextDetailsMap.set(key, cloneRaw(detailData));
                     });
                 });
 
                 paymentDetails.value = nextDetailsMap;
             } catch (err) {
+                if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                    return validNumericIds
+                        .map(id => paymentDetails.value.get(id))
+                        .filter(Boolean);
+                }
                 error.value = err.response?.data?.message || 'Failed to fetch payment details.';
             } finally {
-                isFetchingDetail.value = false;
+                if (detailController === currentDetailController) {
+                    isFetchingDetail.value = false;
+                }
             }
         }
 
@@ -288,10 +268,10 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
 
         const numericCurrentId = getValidNumericId(currentBookingId);
         const backupCurrent = numericCurrentId && currentPayments.value.has(numericCurrentId)
-            ? structuredClone(toRaw(currentPayments.value.get(numericCurrentId)))
+            ? cloneRaw(currentPayments.value.get(numericCurrentId))
             : null;
         const backupListItem = numericCurrentId && paymentsMap.value.has(numericCurrentId)
-            ? structuredClone(toRaw(paymentsMap.value.get(numericCurrentId)))
+            ? cloneRaw(paymentsMap.value.get(numericCurrentId))
             : null;
 
         if (backupCurrent && backupCurrent.payment_record) {
@@ -340,7 +320,6 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
     }
 
     return {
-        paymentsMap,
         payments,
         currentPayments,
         paymentDetails,
@@ -351,8 +330,6 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
-        counts,
 
         fetchPayments,
         fetchCurrentPayment,
@@ -360,6 +337,5 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
         confirmPaymentPlan,
         clearError,
         clearValidationErrors,
-        clearCache,
     };
 });

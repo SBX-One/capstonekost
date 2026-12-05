@@ -1,12 +1,25 @@
 import { defineStore } from 'pinia';
-import { ref, computed, toRaw } from 'vue';
+import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
+import {
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    parseBlobJsonError,
+    parseExportError,
+    extractFilenameFromHeader,
+    normalizeExportStatus,
+    unwrapList,
+    evictOldestCacheEntry,
+} from '@/stores/helpers';
 
 export const useBookingStore = defineStore('booking', () => {
     let controller = null
+    let detailController = null
 
     const bookingsMap = ref(new Map())
     const isFetching = ref(false)
+    const isFetchingDetail = ref(false)
     const isMutating = ref(false)
     const isExporting = ref(false)
     const error = ref(null)
@@ -17,83 +30,6 @@ export const useBookingStore = defineStore('booking', () => {
     const bookingDetails = ref(new Map())
 
     const bookings = computed(() => Array.from(bookingsMap.value.values()))
-    const totalBookings = computed(() => bookingsMap.value.size)
-
-    function getValidNumericIds(payloadIds) {
-        const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds]
-        return idArray.reduce((acc, item) => {
-            if (typeof item === 'number' || typeof item === 'string') {
-                const num = Number(item)
-                if (Number.isInteger(num) && num > 0) {
-                    acc.push(num)
-                }
-            }
-            return acc
-        }, [])
-    }
-
-    function extractValidationErrorsFromObject(data) {
-        if (!data || typeof data !== 'object') return {}
-        if (data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) return data.errors
-        if (data.error && typeof data.error === 'object' && !Array.isArray(data.error)) return data.error
-        if (data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)) return data.fields
-        return {}
-    }
-
-    function extractValidationErrors(err) {
-        return extractValidationErrorsFromObject(err.response?.data)
-    }
-
-    async function parseBlobJsonError(blob, fallbackMessage = 'Failed to export booking records.') {
-        try {
-            const rawText = await blob.text()
-            const parsed = JSON.parse(rawText)
-            return {
-                message: parsed?.message || fallbackMessage,
-                fields: extractValidationErrorsFromObject(parsed),
-            }
-        } catch {
-            return {
-                message: fallbackMessage,
-                fields: {},
-            }
-        }
-    }
-
-    async function parseExportError(err) {
-        const responseData = err.response?.data
-        if (responseData instanceof Blob) {
-            return parseBlobJsonError(responseData)
-        }
-
-        return {
-            message: responseData?.message || 'Failed to export booking records.',
-            fields: extractValidationErrors(err),
-        }
-    }
-
-    function extractFilenameFromHeader(dispositionHeader, fallback = 'bookings.csv') {
-        if (!dispositionHeader || typeof dispositionHeader !== 'string') return fallback
-        const utfMatch = dispositionHeader.match(/filename\*=UTF-8''([^;]+)/i)
-        if (utfMatch?.[1]) return decodeURIComponent(utfMatch[1].trim())
-
-        const plainMatch = dispositionHeader.match(/filename="?([^";]+)"?/i)
-        if (plainMatch?.[1]) return plainMatch[1].trim()
-
-        return fallback
-    }
-
-    function normalizeExportStatus(rawStatus) {
-        if (!rawStatus || typeof rawStatus !== 'string') return undefined
-        const normalized = rawStatus.trim().toLowerCase()
-        if (!normalized || normalized === 'all') return undefined
-        return normalized
-    }
-
-    function clearCache() {
-        listCache.clear()
-        bookingDetails.value.clear()
-    }
 
     async function fetchBookings(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1
@@ -142,9 +78,7 @@ export const useBookingStore = defineStore('booking', () => {
             })
 
             const responseData = response.data
-            const rawList = Array.isArray(responseData.data)
-                ? responseData.data
-                : (Array.isArray(responseData) ? responseData : [])
+            const rawList = unwrapList(responseData)
 
             const newMap = new Map()
             rawList.forEach((booking) => {
@@ -158,10 +92,7 @@ export const useBookingStore = defineStore('booking', () => {
             const metaTotal = responseData.meta?.total ?? response.headers?.['x-total-count']
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length
 
-            if (listCache.size >= 50) {
-                const firstKey = listCache.keys().next().value
-                listCache.delete(firstKey)
-            }
+            evictOldestCacheEntry(listCache)
 
             if (rawList.length > 0) {
                 listCache.set(cacheKey, {
@@ -193,18 +124,21 @@ export const useBookingStore = defineStore('booking', () => {
         const missingIds = validNumericIds.filter(id => !bookingDetails.value.has(id))
 
         if (missingIds.length > 0) {
-            isFetching.value = true
+            detailController?.abort()
+            const currentController = new AbortController()
+            detailController = currentController
+
+            isFetchingDetail.value = true
             error.value = null
 
             try {
                 const response = await apiClient.get('/admin/bookings/detail', {
-                    params: { id: missingIds }
+                    params: { id: missingIds },
+                    signal: currentController.signal,
                 })
 
                 const responseData = response.data
-                const fetchedList = Array.isArray(responseData.data)
-                    ? responseData.data
-                    : (Array.isArray(responseData) ? responseData : [])
+                const fetchedList = unwrapList(responseData)
 
                 const nextDetailsMap = new Map(bookingDetails.value)
 
@@ -215,19 +149,25 @@ export const useBookingStore = defineStore('booking', () => {
                         const bookingId = detailData.booking_record.id
 
                         if (nextDetailsMap.size >= 50 && !nextDetailsMap.has(bookingId)) {
-                            const firstKey = nextDetailsMap.keys().next().value
-                            nextDetailsMap.delete(firstKey)
+                            evictOldestCacheEntry(nextDetailsMap)
                         }
 
-                        nextDetailsMap.set(bookingId, structuredClone(toRaw(detailData)))
+                        nextDetailsMap.set(bookingId, cloneRaw(detailData))
                     }
                 })
 
                 bookingDetails.value = nextDetailsMap
             } catch (err) {
+                if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                    return validNumericIds
+                        .map(id => bookingDetails.value.get(id))
+                        .filter(Boolean);
+                }
                 error.value = err.response?.data?.message || 'Failed to fetch booking details'
             } finally {
-                isFetching.value = false
+                if (detailController === currentController) {
+                    isFetchingDetail.value = false
+                }
             }
         }
 
@@ -255,10 +195,10 @@ export const useBookingStore = defineStore('booking', () => {
 
         validNumericIds.forEach(id => {
             if (bookingsMap.value.has(id)) {
-                backupBookings.push(structuredClone(toRaw(bookingsMap.value.get(id))))
+                backupBookings.push(cloneRaw(bookingsMap.value.get(id)))
             }
             if (bookingDetails.value.has(id)) {
-                backupDetails.push(structuredClone(toRaw(bookingDetails.value.get(id))))
+                backupDetails.push(cloneRaw(bookingDetails.value.get(id)))
             }
         })
 
@@ -267,12 +207,12 @@ export const useBookingStore = defineStore('booking', () => {
 
         validNumericIds.forEach(id => {
             if (nextBookingsMap.has(id)) {
-                const clonedBooking = structuredClone(toRaw(nextBookingsMap.get(id)))
+                const clonedBooking = cloneRaw(nextBookingsMap.get(id))
                 clonedBooking.booking_records.status = 'approved'
                 nextBookingsMap.set(id, clonedBooking)
             }
             if (nextDetailsMap.has(id)) {
-                const clonedDetail = structuredClone(toRaw(nextDetailsMap.get(id)))
+                const clonedDetail = cloneRaw(nextDetailsMap.get(id))
                 clonedDetail.booking_record.status = 'approved'
                 nextDetailsMap.set(id, clonedDetail)
             }
@@ -332,10 +272,10 @@ export const useBookingStore = defineStore('booking', () => {
 
         validNumericIds.forEach(id => {
             if (bookingsMap.value.has(id)) {
-                backupBookings.push(structuredClone(toRaw(bookingsMap.value.get(id))))
+                backupBookings.push(cloneRaw(bookingsMap.value.get(id)))
             }
             if (bookingDetails.value.has(id)) {
-                backupDetails.push(structuredClone(toRaw(bookingDetails.value.get(id))))
+                backupDetails.push(cloneRaw(bookingDetails.value.get(id)))
             }
         })
 
@@ -344,12 +284,12 @@ export const useBookingStore = defineStore('booking', () => {
 
         validNumericIds.forEach(id => {
             if (nextBookingsMap.has(id)) {
-                const clonedBooking = structuredClone(toRaw(nextBookingsMap.get(id)))
+                const clonedBooking = cloneRaw(nextBookingsMap.get(id))
                 clonedBooking.booking_records.status = 'rejected'
                 nextBookingsMap.set(id, clonedBooking)
             }
             if (nextDetailsMap.has(id)) {
-                const clonedDetail = structuredClone(toRaw(nextDetailsMap.get(id)))
+                const clonedDetail = cloneRaw(nextDetailsMap.get(id))
                 clonedDetail.booking_record.status = 'rejected'
                 nextDetailsMap.set(id, clonedDetail)
             }
@@ -407,7 +347,7 @@ export const useBookingStore = defineStore('booking', () => {
             })
 
             if (response.data instanceof Blob && response.data.type?.includes('application/json')) {
-                const parsedError = await parseBlobJsonError(response.data)
+                const parsedError = await parseBlobJsonError(response.data, 'Failed to export booking records.')
                 error.value = parsedError.message
                 validationErrors.value = parsedError.fields
                 return null
@@ -423,7 +363,7 @@ export const useBookingStore = defineStore('booking', () => {
                 filename,
             }
         } catch (err) {
-            const parsedError = await parseExportError(err)
+            const parsedError = await parseExportError(err, 'Failed to export booking records.')
             error.value = parsedError.message
             validationErrors.value = parsedError.fields
             return null
@@ -441,7 +381,6 @@ export const useBookingStore = defineStore('booking', () => {
     }
 
     return {
-        bookingsMap,
         bookings,
         isFetching,
         isMutating,
@@ -449,8 +388,6 @@ export const useBookingStore = defineStore('booking', () => {
         error,
         validationErrors,
         totalCount,
-        totalBookings,
-        bookingDetails,
 
         fetchBookings,
         fetchBookingDetails,
@@ -458,7 +395,6 @@ export const useBookingStore = defineStore('booking', () => {
         rejectBookings,
         exportBookings,
         clearError,
-        clearValidationErrors,
-        clearCache
+        clearValidationErrors
     }
 })

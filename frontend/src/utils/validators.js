@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import { parseApiDate } from './formatters'
 
 export function required(value, fieldName = 'This field') {
     if (
@@ -91,7 +92,7 @@ export function minValue(value, min, fieldName = 'This field') {
     return { valid: true, message: '' }
 }
 
-export function maxValue(value, max, fieldName = 'This field') {
+function maxValue(value, max, fieldName = 'This field') {
     const num = Number(value)
     if (isNaN(num) || num > max) {
         return { valid: false, message: `${fieldName} must not exceed ${max}.` }
@@ -142,7 +143,7 @@ export function validate(value, validators) {
     return { valid: true, message: '' }
 }
 
-export function isWebPFile(file, fieldName = 'File') {
+function isWebPFile(file, fieldName = 'File') {
     if (!file) return { valid: true, message: '' }
 
     if (file.type !== 'image/webp' && !file.name.toLowerCase().endsWith('.webp')) {
@@ -151,7 +152,7 @@ export function isWebPFile(file, fieldName = 'File') {
     return { valid: true, message: '' }
 }
 
-export function minFileSize(file, minSizeKB = 1, fieldName = 'File') {
+function minFileSize(file, minSizeKB = 1, fieldName = 'File') {
     if (!file || minSizeKB <= 0) return { valid: true, message: '' }
 
     const minSizeBytes = minSizeKB * 1024
@@ -161,7 +162,7 @@ export function minFileSize(file, minSizeKB = 1, fieldName = 'File') {
     return { valid: true, message: '' }
 }
 
-export function maxFileSize(file, maxSizeMB, fieldName = 'File') {
+function maxFileSize(file, maxSizeMB, fieldName = 'File') {
     if (!file) return { valid: true, message: '' }
 
     const maxSizeBytes = maxSizeMB * 1024 * 1024
@@ -208,7 +209,7 @@ export function validateFileArray(files, maxFiles = 4, maxSizeMB = 2, fieldName 
 export function isValidDate(value, fieldName = 'Date') {
     if (!value) return { valid: true, message: '' }
 
-    if (!dayjs(value).isValid()) {
+    if (!parseApiDate(value).isValid()) {
         return { valid: false, message: `${fieldName} is not a valid date format.` }
     }
     return { valid: true, message: '' }
@@ -217,10 +218,10 @@ export function isValidDate(value, fieldName = 'Date') {
 export function minDateToday(value, fieldName = 'Date') {
     if (!value) return { valid: true, message: '' }
 
-    const date = dayjs(value).startOf('day')
+    const date = parseApiDate(value).startOf('day')
     const today = dayjs().startOf('day')
 
-    if (date.isBefore(today)) {
+    if (!date.isValid() || date.isBefore(today)) {
         return { valid: false, message: `${fieldName} cannot be in the past.` }
     }
     return { valid: true, message: '' }
@@ -229,8 +230,8 @@ export function minDateToday(value, fieldName = 'Date') {
 export function isAfterDate(value, compareDate, fieldName = 'Date', compareFieldName = 'previous date') {
     if (!value || !compareDate) return { valid: true, message: '' }
 
-    const date = dayjs(value).startOf('day')
-    const compare = dayjs(compareDate).startOf('day')
+    const date = parseApiDate(value).startOf('day')
+    const compare = parseApiDate(compareDate).startOf('day')
 
     if (date.isBefore(compare) || date.isSame(compare)) {
         return { valid: false, message: `${fieldName} must be strictly after ${compareFieldName}.` }
@@ -251,6 +252,38 @@ export function isPositiveInteger(value, fieldName = 'This field') {
         }
     }
     return { valid: true, message: '' }
+}
+
+export const optionalPositiveInteger = isPositiveInteger
+
+export function oneOf(allowedValues, message, { optionalAll = false } = {}) {
+    return v => {
+        if (!v || String(v).trim() === '') {
+            return { valid: true, message: '' }
+        }
+        const normalized = String(v).trim().toLowerCase()
+        if (optionalAll && normalized === 'all') {
+            return { valid: true, message: '' }
+        }
+        if (!allowedValues.includes(normalized)) {
+            return { valid: false, message }
+        }
+        return { valid: true, message: '' }
+    }
+}
+
+export function createDateRangeRules(formData, { startField = 'start_date', endField = 'end_date' } = {}) {
+    return {
+        [startField]: [
+            v => required(v, 'Start Date'),
+            v => isStrictIsoDate(v, 'Start Date')
+        ],
+        [endField]: [
+            v => required(v, 'End Date'),
+            v => isStrictIsoDate(v, 'End Date'),
+            v => isSameOrAfterDate(v, formData[startField], 'End Date', 'Start Date')
+        ]
+    }
 }
 
 export function isStrictIsoDate(value, fieldName = 'Date') {
@@ -286,11 +319,11 @@ export function isStrictIsoDate(value, fieldName = 'Date') {
     return { valid: true, message: '' }
 }
 
-export function isSameOrAfterDate(value, compareDate, fieldName = 'End Date', compareFieldName = 'Start Date') {
+function isSameOrAfterDate(value, compareDate, fieldName = 'End Date', compareFieldName = 'Start Date') {
     if (!value || !compareDate) return { valid: true, message: '' }
 
-    const target = dayjs(String(value).trim()).startOf('day')
-    const baseline = dayjs(String(compareDate).trim()).startOf('day')
+    const target = parseApiDate(String(value).trim()).startOf('day')
+    const baseline = parseApiDate(String(compareDate).trim()).startOf('day')
 
     if (!target.isValid() || !baseline.isValid()) {
         return { valid: true, message: '' }

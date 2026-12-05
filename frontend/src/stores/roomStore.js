@@ -1,7 +1,20 @@
 import { defineStore } from "pinia";
-import { ref, computed, toRaw } from "vue";
+import { ref, computed } from "vue";
 import apiClient from "@/services/api";
 import { immutableSet } from "@/utils/mapUtils";
+import {
+    getValidNumericId,
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    parseBlobJsonError,
+    parseExportError,
+    extractFilenameFromHeader,
+    normalizeExportStatus,
+    unwrapList,
+    unwrapSingleItem,
+    evictOldestCacheEntry,
+} from "@/stores/helpers";
 
 export const useRoomStore = defineStore('room', () => {
     let controller = null
@@ -19,80 +32,9 @@ export const useRoomStore = defineStore('room', () => {
     const cache = new Map()
 
     const rooms = computed(() => Array.from(roomMap.value.values()))
-    const totalRooms = computed(() => roomMap.value.size)
-
-    function getValidNumericId(id) {
-        if (typeof id === 'number' || typeof id === 'string') {
-            const num = Number(id)
-            if (Number.isInteger(num) && num > 0) {
-                return num
-            }
-        }
-        return null
-    }
-
-    function extractValidationErrorsFromObject(data) {
-        if (!data || typeof data !== 'object') return {}
-        if (data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) return data.errors
-        if (data.error && typeof data.error === 'object' && !Array.isArray(data.error)) return data.error
-        if (data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)) return data.fields
-        return {}
-    }
-
-    async function parseBlobJsonError(blob, fallbackMessage = 'Failed to export room records.') {
-        try {
-            const rawText = await blob.text()
-            const parsed = JSON.parse(rawText)
-            return {
-                message: parsed?.message || fallbackMessage,
-                fields: extractValidationErrorsFromObject(parsed),
-            }
-        } catch {
-            return {
-                message: fallbackMessage,
-                fields: {},
-            }
-        }
-    }
-
-    async function parseExportError(err) {
-        const responseData = err.response?.data
-        if (responseData instanceof Blob) {
-            return parseBlobJsonError(responseData)
-        }
-
-        return {
-            message: responseData?.message || 'Failed to export room records.',
-            fields: extractValidationErrors(err),
-        }
-    }
-
-    function extractFilenameFromHeader(dispositionHeader, fallback = 'rooms.csv') {
-        if (!dispositionHeader || typeof dispositionHeader !== 'string') return fallback
-        const utfMatch = dispositionHeader.match(/filename\*=UTF-8''([^;]+)/i)
-        if (utfMatch?.[1]) return decodeURIComponent(utfMatch[1].trim())
-
-        const plainMatch = dispositionHeader.match(/filename="?([^";]+)"?/i)
-        if (plainMatch?.[1]) return plainMatch[1].trim()
-
-        return fallback
-    }
-
-    function normalizeExportStatus(rawStatus) {
-        if (!rawStatus || typeof rawStatus !== 'string') return undefined
-        const normalized = rawStatus.trim().toLowerCase()
-        if (!normalized || normalized === 'all') return undefined
-        return normalized
-    }
 
     function clearCache() {
         cache.clear()
-    }
-
-    function getRoomById(id) {
-        const numericId = Number(id)
-        if (isNaN(numericId)) return undefined
-        return roomMap.value.get(numericId)
     }
 
     async function fetchRooms(page, params = {}) {
@@ -150,9 +92,7 @@ export const useRoomStore = defineStore('room', () => {
             })
 
             const responseData = response.data
-            const rawList = Array.isArray(responseData.data)
-                ? responseData.data
-                : (Array.isArray(responseData) ? responseData : []);
+            const rawList = unwrapList(responseData)
 
             const newMap = new Map()
             rawList.forEach((room) => {
@@ -166,10 +106,7 @@ export const useRoomStore = defineStore('room', () => {
             const metaTotal = responseData.meta?.total ?? response.headers['x-total-count']
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length
 
-            if (cache.size >= 50) {
-                const firstKey = cache.keys().next().value
-                cache.delete(firstKey)
-            }
+            evictOldestCacheEntry(cache)
 
             if (rawList.length > 0) {
                 cache.set(cacheKey, {
@@ -201,25 +138,33 @@ export const useRoomStore = defineStore('room', () => {
             return roomMap.value.get(numericId)
         }
 
-        isFetching.value = true
+        detailController?.abort()
+        const currentController = new AbortController()
+        detailController = currentController
+
+        isFetchingDetail.value = true
         error.value = null
 
         try {
-            const response = await apiClient.get(`/admin/rooms/${numericId}`)
-            const responseData = response.data
-            const roomData = Array.isArray(responseData.data)
-                ? responseData.data[0]
-                : (responseData.data || responseData)
+            const response = await apiClient.get(`/admin/rooms/${numericId}`, {
+                signal: currentController.signal,
+            })
+            const roomData = unwrapSingleItem(response.data)
 
             if (roomData && roomData.id) {
                 roomMap.value = immutableSet(roomMap.value, roomData.id, roomData)
             }
             return roomData
         } catch (err) {
+            if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                return null
+            }
             error.value = err.response?.data?.message || 'Failed to fetch room details'
             return null
         } finally {
-            isFetching.value = false
+            if (detailController === currentController) {
+                isFetchingDetail.value = false
+            }
         }
     }
 
@@ -268,10 +213,6 @@ export const useRoomStore = defineStore('room', () => {
                 isFetchingDetail.value = false
             }
         }
-    }
-
-    function extractValidationErrors(err) {
-        return extractValidationErrorsFromObject(err.response?.data)
     }
 
     async function createRoom(roomData) {
@@ -349,17 +290,7 @@ export const useRoomStore = defineStore('room', () => {
 
     async function deleteRoom(payloadIds) {
         const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
-
-        const validNumericIds = idArray.reduce((acc, item) => {
-            if (typeof item === 'number' || typeof item === 'string') {
-                const num = Number(item);
-
-                if (Number.isInteger(num) && num > 0) {
-                    acc.push(num);
-                }
-            }
-            return acc;
-        }, []);
+        const validNumericIds = getValidNumericIds(idArray);
 
         if (validNumericIds.length === 0) {
             const idText = idArray.length > 1 ? 'IDs' : 'ID';
@@ -373,7 +304,7 @@ export const useRoomStore = defineStore('room', () => {
 
         const deletedRoomsBackup = validNumericIds.reduce((acc, id) => {
             if (roomMap.value.has(id)) {
-                acc.push(structuredClone(toRaw(roomMap.value.get(id))));
+                acc.push(cloneRaw(roomMap.value.get(id)));
             }
             return acc;
         }, []);
@@ -431,7 +362,7 @@ export const useRoomStore = defineStore('room', () => {
             })
 
             if (response.data instanceof Blob && response.data.type?.includes('application/json')) {
-                const parsedError = await parseBlobJsonError(response.data)
+                const parsedError = await parseBlobJsonError(response.data, 'Failed to export room records.')
                 error.value = parsedError.message
                 validationErrors.value = parsedError.fields
                 return null
@@ -447,7 +378,7 @@ export const useRoomStore = defineStore('room', () => {
                 filename,
             }
         } catch (err) {
-            const parsedError = await parseExportError(err)
+            const parsedError = await parseExportError(err, 'Failed to export room records.')
             error.value = parsedError.message
             validationErrors.value = parsedError.fields
             return null
@@ -465,18 +396,14 @@ export const useRoomStore = defineStore('room', () => {
     }
 
     return {
-        roomMap,
         rooms,
         isFetching,
         isFetchingDetail,
         isMutating,
-        isMutatingFacility,
         isExporting,
         error,
         validationErrors,
         totalCount,
-        totalRooms,
-        getRoomById,
         fetchRooms,
         fetchRoomById,
         fetchRoomDetail,
@@ -487,6 +414,5 @@ export const useRoomStore = defineStore('room', () => {
         exportRooms,
         clearError,
         clearValidationErrors,
-        clearCache,
     }
 })

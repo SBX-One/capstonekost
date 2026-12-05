@@ -1,10 +1,23 @@
 import { defineStore } from 'pinia';
-import { ref, computed, toRaw } from 'vue';
+import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
+import {
+    getValidNumericId,
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    parseBlobJsonError,
+    parseExportError,
+    extractFilenameFromHeader,
+    normalizeExportStatus,
+    unwrapList,
+    evictOldestCacheEntry,
+} from '@/stores/helpers';
 
 export const useAdminPaymentStore = defineStore('adminPayment', () => {
     let listController = null;
     let bookingsController = null;
+    let detailController = null;
 
     const paymentsMap = ref(new Map());
     const paymentDetails = ref(new Map());
@@ -21,86 +34,6 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
     const totalCount = ref(0);
 
     const payments = computed(() => Array.from(paymentsMap.value.values()));
-    const totalPayments = computed(() => paymentsMap.value.size);
-
-    function getValidNumericId(id) {
-        if (typeof id === 'number' || typeof id === 'string') {
-            const num = Number(id);
-            if (Number.isInteger(num) && num > 0) {
-                return num;
-            }
-        }
-        return null;
-    }
-
-    function getValidNumericIds(payloadIds) {
-        const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
-        return idArray.reduce((acc, item) => {
-            const num = getValidNumericId(item);
-            if (num) acc.push(num);
-            return acc;
-        }, []);
-    }
-
-    function extractValidationErrorsFromObject(data) {
-        if (!data || typeof data !== 'object') return {};
-        if (data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) return data.errors;
-        if (data.error && typeof data.error === 'object' && !Array.isArray(data.error)) return data.error;
-        if (data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)) return data.fields;
-        return {};
-    }
-
-    function extractValidationErrors(err) {
-        return extractValidationErrorsFromObject(err.response?.data);
-    }
-
-    async function parseBlobJsonError(blob, fallbackMessage = 'Failed to export payment records.') {
-        try {
-            const rawText = await blob.text();
-            const parsed = JSON.parse(rawText);
-            return {
-                message: parsed?.message || fallbackMessage,
-                fields: extractValidationErrorsFromObject(parsed),
-            };
-        } catch {
-            return {
-                message: fallbackMessage,
-                fields: {},
-            };
-        }
-    }
-
-    async function parseExportError(err) {
-        const responseData = err.response?.data;
-        if (responseData instanceof Blob) {
-            return parseBlobJsonError(responseData);
-        }
-
-        return {
-            message: responseData?.message || 'Failed to export payment records.',
-            fields: extractValidationErrors(err),
-        };
-    }
-
-    function extractFilenameFromHeader(dispositionHeader, fallback = 'payments.csv') {
-        if (!dispositionHeader || typeof dispositionHeader !== 'string') return fallback;
-        const utfMatch = dispositionHeader.match(/filename\*=UTF-8''([^;]+)/i);
-        if (utfMatch?.[1]) return decodeURIComponent(utfMatch[1].trim());
-
-        const plainMatch = dispositionHeader.match(/filename="?([^";]+)"?/i);
-        if (plainMatch?.[1]) return plainMatch[1].trim();
-
-        return fallback;
-    }
-
-    function normalizeExportStatus(rawStatus) {
-        if (!rawStatus || typeof rawStatus !== 'string') return undefined;
-        const normalized = rawStatus.trim().toLowerCase();
-        if (!normalized || normalized === 'all') return undefined;
-        if (normalized === 'partial' || normalized === 'partially_paid') return 'partially paid';
-        if (['unpaid', 'partially paid', 'paid'].includes(normalized)) return normalized;
-        return undefined;
-    }
 
     function clearCache() {
         listCache.clear();
@@ -127,7 +60,7 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
 
             cached.list.forEach(item => {
                 if (item && item.id) {
-                    newMap.set(item.id, structuredClone(item));
+                    newMap.set(item.id, cloneRaw(item));
                 }
             });
 
@@ -154,9 +87,7 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
             });
 
             const responseData = response.data;
-            const rawList = Array.isArray(responseData.data)
-                ? responseData.data
-                : (Array.isArray(responseData) ? responseData : []);
+            const rawList = unwrapList(responseData);
 
             const newMap = new Map();
             rawList.forEach(item => {
@@ -173,14 +104,11 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
                 response.headers?.['x-total-count'];
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length;
 
-            if (listCache.size >= 50) {
-                const firstKey = listCache.keys().next().value;
-                listCache.delete(firstKey);
-            }
+            evictOldestCacheEntry(listCache);
 
             if (rawList.length > 0) {
                 listCache.set(cacheKey, {
-                    list: structuredClone(rawList),
+                    list: cloneRaw(rawList),
                     total: totalCount.value,
                 });
             }
@@ -207,18 +135,21 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         const missingIds = validNumericIds.filter(id => !paymentDetails.value.has(id));
 
         if (missingIds.length > 0) {
+            detailController?.abort();
+            const currentController = new AbortController();
+            detailController = currentController;
+
             isFetchingDetail.value = true;
             error.value = null;
 
             try {
                 const response = await apiClient.get('/admin/payments/detail', {
                     params: { id: missingIds },
+                    signal: currentController.signal,
                 });
 
                 const responseData = response.data;
-                const fetchedList = Array.isArray(responseData.data)
-                    ? responseData.data
-                    : (Array.isArray(responseData) ? responseData : []);
+                const fetchedList = unwrapList(responseData);
 
                 const nextDetailsMap = new Map(paymentDetails.value);
 
@@ -228,19 +159,25 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
 
                     if (detailId) {
                         if (nextDetailsMap.size >= 50 && !nextDetailsMap.has(detailId)) {
-                            const firstKey = nextDetailsMap.keys().next().value;
-                            nextDetailsMap.delete(firstKey);
+                            evictOldestCacheEntry(nextDetailsMap);
                         }
 
-                        nextDetailsMap.set(detailId, structuredClone(toRaw(detailData)));
+                        nextDetailsMap.set(detailId, cloneRaw(detailData));
                     }
                 });
 
                 paymentDetails.value = nextDetailsMap;
             } catch (err) {
+                if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                    return validNumericIds
+                        .map(id => paymentDetails.value.get(id))
+                        .filter(Boolean);
+                }
                 error.value = err.response?.data?.message || 'Failed to fetch payment details.';
             } finally {
-                isFetchingDetail.value = false;
+                if (detailController === currentController) {
+                    isFetchingDetail.value = false;
+                }
             }
         }
 
@@ -318,7 +255,10 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
             const rawParams = {
                 start_date: params.start_date || undefined,
                 end_date: params.end_date || undefined,
-                status: normalizeExportStatus(params.status),
+                status: normalizeExportStatus(params.status, ['unpaid', 'partially paid', 'paid'], {
+                    partial: 'partially paid',
+                    partially_paid: 'partially paid',
+                }),
                 room_id: numericRoomId || undefined,
             };
 
@@ -332,7 +272,7 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
             });
 
             if (response.data instanceof Blob && response.data.type?.includes('application/json')) {
-                const parsedError = await parseBlobJsonError(response.data);
+                const parsedError = await parseBlobJsonError(response.data, 'Failed to export payment records.');
                 error.value = parsedError.message;
                 validationErrors.value = parsedError.fields;
                 return null;
@@ -348,7 +288,7 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
                 filename,
             };
         } catch (err) {
-            const parsedError = await parseExportError(err);
+            const parsedError = await parseExportError(err, 'Failed to export payment records.');
             error.value = parsedError.message;
             validationErrors.value = parsedError.fields;
             return null;
@@ -358,7 +298,6 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
     }
 
     return {
-        paymentsMap,
         payments,
         paymentDetails,
         recordableBookings,
@@ -370,7 +309,6 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         error,
         validationErrors,
         totalCount,
-        totalPayments,
 
         fetchPayments,
         fetchPaymentDetails,
@@ -379,6 +317,5 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         exportPayments,
         clearError,
         clearValidationErrors,
-        clearCache,
     };
 });

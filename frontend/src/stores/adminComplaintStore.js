@@ -1,9 +1,18 @@
 import { defineStore } from 'pinia';
-import { ref, computed, toRaw } from 'vue';
+import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
+import {
+    getValidNumericId,
+    getValidNumericIds,
+    cloneRaw,
+    extractValidationErrors,
+    unwrapList,
+    evictOldestCacheEntry,
+} from '@/stores/helpers';
 
 export const useAdminComplaintStore = defineStore('adminComplaint', () => {
     let listController = null;
+    let detailController = null;
 
     const issuesMap = ref(new Map());
     const issueDetails = ref(new Map());
@@ -17,35 +26,6 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
     const totalCount = ref(0);
 
     const issues = computed(() => Array.from(issuesMap.value.values()));
-    const totalIssues = computed(() => issuesMap.value.size);
-
-    function getValidNumericId(id) {
-        if (typeof id === 'number' || typeof id === 'string') {
-            const num = Number(id);
-            if (Number.isInteger(num) && num > 0) {
-                return num;
-            }
-        }
-        return null;
-    }
-
-    function getValidNumericIds(payloadIds) {
-        const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
-        return idArray.reduce((acc, item) => {
-            const num = getValidNumericId(item);
-            if (num) acc.push(num);
-            return acc;
-        }, []);
-    }
-
-    function extractValidationErrors(err) {
-        const data = err.response?.data;
-        if (!data || typeof data !== 'object') return {};
-        if (data.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) return data.errors;
-        if (data.error && typeof data.error === 'object' && !Array.isArray(data.error)) return data.error;
-        if (data.fields && typeof data.fields === 'object' && !Array.isArray(data.fields)) return data.fields;
-        return {};
-    }
 
     function clearCache() {
         listCache.clear();
@@ -75,7 +55,7 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
 
             cached.list.forEach(item => {
                 if (item && item.id) {
-                    newMap.set(item.id, structuredClone(item));
+                    newMap.set(item.id, cloneRaw(item));
                 }
             });
 
@@ -109,9 +89,7 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
             });
 
             const responseData = response.data;
-            const rawList = Array.isArray(responseData.data)
-                ? responseData.data
-                : (Array.isArray(responseData) ? responseData : []);
+            const rawList = unwrapList(responseData);
 
             const newMap = new Map();
             rawList.forEach(item => {
@@ -128,14 +106,11 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
                 response.headers?.['x-total-count'];
             totalCount.value = metaTotal !== undefined ? parseInt(metaTotal, 10) : rawList.length;
 
-            if (listCache.size >= 50) {
-                const firstKey = listCache.keys().next().value;
-                listCache.delete(firstKey);
-            }
+            evictOldestCacheEntry(listCache);
 
             if (rawList.length > 0) {
                 listCache.set(cacheKey, {
-                    list: structuredClone(rawList),
+                    list: cloneRaw(rawList),
                     total: totalCount.value,
                 });
             }
@@ -162,18 +137,21 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
         const missingIds = validNumericIds.filter(id => !issueDetails.value.has(id));
 
         if (missingIds.length > 0) {
+            detailController?.abort();
+            const currentController = new AbortController();
+            detailController = currentController;
+
             isFetchingDetail.value = true;
             error.value = null;
 
             try {
                 const response = await apiClient.get('/admin/issues/detail', {
                     params: { id: missingIds },
+                    signal: currentController.signal,
                 });
 
                 const responseData = response.data;
-                const fetchedList = Array.isArray(responseData.data)
-                    ? responseData.data
-                    : (Array.isArray(responseData) ? responseData : []);
+                const fetchedList = unwrapList(responseData);
 
                 const nextDetailsMap = new Map(issueDetails.value);
 
@@ -183,19 +161,25 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
 
                     if (detailId) {
                         if (nextDetailsMap.size >= 50 && !nextDetailsMap.has(detailId)) {
-                            const firstKey = nextDetailsMap.keys().next().value;
-                            nextDetailsMap.delete(firstKey);
+                            evictOldestCacheEntry(nextDetailsMap);
                         }
 
-                        nextDetailsMap.set(detailId, structuredClone(toRaw(detailData)));
+                        nextDetailsMap.set(detailId, cloneRaw(detailData));
                     }
                 });
 
                 issueDetails.value = nextDetailsMap;
             } catch (err) {
+                if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {
+                    return validNumericIds
+                        .map(id => issueDetails.value.get(id))
+                        .filter(Boolean);
+                }
                 error.value = err.response?.data?.message || 'Failed to fetch complaint details.';
             } finally {
-                isFetchingDetail.value = false;
+                if (detailController === currentController) {
+                    isFetchingDetail.value = false;
+                }
             }
         }
 
@@ -264,7 +248,6 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
         error,
         validationErrors,
         totalCount,
-        totalIssues,
 
         fetchIssues,
         fetchIssueDetails,
@@ -272,6 +255,5 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
         resolveIssue,
         clearError,
         clearValidationErrors,
-        clearCache,
     };
 });
