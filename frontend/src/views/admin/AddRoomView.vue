@@ -5,6 +5,7 @@ import { useRoom } from '@/composables/useRoom';
 import { useRoomValidation } from '@/composables/useRoomValidation';
 import { useRoomMeta } from '@/composables/useRoomMeta';
 import { sanitizeRoomPayload } from '@/utils/sanitizers';
+import { formatRupiahDigits } from '@/utils/formatters';
 
 import AppDropdown from '@/components/common/AppDropdown.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
@@ -14,7 +15,7 @@ import RoomImageUploader from '@/components/rooms/RoomImageUploader.vue';
 import AddFacilityModal from '@/components/rooms/AddFacilityModal.vue';
 
 const router = useRouter();
-const { createRoom, addFacility, isMutating, formatRupiah } = useRoom();
+const { createRoom, addFacility, isMutating } = useRoom();
 const { validateAll, validateField, errors, setFieldError } = useRoomValidation();
 const { roomTypes, floors, facilities, fetchRoomMeta } = useRoomMeta();
 
@@ -71,7 +72,7 @@ const handlePriceInput = event => {
     setFieldError('price', '');
     const numericValue = event.target.value.replace(/[^0-9]/g, '');
     form.price = numericValue ? Number(numericValue) : '';
-    displayPrice.value = numericValue ? formatRupiah(Number(numericValue)).replace(/Rp\s?/g, '').trim() : '';
+    displayPrice.value = numericValue ? formatRupiahDigits(Number(numericValue)) : '';
 };
 
 const adjustPrice = amount => {
@@ -81,7 +82,7 @@ const adjustPrice = amount => {
         displayPrice.value = '';
     } else {
         form.price = newPrice;
-        displayPrice.value = formatRupiah(newPrice).replace(/Rp\s?/g, '').trim();
+        displayPrice.value = formatRupiahDigits(newPrice);
     }
     validateField('price', form.price);
 };

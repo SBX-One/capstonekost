@@ -3,6 +3,7 @@ import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
 import { useRouter, onBeforeRouteLeave } from 'vue-router';
 import { useAdminPayment } from '@/composables/useAdminPayment';
 import { useRecordPaymentValidation } from '@/composables/useRecordPaymentValidation';
+import { formatRupiah } from '@/utils/formatters';
 
 import AppDropdown from '@/components/common/AppDropdown.vue';
 import AppCalendarDropdown from '@/components/common/AppCalendarDropdown.vue';
@@ -23,7 +24,6 @@ const {
     fetchRecordableBookings,
     submitPaymentRecord,
     clearError,
-    formatRupiah,
 } = useAdminPayment();
 
 const form = reactive({
@@ -88,7 +88,7 @@ const handleAmountInput = event => {
     setFieldError('amount', '');
     const numericValue = event.target.value.replace(/[^0-9]/g, '').slice(0, 15);
     form.amount = numericValue ? Number(numericValue) : '';
-    displayAmount.value = numericValue ? formatRupiah(Number(numericValue)).replace(/Rp\s?/g, 'Rp ').trim() : '';
+    displayAmount.value = numericValue ? formatRupiah(Number(numericValue)) : '';
     event.target.value = displayAmount.value;
 };
 

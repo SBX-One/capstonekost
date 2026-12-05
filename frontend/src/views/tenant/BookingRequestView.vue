@@ -1,7 +1,6 @@
 <script setup>
 import { reactive, computed, watch, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import dayjs from 'dayjs';
 
 import BookingContactCard from '@/components/booking/BookingContactCard.vue';
 import BookingPeriodCard from '@/components/booking/BookingPeriodCard.vue';
@@ -11,6 +10,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useBookingValidation } from '@/composables/useBookingValidation';
 import { useTenantBooking } from '@/composables/useTenantBooking';
+import { parseApiDate } from '@/utils/formatters';
 
 const props = defineProps({
     id: {
@@ -23,7 +23,7 @@ const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
-const { fetchTenantRoomById, getRoomById, isFetching: isRoomFetching, formatRupiah } = useTenantRoom();
+const { fetchTenantRoomById, getRoomById, isFetchingDetail: isRoomFetching } = useTenantRoom();
 const roomDetail = computed(() => getRoomById(props.id));
 
 const { submitBooking, isMutating: isSubmitting, error: submitError, clearError } = useTenantBooking();
@@ -41,8 +41,9 @@ const { validateAll, validateField, errors, setFieldError, isValid } = useBookin
 watch(
     () => route.query.moveIn,
     newDateParams => {
-        if (newDateParams && dayjs(newDateParams).isValid()) {
-            form.moveIn = dayjs(newDateParams).format('YYYY-MM-DD');
+        const parsed = parseApiDate(newDateParams);
+        if (parsed.isValid()) {
+            form.moveIn = parsed.format('YYYY-MM-DD');
             validateField('moveIn', form.moveIn);
         }
     },
@@ -78,8 +79,8 @@ watch(
 const rentalDurationMonths = computed(() => {
     if (!form.moveIn || !form.moveOut) return 0;
 
-    const start = dayjs(form.moveIn).startOf('day');
-    const end = dayjs(form.moveOut).startOf('day');
+    const start = parseApiDate(form.moveIn).startOf('day');
+    const end = parseApiDate(form.moveOut).startOf('day');
 
     if (!start.isValid() || !end.isValid() || end.isBefore(start) || end.isSame(start)) return 0;
 
@@ -119,8 +120,8 @@ const handleSubmit = async () => {
         name: form.fullName,
         email: form.email,
         phone: form.phoneNumber,
-        move_in: dayjs(form.moveIn).format('YYYY-MM-DD'),
-        move_out: dayjs(form.moveOut).format('YYYY-MM-DD'),
+        move_in: parseApiDate(form.moveIn).format('YYYY-MM-DD'),
+        move_out: parseApiDate(form.moveOut).format('YYYY-MM-DD'),
         rental_duration: rentalDurationMonths.value,
     };
 
@@ -230,7 +231,6 @@ const handleSubmit = async () => {
                         :total-price="totalPrice"
                         :is-valid="!isSubmitDisabled"
                         :is-submitting="isSubmitting"
-                        :format-rupiah="formatRupiah"
                         @submit="handleSubmit"
                     />
                 </div>

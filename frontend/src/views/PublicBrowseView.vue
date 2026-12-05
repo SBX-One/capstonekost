@@ -22,7 +22,7 @@ function scrollAfterPagination() {
     }
 }
 
-const { rooms, isFetching, totalCount, fetchTenantRooms } = useTenantRoom();
+const { rooms, isFetching, totalCount, fetchTenantRooms, navigateToDetail } = useTenantRoom();
 
 const ITEMS_PER_PAGE = 9;
 
@@ -112,7 +112,7 @@ onMounted(() => {
                 </template>
 
                 <template v-else-if="rooms.length > 0">
-                    <RoomCard v-for="room in rooms" :key="room.id" :room="room" />
+                    <RoomCard v-for="room in rooms" :key="room.id" :room="room" @view="navigateToDetail" />
                 </template>
 
                 <div v-else class="col-span-full w-full py-20 flex flex-col items-center justify-center text-center px-4">

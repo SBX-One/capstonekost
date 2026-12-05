@@ -1,7 +1,8 @@
 <script setup>
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAdminDashboard } from '@/composables/useAdminDashboard';
+import { formatRupiah, formatDate } from '@/utils/formatters';
 import DashboardBaseCard from '@/components/dashboard/DashboardBaseCard.vue';
 import DashboardMetricCard from '@/components/dashboard/DashboardMetricCard.vue';
 import RoomOccupancyChart from '@/components/dashboard/RoomOccupancyChart.vue';
@@ -11,13 +12,30 @@ import AdminBookingTable from '@/components/booking/AdminBookingTable.vue';
 const router = useRouter();
 const { dashboardData, isLoading, error, fetchDashboardData } = useAdminDashboard();
 
-const formatRupiah = number => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0,
-    }).format(number);
-};
+const currentMonthLabel = formatDate(new Date(), 'MMMM YYYY');
+
+const metrics = computed(() => ({
+    total_rooms: dashboardData.value?.metrics?.total_rooms ?? 0,
+    active_bookings: dashboardData.value?.metrics?.active_bookings ?? 0,
+    payments_this_month: dashboardData.value?.metrics?.payments_this_month ?? 0,
+}));
+
+const occupancy = computed(() => ({
+    total: dashboardData.value?.room_occupancy?.total ?? 0,
+    occupied: dashboardData.value?.room_occupancy?.occupied ?? 0,
+    available: dashboardData.value?.room_occupancy?.available ?? 0,
+}));
+
+const bookingStatusOverview = computed(() => ({
+    pending: dashboardData.value?.booking_status_overview?.pending ?? 0,
+    approved: dashboardData.value?.booking_status_overview?.approved ?? 0,
+    active: dashboardData.value?.booking_status_overview?.active ?? 0,
+    completed: dashboardData.value?.booking_status_overview?.completed ?? 0,
+    cancelled: dashboardData.value?.booking_status_overview?.cancelled ?? 0,
+    rejected: dashboardData.value?.booking_status_overview?.rejected ?? 0,
+}));
+
+const recentBookings = computed(() => (Array.isArray(dashboardData.value?.recent_bookings) ? dashboardData.value.recent_bookings : []));
 
 const goToPage = routeName => {
     router.push({ name: routeName });
@@ -54,7 +72,7 @@ onMounted(() => {
                         </clipPath>
                     </defs>
                 </svg>
-                October 2026
+                {{ currentMonthLabel }}
             </button>
         </header>
 
@@ -73,25 +91,25 @@ onMounted(() => {
 
         <template v-else-if="dashboardData">
             <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <DashboardMetricCard label="TOTAL ROOMS" :value="dashboardData.metrics.total_rooms" description="Registered rooms" @click-action="goToPage('admin-rooms')" />
-                <DashboardMetricCard label="ACTIVE BOOKINGS" :value="dashboardData.metrics.active_bookings" description="Currently active" @click-action="goToPage('admin-bookings')" />
+                <DashboardMetricCard label="TOTAL ROOMS" :value="metrics.total_rooms" description="Registered rooms" @click-action="goToPage('admin-rooms')" />
+                <DashboardMetricCard label="ACTIVE BOOKINGS" :value="metrics.active_bookings" description="Currently active" @click-action="goToPage('admin-bookings')" />
                 <DashboardMetricCard
                     label="PAYMENTS THIS MONTH"
-                    :value="formatRupiah(dashboardData.metrics.payments_this_month)"
-                    description="October 2026"
+                    :value="formatRupiah(metrics.payments_this_month)"
+                    :description="currentMonthLabel"
                     @click-action="goToPage('admin-payments')"
                 />
             </section>
 
             <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <RoomOccupancyChart :total-rooms="dashboardData.room_occupancy.total" :occupied="dashboardData.room_occupancy.occupied" :available="dashboardData.room_occupancy.available" />
+                <RoomOccupancyChart :total-rooms="occupancy.total" :occupied="occupancy.occupied" :available="occupancy.available" />
                 <BookingStatusChart
-                    :pending="dashboardData.booking_status_overview.pending"
-                    :approved="dashboardData.booking_status_overview.approved"
-                    :active="dashboardData.booking_status_overview.active"
-                    :completed="dashboardData.booking_status_overview.completed"
-                    :cancelled="dashboardData.booking_status_overview.cancelled"
-                    :rejected="dashboardData.booking_status_overview.rejected"
+                    :pending="bookingStatusOverview.pending"
+                    :approved="bookingStatusOverview.approved"
+                    :active="bookingStatusOverview.active"
+                    :completed="bookingStatusOverview.completed"
+                    :cancelled="bookingStatusOverview.cancelled"
+                    :rejected="bookingStatusOverview.rejected"
                 />
             </section>
 
@@ -109,10 +127,10 @@ onMounted(() => {
                         </button>
                     </template>
 
-                    <AdminBookingTable :bookings="dashboardData.recent_bookings" variant="dashboard" :is-loading="false" @view="booking => console.log('View detail:', booking.id)" />
+                    <AdminBookingTable :bookings="recentBookings" variant="dashboard" :is-loading="false" @view="goToPage('admin-bookings')" />
 
                     <template #footer>
-                        <p class="text-body-md text-text-secondary">Showing {{ dashboardData.recent_bookings.length }} of the latest bookings</p>
+                        <p class="text-body-md text-text-secondary">Showing {{ recentBookings.length }} of the latest bookings</p>
                     </template>
                 </DashboardBaseCard>
             </section>

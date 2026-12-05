@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAdminPayment } from '@/composables/useAdminPayment';
-import { useExportPaymentValidation } from '@/composables/useExportPaymentValidation';
+import { useExportPaymentValidation, PAYMENT_EXPORT_STATUS_OPTIONS } from '@/composables/useExportPaymentValidation';
 import { useRoom } from '@/composables/useRoom';
 import { usePagination } from '@/composables/usePagination';
 
@@ -12,11 +12,9 @@ import AppExportModal from '@/components/common/AppExportModal.vue';
 import AdminPaymentTable from '@/components/payment/AdminPaymentTable.vue';
 import PaymentDetailModal from '@/components/payment/PaymentDetailModal.vue';
 
-const PAYMENT_STATUS_OPTIONS = Object.freeze([
+const PAYMENT_STATUS_FILTER_OPTIONS = Object.freeze([
     { label: 'All Status', value: '' },
-    { label: 'Unpaid', value: 'unpaid' },
-    { label: 'Partially Paid', value: 'partially paid' },
-    { label: 'Paid', value: 'paid' },
+    ...PAYMENT_EXPORT_STATUS_OPTIONS,
 ]);
 
 const router = useRouter();
@@ -32,7 +30,7 @@ const {
     getPaymentDetailById,
     fetchPayments,
     fetchPaymentDetails,
-    exportPayments,
+    downloadPaymentsCsv,
     clearError,
     clearValidationErrors,
 } = useAdminPayment();
@@ -64,7 +62,7 @@ const exportModalFilters = computed(() => [
         key: 'status',
         label: 'Payment Status',
         placeholder: 'All Status',
-        options: PAYMENT_STATUS_OPTIONS,
+        options: PAYMENT_STATUS_FILTER_OPTIONS,
     },
     {
         key: 'room_id',
@@ -157,19 +155,8 @@ function handleCloseExportModal() {
 }
 
 async function handleExportSubmit(filterParams) {
-    const result = await exportPayments(filterParams);
-    if (!result) return;
-
-    if (result.blob instanceof Blob) {
-        const blobUrl = URL.createObjectURL(result.blob);
-        const link = document.createElement('a');
-        link.href = blobUrl;
-        link.download = result.filename || 'payments.csv';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(blobUrl);
-    }
+    const success = await downloadPaymentsCsv(filterParams);
+    if (!success) return;
 
     handleCloseExportModal();
 }

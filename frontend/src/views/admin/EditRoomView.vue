@@ -7,6 +7,7 @@ import { useRoom } from '@/composables/useRoom';
 import { useRoomValidation } from '@/composables/useRoomValidation';
 import { useRoomMeta } from '@/composables/useRoomMeta';
 import { sanitizeRoomPayload } from '@/utils/sanitizers';
+import { formatRupiahDigits } from '@/utils/formatters';
 
 import AppDropdown from '@/components/common/AppDropdown.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
@@ -20,7 +21,7 @@ const props = defineProps({
 });
 
 const router = useRouter();
-const { fetchRoomById, updateRoom, addFacility, isMutating, isFetching, formatRupiah } = useRoom();
+const { fetchRoomById, updateRoom, addFacility, isMutating, isFetchingDetail } = useRoom();
 const { validateAll, validateField, errors, setFieldError } = useRoomValidation(true);
 const { roomTypes, floors, facilities, fetchRoomMeta } = useRoomMeta();
 
@@ -69,7 +70,7 @@ const loadExistingRoomData = async () => {
         form.room_type = data.room_type?.id?.toString() || data.room_type?.toString();
         form.floor = data.floor?.toString();
         form.price = data.price;
-        if (data.price) displayPrice.value = formatRupiah(data.price).replace(/Rp\s?/g, '').trim();
+        if (data.price) displayPrice.value = formatRupiahDigits(data.price);
         form.overview = data.overview || '';
         form.description = data.description || '';
         form.rules = data.rules || '';
@@ -125,7 +126,7 @@ const handlePriceInput = event => {
     setFieldError('price', '');
     const numericValue = event.target.value.replace(/[^0-9]/g, '');
     form.price = numericValue ? Number(numericValue) : '';
-    displayPrice.value = numericValue ? formatRupiah(Number(numericValue)).replace(/Rp\s?/g, '').trim() : '';
+    displayPrice.value = numericValue ? formatRupiahDigits(Number(numericValue)) : '';
 };
 
 const adjustPrice = amount => {
@@ -135,7 +136,7 @@ const adjustPrice = amount => {
         displayPrice.value = '';
     } else {
         form.price = newPrice;
-        displayPrice.value = formatRupiah(newPrice).replace(/Rp\s?/g, '').trim();
+        displayPrice.value = formatRupiahDigits(newPrice);
     }
     validateField('price', form.price);
 };
@@ -201,7 +202,7 @@ const submitForm = async () => {
             <p class="text-body-lg text-text-secondary">Update room details, facilities, pricing, and photos.</p>
         </div>
 
-        <div v-if="isFetching" class="flex justify-center items-center h-64">
+        <div v-if="isFetchingDetail" class="flex justify-center items-center h-64">
             <p class="text-body-lg text-text-secondary">Loading room data...</p>
         </div>
 

@@ -1,12 +1,15 @@
 <script setup>
-import { computed, onMounted, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useAuthStore } from '@/stores/authStore';
+import { WHATSAPP_CONTACT_NUMBER, formatDate } from '@/utils/formatters';
 
 import RoomDetailGallery from '@/components/rooms/detail/RoomDetailGallery.vue';
 import RoomDetailInfo from '@/components/rooms/detail/RoomDetailInfo.vue';
 import RoomDetailSidebar from '@/components/rooms/detail/RoomDetailSidebar.vue';
+import AppWhatsAppModal from '@/components/common/AppWhatsAppModal.vue';
+import AppLoginModal from '@/components/common/AppLoginModal.vue';
 
 const props = defineProps({
     id: {
@@ -16,10 +19,19 @@ const props = defineProps({
 });
 
 const router = useRouter();
+const route = useRoute();
 const authStore = useAuthStore();
-const { fetchTenantRoomById, getRoomById, isFetching } = useTenantRoom();
+const { fetchTenantRoomById, getRoomById, isFetchingDetail } = useTenantRoom();
 
 const room = computed(() => getRoomById(props.id));
+
+const isWhatsAppModalOpen = ref(false);
+const isLoginModalOpen = ref(false);
+
+const whatsappMessage = computed(() => {
+    const roomName = room.value?.name || `Room #${props.id}`;
+    return `Hello, I would like to ask about the availability of "${roomName}".`;
+});
 
 const loadRoomData = async roomId => {
     try {
@@ -50,26 +62,32 @@ const handleBack = () => {
 };
 
 const handleAskClick = () => {
-    console.log('Open Ask Owner Modal for Room ID:', props.id);
+    isWhatsAppModalOpen.value = true;
+};
+
+const handleLoginModalSubmit = () => {
+    isLoginModalOpen.value = false;
+    router.push({ name: 'login', query: { redirect: route.fullPath } });
 };
 
 const handleBookClick = payload => {
-    if (authStore.isAuthenticated) {
-        const selectedDate = payload?.checkInDate || dayjs().format('YYYY-MM-DD');
-
-        router.push({
-            name: 'tenant-booking-request',
-            params: { id: props.id },
-            query: { moveIn: selectedDate },
-        });
-    } else {
-        console.log('User not logged in. Redirecting to login...');
+    if (!authStore.isAuthenticated) {
+        isLoginModalOpen.value = true;
+        return;
     }
+
+    const selectedDate = payload?.checkInDate || formatDate(new Date(), 'YYYY-MM-DD');
+
+    router.push({
+        name: 'tenant-booking-request',
+        params: { id: props.id },
+        query: { moveIn: selectedDate },
+    });
 };
 </script>
 
 <template>
-    <div class="w-full px-6 md:px-12 py-8 md:py-1200" :aria-busy="isFetching">
+    <div class="w-full px-6 md:px-12 py-8 md:py-1200" :aria-busy="isFetchingDetail">
         <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-6 w-fit cursor-pointer focus:outline-none">
             <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
@@ -78,7 +96,7 @@ const handleBookClick = payload => {
             <span class="text-body-lg font-medium">Back to Room</span>
         </button>
 
-        <div v-if="isFetching && !room" class="flex flex-col w-full gap-8 md:gap-14 animate-pulse">
+        <div v-if="isFetchingDetail && !room" class="flex flex-col w-full gap-8 md:gap-14 animate-pulse">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 w-full">
                 <div class="lg:col-span-9 w-full aspect-4/3 lg:aspect-auto lg:h-150 xl:h-173 rounded-lg bg-neutral-200"></div>
                 <div class="hidden lg:flex lg:col-span-3 flex-col gap-4 lg:h-150 xl:h-173">
@@ -166,5 +184,21 @@ const handleBookClick = payload => {
                 </aside>
             </div>
         </div>
+
+        <AppWhatsAppModal
+            :is-open="isWhatsAppModalOpen"
+            :phone="WHATSAPP_CONTACT_NUMBER"
+            :message="whatsappMessage"
+            title="Ask the Owner"
+            description="Ask about room availability, facilities, or visit schedules via WhatsApp."
+            @close="isWhatsAppModalOpen = false"
+        />
+
+        <AppLoginModal
+            :is-open="isLoginModalOpen"
+            message="Sign in to your account to continue booking this room"
+            @close="isLoginModalOpen = false"
+            @submit="handleLoginModalSubmit"
+        />
     </div>
 </template>

@@ -2,6 +2,7 @@
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useTenantDashboard } from '@/composables/useTenantDashboard';
+import { formatRupiah } from '@/utils/formatters';
 
 import TenantHero from '@/components/common/TenantHero.vue';
 import TenantMetricCard from '@/components/dashboard/TenantMetricCard.vue';
@@ -10,14 +11,6 @@ import TenantPaymentSummaryCard from '@/components/dashboard/TenantPaymentSummar
 
 const router = useRouter();
 const { dashboardData, isLoading, error, fetchDashboardData } = useTenantDashboard();
-
-const formatRupiah = number => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0,
-    }).format(number || 0);
-};
 
 const navigateTo = routeName => {
     if (routeName) router.push({ name: routeName });
@@ -56,6 +49,7 @@ onMounted(() => {
                     label="OVERVIEW"
                     title="Welcome to Your Space."
                     subtitle="Your stay, organized and easy to manage, with everything you need to enjoy a comfortable living experience at KOSANMU."
+                    @action="navigateTo('public-rooms')"
                 />
             </div>
 

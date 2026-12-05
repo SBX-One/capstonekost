@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { useAdminBooking } from '@/composables/useAdminBooking';
-import { useExportBookingValidation } from '@/composables/useExportBookingValidation';
+import { useExportBookingValidation, BOOKING_EXPORT_STATUS_OPTIONS } from '@/composables/useExportBookingValidation';
 import { useBookingFilter } from '@/composables/useBookingFilter';
 import { useRoom } from '@/composables/useRoom';
 import { useRoomMeta } from '@/composables/useRoomMeta';
@@ -16,14 +16,9 @@ import ActionBookingModal from '@/components/booking/ActionBookingModal.vue';
 import BookingSuccessModal from '@/components/booking/BookingSuccessModal.vue';
 import BookingDetailDrawer from '@/components/booking/BookingDetailDrawer.vue';
 
-const BOOKING_EXPORT_STATUS_OPTIONS = Object.freeze([
+const BOOKING_EXPORT_STATUS_FILTER_OPTIONS = Object.freeze([
     { label: 'All Status', value: '' },
-    { label: 'Pending', value: 'pending' },
-    { label: 'Approved', value: 'approved' },
-    { label: 'Active', value: 'active' },
-    { label: 'Completed', value: 'completed' },
-    { label: 'Cancelled', value: 'cancelled' },
-    { label: 'Rejected', value: 'rejected' },
+    ...BOOKING_EXPORT_STATUS_OPTIONS,
 ]);
 
 function scrollToTop() {
@@ -95,7 +90,7 @@ const exportModalFilters = computed(() => [
         key: 'status',
         label: 'Booking Status',
         placeholder: 'All Status',
-        options: BOOKING_EXPORT_STATUS_OPTIONS,
+        options: BOOKING_EXPORT_STATUS_FILTER_OPTIONS,
     },
     {
         key: 'rooms',

@@ -2,7 +2,7 @@
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useRoom } from '@/composables/useRoom';
-import { useExportRoomValidation } from '@/composables/useExportRoomValidation';
+import { useExportRoomValidation, ROOM_EXPORT_STATUS_OPTIONS } from '@/composables/useExportRoomValidation';
 import { useRoomMeta } from '@/composables/useRoomMeta';
 import { useRoomFilter } from '@/composables/useRoomFilter';
 import { usePagination } from '@/composables/usePagination';
@@ -16,10 +16,9 @@ import AppConfirmModal from '@/components/common/AppConfirmModal.vue';
 import AppSuccessModal from '@/components/common/AppSuccessModal.vue';
 import AppExportModal from '@/components/common/AppExportModal.vue';
 
-const ROOM_EXPORT_STATUS_OPTIONS = Object.freeze([
+const ROOM_EXPORT_STATUS_FILTER_OPTIONS = Object.freeze([
     { label: 'All Rooms Status', value: '' },
-    { label: 'Available', value: 'available' },
-    { label: 'Occupied', value: 'occupied' },
+    ...ROOM_EXPORT_STATUS_OPTIONS,
 ]);
 
 function scrollToTop() {
@@ -91,7 +90,7 @@ const exportModalFilters = computed(() => [
         key: 'room_status',
         label: 'Rooms Status',
         placeholder: 'All Rooms Status',
-        options: ROOM_EXPORT_STATUS_OPTIONS,
+        options: ROOM_EXPORT_STATUS_FILTER_OPTIONS,
     },
     {
         key: 'room_type',
@@ -166,11 +165,11 @@ function handleDeleteClick(room = null) {
 }
 
 async function confirmDeleteRoom() {
-    let success = false;
-    let deletedCount = 0;
     const deletedIds = isBulkDelete.value ? [...selectedRoomIds.value] : [roomToDelete.value?.id].filter(Boolean);
     const wasLastItemOnPage = rooms.value.length === deletedIds.length;
 
+    let deletedCount;
+    let success;
     if (isBulkDelete.value) {
         if (selectedRoomIds.value.length === 0) return;
         deletedCount = selectedRoomIds.value.length;

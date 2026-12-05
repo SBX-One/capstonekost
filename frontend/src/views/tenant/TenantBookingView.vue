@@ -36,6 +36,14 @@ const { fetchRoomMeta } = useRoomMeta();
 
 const totalPages = computed(() => Math.ceil(totalCount.value / perPage.value) || 1);
 
+const navigateToBrowseRooms = () => {
+    router.push({ name: 'public-rooms' });
+};
+
+const navigateToPayments = () => {
+    router.push({ name: 'tenant-payments' });
+};
+
 const isActionModalOpen = ref(false);
 const isSuccessModalOpen = ref(false);
 const isDrawerOpen = ref(false);
@@ -115,7 +123,7 @@ async function handleCancelInitiation(bookingId, isFromDrawer = false) {
             } else {
                 localUiError.value = 'Cannot initiate cancellation. Data not found.';
             }
-        } catch (err) {
+        } catch {
             localUiError.value = 'Failed to prepare cancellation.';
         } finally {
             isFetchingDetails.value = false;
@@ -157,7 +165,7 @@ onMounted(async () => {
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
         <div class="mb-16">
-            <TenantBookingHero />
+            <TenantBookingHero @action="navigateToBrowseRooms" />
         </div>
 
         <div v-if="error || localUiError" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between animate-fade-in">
@@ -228,6 +236,8 @@ onMounted(async () => {
             :booking="selectedBookingForDrawer"
             :is-submitting="isMutating"
             @close="isDrawerOpen = false"
+            @view-payment="navigateToPayments"
+            @browse="navigateToBrowseRooms"
             @reject="handleCancelInitiation(selectedBookingForDrawer?.booking_record?.id, true)"
             @rebook="handleRebook(selectedBookingForDrawer?.booked_room?.id || selectedBookingForDrawer?.room?.id)"
         />

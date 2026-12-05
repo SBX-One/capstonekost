@@ -24,12 +24,18 @@ const props = defineProps({
 
 const router = useRouter();
 
-const { isFetchingCurrent, isMutating, error, getCurrentPaymentById, fetchCurrentPayment, confirmPaymentPlan, clearError } = useTenantPayment();
+const { isFetchingCurrent, isMutating, error, validationErrors, clearError, clearValidationErrors, getCurrentPaymentById, fetchCurrentPayment, confirmPaymentPlan } = useTenantPayment();
 
 const selectedPlan = ref('');
 const localConfirmedPlan = ref('');
 const isConfirmModalOpen = ref(false);
 const actionError = ref('');
+
+const validationErrorMessages = computed(() =>
+    Object.entries(validationErrors.value || {})
+        .filter(([, message]) => Boolean(message))
+        .map(([, message]) => message)
+);
 
 const currentPayment = computed(() => getCurrentPaymentById(props.id));
 
@@ -68,10 +74,11 @@ const planHelperText = computed(() => {
 
 async function loadCurrentPayment() {
     if (!props.id) {
-        router.replace('/tenant/bookings');
+        router.replace({ name: 'tenant-bookings' });
         return;
     }
     clearError();
+    clearValidationErrors();
     actionError.value = '';
     await fetchCurrentPayment(props.id);
 }
@@ -80,7 +87,7 @@ function handleBack() {
     if (window.history.length > 1) {
         router.back();
     } else {
-        router.push('/tenant/bookings');
+        router.push({ name: 'tenant-bookings' });
     }
 }
 
@@ -144,14 +151,28 @@ onMounted(() => {
         </div>
 
         <div
-            v-if="error || actionError"
+            v-if="error || actionError || validationErrorMessages.length > 0"
             role="alert"
             class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4 animate-fade-in"
         >
-            <span class="text-body-md">{{ actionError || error }}</span>
+            <div class="flex flex-col gap-1">
+                <span v-if="actionError || error" class="text-body-md">{{ actionError || error }}</span>
+                <ul v-if="validationErrorMessages.length > 0" class="flex flex-col gap-0.5 list-disc list-inside">
+                    <li v-for="(message, index) in validationErrorMessages" :key="`${index}-${message}`" class="text-body-sm">
+                        {{ message }}
+                    </li>
+                </ul>
+            </div>
             <div class="flex items-center gap-4 shrink-0">
                 <button v-if="error" type="button" @click="loadCurrentPayment" class="text-label-btn-md cursor-pointer">Retry</button>
-                <button v-if="actionError" type="button" @click="actionError = ''" class="text-label-btn-md cursor-pointer">Dismiss</button>
+                <button
+                    v-if="actionError || validationErrorMessages.length > 0"
+                    type="button"
+                    @click="actionError = ''; clearValidationErrors()"
+                    class="text-label-btn-md cursor-pointer"
+                >
+                    Dismiss
+                </button>
             </div>
         </div>
 
