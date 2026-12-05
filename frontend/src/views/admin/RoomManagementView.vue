@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import { useRoom } from '@/composables/useRoom';
 import { useExportRoomValidation } from '@/composables/useExportRoomValidation';
 import { useRoomMeta } from '@/composables/useRoomMeta';
@@ -9,6 +10,7 @@ import { usePagination } from '@/composables/usePagination';
 import BaseButton from '@/components/common/BaseButton.vue';
 import RoomFilterBar from '@/components/rooms/RoomFilterBar.vue';
 import RoomTable from '@/components/rooms/RoomTable.vue';
+import RoomDetailDrawer from '@/components/rooms/RoomDetailDrawer.vue';
 import AppPagination from '@/components/common/AppPagination.vue';
 import AppConfirmModal from '@/components/common/AppConfirmModal.vue';
 import AppSuccessModal from '@/components/common/AppSuccessModal.vue';
@@ -29,7 +31,25 @@ function scrollToTop() {
     });
 }
 
-const { rooms, isFetching, isExporting, error, validationErrors, totalCount, fetchRooms, deleteRoom, exportRooms, clearError, clearValidationErrors, navigateToCreate, navigateToEdit } = useRoom();
+const router = useRouter();
+
+const {
+    rooms,
+    isFetching,
+    isFetchingDetail,
+    isExporting,
+    error,
+    validationErrors,
+    totalCount,
+    fetchRooms,
+    fetchRoomDetail,
+    deleteRoom,
+    exportRooms,
+    clearError,
+    clearValidationErrors,
+    navigateToCreate,
+    navigateToEdit,
+} = useRoom();
 
 const { roomTypes, floors, isMetaFetching, fetchRoomMeta } = useRoomMeta();
 
@@ -54,6 +74,9 @@ const isDeleteModalOpen = ref(false);
 const roomToDelete = ref(null);
 const isBulkDelete = ref(false);
 const isExportModalOpen = ref(false);
+
+const isDrawerOpen = ref(false);
+const selectedRoomDetail = ref({});
 
 const isSuccessModalOpen = ref(false);
 const successModalTitle = ref('Success!');
@@ -95,8 +118,36 @@ async function loadRooms(page = currentPage.value) {
     await fetchRooms(page, params);
 }
 
-function handleView(room) {
-    console.log('View room details:', room);
+async function handleView(room) {
+    if (!room?.id) return;
+
+    clearError();
+    selectedRoomDetail.value = { room, booking_record: [] };
+    isDrawerOpen.value = true;
+
+    const detail = await fetchRoomDetail(room.id);
+    if (detail === undefined || !isDrawerOpen.value) return;
+
+    if (detail) {
+        selectedRoomDetail.value = detail;
+    }
+}
+
+function handleCloseDrawer() {
+    isDrawerOpen.value = false;
+    clearError();
+}
+
+function handleDrawerEdit(room) {
+    isDrawerOpen.value = false;
+    if (room?.id) {
+        navigateToEdit(room.id);
+    }
+}
+
+function handleDrawerViewComplaints() {
+    isDrawerOpen.value = false;
+    router.push({ name: 'admin-complaints' });
 }
 
 function handleEdit(room) {
@@ -117,7 +168,8 @@ function handleDeleteClick(room = null) {
 async function confirmDeleteRoom() {
     let success = false;
     let deletedCount = 0;
-    const wasLastItemOnPage = rooms.value.length === (isBulkDelete.value ? selectedRoomIds.value.length : 1);
+    const deletedIds = isBulkDelete.value ? [...selectedRoomIds.value] : [roomToDelete.value?.id].filter(Boolean);
+    const wasLastItemOnPage = rooms.value.length === deletedIds.length;
 
     if (isBulkDelete.value) {
         if (selectedRoomIds.value.length === 0) return;
@@ -132,6 +184,11 @@ async function confirmDeleteRoom() {
     isDeleteModalOpen.value = false;
 
     if (success) {
+        const activeDrawerRoomId = selectedRoomDetail.value?.room?.id ?? selectedRoomDetail.value?.id;
+        if (isDrawerOpen.value && activeDrawerRoomId && deletedIds.includes(activeDrawerRoomId)) {
+            isDrawerOpen.value = false;
+        }
+
         const roomText = deletedCount > 1 ? 'rooms' : 'room';
         successModalTitle.value = 'Success!';
         successModalMessage.value = isBulkDelete.value ? `${deletedCount} ${roomText} have been deleted.` : `Room ${roomToDelete.value?.name || ''} deleted successfully.`;
@@ -200,7 +257,7 @@ onMounted(() => {
             </div>
 
             <div class="flex items-center gap-2">
-                <BaseButton v-if="selectedRoomIds.length > 0" variant="danger" size="md" @click="handleDeleteClick(null)">
+                <BaseButton v-if="selectedRoomIds.length > 0" variant="destructive" size="md" @click="handleDeleteClick(null)">
                     <template #icon-left>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
@@ -237,13 +294,13 @@ onMounted(() => {
             <RoomFilterBar v-model:room-type="roomType" v-model:floor="floor" v-model:min-price="minPrice" v-model:max-price="maxPrice" v-model:status="status" @reset="resetFilters" />
         </div>
 
-        <div v-if="error && !isExportModalOpen" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between">
+        <div v-if="error && !isExportModalOpen && !isDrawerOpen" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between">
             <span class="text-body-md">{{ error }}</span>
             <button @click="loadRooms()" class="text-sm font-semibold cursor-pointer">Retry</button>
         </div>
 
         <div class="overflow-hidden mb-8">
-            <RoomTable :rooms="rooms" :is-loading="isFetching" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" />
+            <RoomTable :rooms="rooms" :is-fetching="isFetching" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" />
         </div>
 
         <div v-if="totalCount > 0" class="flex items-center justify-between">
@@ -256,6 +313,16 @@ onMounted(() => {
             </p>
             <AppPagination v-model="currentPage" :total-pages="totalPages" />
         </div>
+
+        <RoomDetailDrawer
+            :is-open="isDrawerOpen"
+            :room-detail="selectedRoomDetail"
+            :is-loading="isFetchingDetail"
+            :error="error"
+            @close="handleCloseDrawer"
+            @edit="handleDrawerEdit"
+            @view-complaints="handleDrawerViewComplaints"
+        />
 
         <AppConfirmModal
             :is-open="isDeleteModalOpen"
