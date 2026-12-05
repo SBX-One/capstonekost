@@ -4,10 +4,10 @@ import AppModal from '@/components/common/AppModal.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import BaseInput from '@/components/common/BaseInput.vue';
 import AppDropdown from '@/components/common/AppDropdown.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import { useActionBookingValidation } from '@/composables/useActionBookingValidation';
+import { useBookingDisplay } from '@/composables/useBookingDisplay';
 import { sanitizeText } from '@/utils/sanitizers';
-import { getImageUrl } from '@/utils/imageUtils';
 import { useRoomMeta } from '@/composables/useRoomMeta';
 
 const props = defineProps({
@@ -61,10 +61,10 @@ const reasonOptions = computed(() => (props.role === 'admin' ? rejectReasons.val
 const isBulk = computed(() => props.type === 'bulk');
 const actionText = computed(() => (props.role === 'admin' ? 'Reject' : 'Cancel'));
 const bookingCountText = computed(() => (isBulk.value ? `${props.selectedBookings.length} Booking Requests` : 'Booking Request'));
-const totalAmount = computed(() => {
-    const total = props.selectedBookings.reduce((sum, item) => sum + (item.booking_record?.total || item.total || 0), 0);
-    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(total);
-});
+const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoomName, displayFloor, displayTenantName, displayMoveIn, displayMoveOut, displayDuration, displayAmenities, handleImageError } = useBookingDisplay(
+    computed(() => props.selectedBookings),
+    isBulk
+);
 
 const showOtherTextArea = computed(() => props.role === 'admin' && formData.reasonDropdown === 'Others');
 
@@ -108,33 +108,6 @@ const handleConfirm = () => {
     const sanitizedReason = sanitizeText(rawReason);
     emit('confirm', sanitizedReason);
 };
-
-const formatDate = dateString => {
-    if (!dateString) return '-';
-    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(dateString));
-};
-
-const getPrimaryImage = item => {
-    if (!item) return 'https://placehold.co/160x100';
-    return getImageUrl(item.room?.images?.[0]?.image_path || item.booked_room?.image_paths?.[0]?.path) || 'https://placehold.co/160x100';
-};
-
-const singleBooking = computed(() => (isBulk.value || !props.selectedBookings.length ? {} : props.selectedBookings[0]));
-const displayRoomType = computed(() => {
-    const type = singleBooking.value.room?.room_type?.name || singleBooking.value.booked_room?.room_type?.name || 'Room';
-    return type.toLowerCase().includes('room') ? type : `${type} Room`;
-});
-const displayRoomName = computed(() => singleBooking.value.room?.name || singleBooking.value.booked_room?.name || '-');
-const displayFloor = computed(() => singleBooking.value.room?.floor || singleBooking.value.booked_room?.floor || '-');
-const displayTenantName = computed(() => singleBooking.value.contacts?.name || singleBooking.value.user?.name || '-');
-const displayMoveIn = computed(() => formatDate(singleBooking.value.booking_record?.move_in || singleBooking.value.move_in));
-const displayMoveOut = computed(() => formatDate(singleBooking.value.booking_record?.move_out || singleBooking.value.move_out));
-const displayDuration = computed(() => singleBooking.value.booking_record?.rental_duration || singleBooking.value.rental_duration || 1);
-const displayAmenities = computed(() => {
-    if (isBulk.value || !props.selectedBookings.length) return [];
-    const room = singleBooking.value.room || singleBooking.value.booked_room || {};
-    return room.facilities && Array.isArray(room.facilities) && room.facilities.length > 0 ? room.facilities.map(f => ({ name: f.name, icon_name: f.icon_name || '' })).slice(0, 4) : [];
-});
 </script>
 
 <template>
@@ -188,6 +161,7 @@ const displayAmenities = computed(() => {
                                     :src="getPrimaryImage(item)"
                                     class="w-full aspect-4/3 object-cover rounded-default border border-border-default"
                                     alt=""
+                                    @error="handleImageError"
                                 />
                             </div>
                             <span v-if="selectedBookings.length > 4" class="text-label-btn-lg font-semibold text-text-primary px-4 shrink-0"> +{{ selectedBookings.length - 4 }} </span>
@@ -195,7 +169,7 @@ const displayAmenities = computed(() => {
                     </div>
 
                     <div v-else class="flex gap-3 items-center">
-                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" />
+                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
 
                         <div class="flex flex-col justify-center min-w-0 gap-1 w-full">
                             <span class="text-h4 text-text-primary truncate">{{ displayRoomType }}</span>
@@ -225,7 +199,7 @@ const displayAmenities = computed(() => {
                         </div>
                         <div class="flex flex-col gap-1 text-right">
                             <span class="text-text-secondary">Duration</span>
-                            <span class="text-body-md text-text-primary">{{ displayDuration }} Months</span>
+                            <span class="text-body-md text-text-primary">{{ displayDuration }}</span>
                         </div>
                     </div>
 

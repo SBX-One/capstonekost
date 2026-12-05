@@ -2,10 +2,11 @@
 import { computed } from 'vue';
 import AppDrawer from '@/components/common/AppDrawer.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import BookingStatusAlert from '@/components/booking/BookingStatusAlert.vue';
 import BookingDetailSection from '@/components/booking/BookingDetailSection.vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import { getImageUrl, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
+import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
 
 const props = defineProps({
     isOpen: {
@@ -39,16 +40,16 @@ const isCompleted = computed(() => status.value === 'completed' || status.value 
 const isTenant = computed(() => props.role === 'tenant');
 const isAdmin = computed(() => props.role === 'admin');
 
-const formatCurrency = val => {
-    if (!val) return 'Rp 0';
-    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(val);
-};
-const formatDate = dateString => {
-    if (!dateString) return '-';
-    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(dateString));
+const formatCurrency = formatRupiah;
+
+const handleImageError = event => {
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = ROOM_FALLBACK_IMAGE;
+    }
 };
 
-const primaryImage = computed(() => getImageUrl(roomData.value?.images?.[0]?.image_path || roomData.value?.image_paths?.[0]?.path) || 'https://placehold.co/400x200');
+const primaryImage = computed(() => getImageUrl(roomData.value?.images?.[0]?.image_path || roomData.value?.image_paths?.[0]?.path) || ROOM_FALLBACK_IMAGE);
 const roomType = computed(() => roomData.value?.room_type?.name || 'Room');
 const roomTitle = computed(() => `${roomType.value} Room`);
 const roomSubtitle = computed(() => `Room ${roomData.value?.name || '-'} • Floor ${roomData.value?.floor || '-'}`);
@@ -56,7 +57,7 @@ const facilities = computed(() => roomData.value?.facilities || []);
 
 const moveIn = computed(() => formatDate(recordData.value?.move_in));
 const moveOut = computed(() => formatDate(recordData.value?.move_out));
-const duration = computed(() => recordData.value?.rental_duration || 0);
+const duration = computed(() => formatDuration(recordData.value?.rental_duration));
 
 const cancelReason = computed(() => {
     const reasonData = props.booking?.cancellation_reason || props.booking?.reject_reason;
@@ -79,7 +80,7 @@ const showFooter = computed(() => {
 <template>
     <AppDrawer :is-open="isOpen" title="Booking Detail" :persistent="isSubmitting" @close="emit('close')">
         <section class="flex flex-col gap-4">
-            <img :src="primaryImage" alt="Room Thumbnail" class="w-full aspect-video object-cover rounded-default" />
+            <img :src="primaryImage" alt="Room Thumbnail" class="w-full aspect-video object-cover rounded-default" @error="handleImageError" />
             <div class="flex flex-col gap-2">
                 <h3 class="text-h4 text-text-primary">{{ roomTitle }}</h3>
                 <p class="text-body-sm text-text-secondary">{{ roomSubtitle }}</p>
@@ -113,7 +114,7 @@ const showFooter = computed(() => {
             </div>
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Rental Duration</span>
-                <span class="text-text-primary">{{ duration }} {{ duration > 1 ? 'Months' : 'Month' }}</span>
+                <span class="text-text-primary">{{ duration }}</span>
             </div>
         </BookingDetailSection>
 

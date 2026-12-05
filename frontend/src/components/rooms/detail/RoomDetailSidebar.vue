@@ -2,9 +2,9 @@
 import { ref } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import AppCalendarDropdown from '@/components/common/AppCalendarDropdown.vue';
-import { useTenantRoom } from '@/composables/useTenantRoom';
+import { formatRupiah } from '@/utils/formatters';
 
-const props = defineProps({
+defineProps({
     price: {
         type: Number,
         required: true,
@@ -12,7 +12,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['ask', 'book']);
-const { formatRupiah } = useTenantRoom();
 
 const checkInDate = ref('');
 

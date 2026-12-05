@@ -1,6 +1,6 @@
 <script setup>
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 
 defineProps({
     room: {

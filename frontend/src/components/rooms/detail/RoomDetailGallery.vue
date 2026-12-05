@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 
 const props = defineProps({
     imagePaths: {
@@ -19,14 +19,7 @@ watch(
     { deep: true }
 );
 
-const sortedImages = computed(() => {
-    if (!props.imagePaths || !Array.isArray(props.imagePaths)) return [];
-
-    return props.imagePaths
-        .filter(img => img && typeof img.path === 'string' && img.path.trim() !== '')
-        .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
-        .map(img => getImageUrl(img.path));
-});
+const sortedImages = computed(() => normalizeImages(props.imagePaths).map(img => getImageUrl(img.path)));
 
 const nextImage = () => {
     if (sortedImages.value.length <= 1) return;
@@ -45,8 +38,10 @@ const setActiveImage = index => {
 };
 
 const handleImageError = event => {
-    event.target.src =
-        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='100%25' height='100%25' fill='%23f3f4f6'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='20' font-weight='600' fill='%239ca3af' text-anchor='middle' dy='.3em'%3EImage Not Found%3C/text%3E%3C/svg%3E";
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = ROOM_FALLBACK_IMAGE;
+    }
 };
 </script>
 

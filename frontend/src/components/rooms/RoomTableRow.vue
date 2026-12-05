@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { useRoom } from '@/composables/useRoom';
-import { getImageUrl } from '@/utils/imageUtils';
+import { formatRupiah } from '@/utils/formatters';
+import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import RoomActionButtons from '@/components/common/RoomActionButtons.vue';
 
@@ -16,18 +16,17 @@ const props = defineProps({
 const isSelected = defineModel({ default: false });
 defineEmits(['view', 'edit', 'delete']);
 
-const { formatRupiah } = useRoom();
-
-const neutralFallbackImage =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'%3E%3C/rect%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'%3E%3C/circle%3E%3Cpolyline points='21 15 16 10 5 21'%3E%3C/polyline%3E%3C/svg%3E";
-
 const roomImage = computed(() => {
-    if (Array.isArray(props.room.image_paths) && props.room.image_paths.length > 0) {
-        const mainImage = props.room.image_paths.find(img => img.sort_order === 1) || props.room.image_paths[0];
-        return getImageUrl(mainImage.path);
-    }
-    return neutralFallbackImage
+    const images = normalizeImages(props.room?.image_paths);
+    return images.length > 0 ? getImageUrl(images[0].path) : ROOM_FALLBACK_IMAGE;
 });
+
+const handleImageError = event => {
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = ROOM_FALLBACK_IMAGE;
+    }
+};
 
 const roomName = computed(() => {
     return props.room.name || props.room.room_number || 'N/A';
@@ -70,7 +69,7 @@ const formattedFacilities = computed(() => {
                     :src="roomImage"
                     :alt="roomName"
                     class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-sm"
-                    @error="$event.target.src = neutralFallbackImage"
+                    @error="handleImageError"
                 />
                 <span class="text-body-md text-text-primary font-medium max-w-[200px] truncate" :title="roomName">
                     {{ roomName }}

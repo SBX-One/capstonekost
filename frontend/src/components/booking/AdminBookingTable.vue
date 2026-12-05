@@ -20,7 +20,7 @@ const props = defineProps({
 });
 
 const selectedBookingIds = defineModel('selectedBookingIds', { default: () => [] });
-const emit = defineEmits(['view']);
+defineEmits(['view']);
 
 const isDashboard = computed(() => props.variant === 'dashboard');
 

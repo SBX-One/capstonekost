@@ -5,7 +5,7 @@ import BaseButton from '@/components/common/BaseButton.vue';
 const router = useRouter();
 
 const navigateToKatalog = () => {
-    router.push('/tenant/rooms');
+    router.push({ name: 'public-rooms' });
 };
 </script>
 

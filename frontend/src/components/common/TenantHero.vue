@@ -1,8 +1,8 @@
 <script setup>
-import { useRouter } from 'vue-router';
 import BaseButton from '@/components/common/BaseButton.vue';
+import heroImage from '@/assets/images/landing/hero-building.webp';
 
-const props = defineProps({
+defineProps({
     label: {
         type: String,
         default: 'My Booking',
@@ -19,25 +19,15 @@ const props = defineProps({
         type: String,
         default: 'Browse Rooms',
     },
-    targetRouteName: {
-        type: String,
-        default: 'public-rooms',
-    },
 });
 
-const router = useRouter();
-
-const handleActionClick = () => {
-    if (props.targetRouteName) {
-        router.push({ name: props.targetRouteName });
-    }
-};
+defineEmits(['action']);
 </script>
 
 <template>
     <section
         class="relative w-full rounded-xl overflow-hidden min-h-81.25 flex items-center"
-        style="background-image: url('/src/assets/images/landing/hero-building.webp'); background-position: center right; background-size: cover; background-repeat: no-repeat"
+        :style="{ backgroundImage: `url(${heroImage})`, backgroundPosition: 'center right', backgroundSize: 'cover', backgroundRepeat: 'no-repeat' }"
     >
         <div class="absolute inset-0 bg-[#5B9BD5]/80 md:hidden z-0"></div>
 
@@ -55,7 +45,7 @@ const handleActionClick = () => {
                 {{ subtitle }}
             </p>
 
-            <BaseButton variant="primary" size="sm" @click="handleActionClick">
+            <BaseButton variant="primary" size="sm" @click="$emit('action')">
                 {{ buttonText }}
             </BaseButton>
         </div>

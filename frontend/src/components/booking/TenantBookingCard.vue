@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
+import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 
@@ -18,47 +19,31 @@ const props = defineProps({
 
 defineEmits(['cancel', 'view-details', 'rebook', 'pay-now']);
 
-const formatCurrency = amount => {
-    if (amount === undefined || amount === null) return 'Rp 0';
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-    }).format(amount);
-};
-
-const formatDate = dateString => {
-    if (!dateString) return '-';
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    }).format(date);
-};
-
 const isDashboard = computed(() => props.variant === 'dashboard');
 
 const roomInfo = computed(() => props.booking.booked_room || props.booking.room || {});
 const bookingInfo = computed(() => props.booking.booking_records || props.booking || {});
 
 const roomImage = computed(() => {
-    const paths = roomInfo.value.image_paths;
-    if (paths && paths.length > 0) {
-        return getImageUrl(paths[0].path || paths[0].image_path);
-    }
-    return '';
+    const images = normalizeImages(roomInfo.value.image_paths);
+    return images.length > 0 ? getImageUrl(images[0].path) : '';
 });
+
+const handleImageError = event => {
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = ROOM_FALLBACK_IMAGE;
+    }
+};
 
 const roomTitle = computed(() => (roomInfo.value.room_type?.name ? roomInfo.value.room_type.name + ' Room' : 'Room'));
 const roomSubtitle = computed(() => `Room ${roomInfo.value.name || '-'} • Floor ${roomInfo.value.floor || '-'}`);
 
 const moveIn = computed(() => formatDate(bookingInfo.value.move_in));
 const moveOut = computed(() => formatDate(bookingInfo.value.move_out));
-const duration = computed(() => `${bookingInfo.value.rental_duration || 0} Months`);
-const monthlyRent = computed(() => formatCurrency(roomInfo.value.price));
-const totalRent = computed(() => formatCurrency(bookingInfo.value.total));
+const duration = computed(() => formatDuration(bookingInfo.value.rental_duration));
+const monthlyRent = computed(() => formatRupiah(roomInfo.value.price));
+const totalRent = computed(() => formatRupiah(bookingInfo.value.total));
 const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCase());
 </script>
 
@@ -68,7 +53,7 @@ const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCas
         :class="isDashboard ? 'bg-surface-default px-2 py-3 gap-8' : 'p-4 md:p-8 gap-6 border border-border-default'"
     >
         <div class="shrink-0 bg-neutral-200 rounded-default overflow-hidden aspect-video md:aspect-4/3" :class="isDashboard ? 'w-full md:w-48' : 'w-full md:w-64'">
-            <img v-if="roomImage" :src="roomImage" :alt="`Image of ${roomTitle}`" class="w-full h-full object-cover" loading="lazy" />
+            <img v-if="roomImage" :src="roomImage" :alt="`Image of ${roomTitle}`" class="w-full h-full object-cover" loading="lazy" @error="handleImageError" />
             <div v-else class="w-full h-full flex items-center justify-center text-text-disabled">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path

@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router';
 const router = useRouter();
 
 const navigateToRooms = () => {
-    router.push('/tenant/rooms');
+    router.push({ name: 'public-rooms' });
 };
 </script>
 

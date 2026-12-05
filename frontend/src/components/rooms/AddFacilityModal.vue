@@ -6,7 +6,7 @@ import { sanitizeFacilityPayload } from '@/utils/sanitizers';
 import AppModal from '@/components/common/AppModal.vue';
 import BaseInput from '@/components/common/BaseInput.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 
 const props = defineProps({
     isOpen: {

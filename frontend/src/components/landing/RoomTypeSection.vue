@@ -32,9 +32,13 @@ onBeforeUnmount(() => {
 
 const navigateToAllRooms = () => {
     router.push({
-        path: '/tenant/rooms',
+        name: 'public-rooms',
         query: { room_type: selectedTypeId.value },
     });
+};
+
+const navigateToRoomDetail = roomId => {
+    router.push({ name: 'tenant-room-detail', params: { id: roomId } });
 };
 
 const getSelectedTypeName = () => {
@@ -58,7 +62,7 @@ const getSelectedTypeName = () => {
                     </template>
 
                     <template v-else-if="localRooms.length > 0">
-                        <RoomCard v-for="room in localRooms" :key="room.id" :room="room" />
+                        <RoomCard v-for="room in localRooms" :key="room.id" :room="room" @view="navigateToRoomDetail" />
                     </template>
 
                     <div v-else class="col-span-full py-16 text-center text-text-secondary flex flex-col items-center justify-center gap-2">

@@ -1,5 +1,16 @@
 <script setup>
 import { ref } from 'vue';
+
+const AVATAR_FALLBACK =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='100%25' height='100%25' fill='%23e5e7eb'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%239ca3af'/%3E%3Cpath d='M6 36c0-7.7 6.3-13 14-13s14 5.3 14 13z' fill='%239ca3af'/%3E%3C/svg%3E";
+
+const handleAvatarError = event => {
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = AVATAR_FALLBACK;
+    }
+};
+
 const testimonials = ref([
     {
         id: 1,
@@ -69,7 +80,7 @@ const featuredTestimonial = ref({
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <img :src="featuredTestimonial.avatar" :alt="`Avatar of ${featuredTestimonial.name}`" class="w-10 h-10 rounded-full object-cover" />
+                            <img :src="featuredTestimonial.avatar" :alt="`Avatar of ${featuredTestimonial.name}`" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
                             <cite class="text-h5 tracking-wide not-italic text-text-inverse">{{ featuredTestimonial.name }}</cite>
                         </div>
                     </div>
@@ -95,7 +106,7 @@ const featuredTestimonial = ref({
                         </blockquote>
 
                         <div class="flex items-center gap-4">
-                            <img :src="testi.avatar" :alt="`Avatar of ${testi.name}`" loading="lazy" class="w-10 h-10 rounded-full object-cover" />
+                            <img :src="testi.avatar" :alt="`Avatar of ${testi.name}`" loading="lazy" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
                             <cite class="text-h5 font-bold text-text-primary not-italic">{{ testi.name }}</cite>
                         </div>
                     </article>

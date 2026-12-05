@@ -40,7 +40,7 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['close', 'confirm']);
+const emit = defineEmits(['close']);
 
 const whatsAppUrl = computed(() => buildWhatsAppUrl(props.phone, props.message));
 const isPhoneAvailable = computed(() => Boolean(whatsAppUrl.value));
@@ -49,7 +49,6 @@ function handleContinue() {
     if (!isPhoneAvailable.value) return;
 
     window.open(whatsAppUrl.value, '_blank', 'noopener,noreferrer');
-    emit('confirm', whatsAppUrl.value);
 
     if (props.closeOnConfirm) {
         emit('close');

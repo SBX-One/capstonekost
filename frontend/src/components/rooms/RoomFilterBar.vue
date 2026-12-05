@@ -9,7 +9,7 @@ const minPriceFilter = defineModel('minPrice', { default: '' });
 const maxPriceFilter = defineModel('maxPrice', { default: '' });
 const statusFilter = defineModel('status', { default: '' });
 
-const emit = defineEmits(['reset']);
+defineEmits(['reset']);
 
 const { roomTypes, floors, priceRanges, statuses, fetchRoomMeta } = useRoomMeta();
 

@@ -18,9 +18,9 @@ const minPriceFilter = defineModel('minPrice', { default: '' });
 const maxPriceFilter = defineModel('maxPrice', { default: '' });
 const facilitiesFilter = defineModel('facilities', { default: () => [] });
 
-const emit = defineEmits(['applyFilters', 'reset']);
+defineEmits(['applyFilters', 'reset']);
 
-const { roomTypes, floors, priceRanges, facilities, fetchRoomMeta } = useRoomMeta();
+const { roomTypes, floors, priceRanges, facilities: facilityOptions, fetchRoomMeta } = useRoomMeta();
 
 onMounted(() => {
     fetchRoomMeta();
@@ -72,7 +72,7 @@ const priceRangeModel = computed({
             <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 w-full">
                 <div role="group" aria-labelledby="fasilitas-label" class="flex flex-col gap-4 flex-1 overflow-hidden">
                     <span id="fasilitas-label" class="text-h5 text-text-primary">Fasilitas</span>
-                    <FacilityChipGroup :options="facilities" v-model="facilitiesFilter" />
+                    <FacilityChipGroup :options="facilityOptions" v-model="facilitiesFilter" />
                 </div>
 
                 <div class="flex items-center gap-3 shrink-0 w-full lg:w-auto justify-end mt-4 lg:mt-0">

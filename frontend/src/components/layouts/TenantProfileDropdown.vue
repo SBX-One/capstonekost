@@ -3,7 +3,7 @@ import { ref, nextTick, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import AppIcon from '@/components/common/AppIcon.vue';
 
-const props = defineProps({
+defineProps({
     user: {
         type: Object,
         default: () => ({ name: 'Tenant' }),

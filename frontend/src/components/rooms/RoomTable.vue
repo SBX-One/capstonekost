@@ -16,7 +16,7 @@ const props = defineProps({
 
 const selectedRoomIds = defineModel('selectedRoomIds', { default: () => [] });
 
-const emit = defineEmits(['view', 'edit', 'delete']);
+defineEmits(['view', 'edit', 'delete']);
 
 const isAllSelected = computed(() => {
     if (props.rooms.length === 0) return false;

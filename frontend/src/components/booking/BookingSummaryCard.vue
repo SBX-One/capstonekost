@@ -1,9 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue';
-import dayjs from 'dayjs';
 import BaseButton from '@/components/common/BaseButton.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
+import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
+import { formatRupiah, formatDate, formatDuration, formatRupiahDigits } from '@/utils/formatters';
 
 const props = defineProps({
     room: {
@@ -34,25 +34,14 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
-    formatRupiah: {
-        type: Function,
-        required: true,
-    },
 });
 
 defineEmits(['submit']);
 
 const imageError = ref(false);
 const mainImageUrl = computed(() => {
-    if (!props.room?.image_paths || props.room.image_paths.length === 0) {
-        return null;
-    }
-
-    const images = props.room.image_paths;
-    const primaryImage = images.find(img => img.sort_order === 1);
-    const selectedImagePath = primaryImage ? primaryImage.path : images[0].path;
-
-    return getImageUrl(selectedImagePath);
+    const images = normalizeImages(props.room?.image_paths);
+    return images.length > 0 ? getImageUrl(images[0].path) : null;
 });
 
 const handleImageError = () => {
@@ -70,14 +59,7 @@ const handleImageError = () => {
                 <img :src="mainImageUrl" alt="Room preview" class="w-full h-full object-cover" @error="handleImageError" />
             </template>
             <template v-else>
-                <svg class="w-12 h-12 text-text-disabled" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1.5"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    ></path>
-                </svg>
+                <img :src="ROOM_FALLBACK_IMAGE" alt="Room preview unavailable" class="w-full h-full object-cover" />
             </template>
         </div>
 
@@ -112,15 +94,15 @@ const handleImageError = () => {
                 <div class="flex flex-col gap-4 p-3 bg-neutral-100 rounded-default">
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Move-in</span>
-                        <span class="text-text-primary">{{ moveIn ? dayjs(moveIn).format('D MMM YYYY') : '-' }}</span>
+                        <span class="text-text-primary">{{ moveIn ? formatDate(moveIn) : '-' }}</span>
                     </div>
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Move-out</span>
-                        <span class="text-text-primary">{{ moveOut ? dayjs(moveOut).format('D MMM YYYY') : 'Not Selected' }}</span>
+                        <span class="text-text-primary">{{ moveOut ? formatDate(moveOut) : 'Not Selected' }}</span>
                     </div>
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Rental Duration</span>
-                        <span class="text-text-primary">{{ duration > 0 ? `${duration} Month(s)` : '-' }}</span>
+                        <span class="text-text-primary">{{ duration > 0 ? formatDuration(duration) : '-' }}</span>
                     </div>
                 </div>
             </div>
@@ -133,7 +115,7 @@ const handleImageError = () => {
                 <div class="flex justify-between items-center text-body-md">
                     <span class="text-text-secondary">Rental Price</span>
                     <span class="text-text-primary">
-                        {{ duration > 0 && room?.price ? `${room.price.toLocaleString('id-ID')} x ${duration}` : '-' }}
+                        {{ duration > 0 && room?.price ? `${formatRupiahDigits(room.price)} x ${duration}` : '-' }}
                     </span>
                 </div>
             </div>

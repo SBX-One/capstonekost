@@ -2,9 +2,9 @@
 import { computed } from 'vue';
 import AppModal from '@/components/common/AppModal.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import { useBookingDisplay } from '@/composables/useBookingDisplay';
 
 const props = defineProps({
     isOpen: {
@@ -55,42 +55,10 @@ const modalDescription = computed(() => {
     return `${subject} been ${props.actionType.toLowerCase()} successfully`;
 });
 
-const totalAmount = computed(() => {
-    if (!props.selectedBookings.length) return 'Rp 0';
-    const total = props.selectedBookings.reduce((sum, item) => sum + (item.booking_record?.total || item.total || 0), 0);
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0,
-    }).format(total);
-});
-
-const formatDate = dateString => {
-    if (!dateString) return '-';
-    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(dateString));
-};
-
-const getPrimaryImage = item => {
-    if (!item) return 'https://placehold.co/160x100';
-    return getImageUrl(item.room?.images?.[0]?.image_path || item.booked_room?.image_paths?.[0]?.path) || 'https://placehold.co/160x100';
-};
-
-const singleBooking = computed(() => (isBulk.value || !props.selectedBookings.length ? {} : props.selectedBookings[0]));
-const displayRoomType = computed(() => {
-    const type = singleBooking.value.room?.room_type?.name || singleBooking.value.booked_room?.room_type?.name || 'Room';
-    return type.toLowerCase().includes('room') ? type : `${type} Room`;
-});
-const displayRoomName = computed(() => singleBooking.value.room?.name || singleBooking.value.booked_room?.name || '-');
-const displayFloor = computed(() => singleBooking.value.room?.floor || singleBooking.value.booked_room?.floor || '-');
-const displayTenantName = computed(() => singleBooking.value.contacts?.name || singleBooking.value.user?.name || '-');
-const displayMoveIn = computed(() => formatDate(singleBooking.value.booking_record?.move_in || singleBooking.value.move_in));
-const displayMoveOut = computed(() => formatDate(singleBooking.value.booking_record?.move_out || singleBooking.value.move_out));
-const displayDuration = computed(() => singleBooking.value.booking_record?.rental_duration || singleBooking.value.rental_duration || 1);
-const displayAmenities = computed(() => {
-    if (isBulk.value || !props.selectedBookings.length) return [];
-    const room = singleBooking.value.room || singleBooking.value.booked_room || {};
-    return room.facilities && Array.isArray(room.facilities) && room.facilities.length > 0 ? room.facilities.map(f => ({ name: f.name, icon_name: f.icon_name || '' })).slice(0, 4) : [];
-});
+const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoomName, displayFloor, displayTenantName, displayMoveIn, displayMoveOut, displayDuration, displayAmenities, handleImageError } = useBookingDisplay(
+    computed(() => props.selectedBookings),
+    isBulk
+);
 </script>
 
 <template>
@@ -117,7 +85,7 @@ const displayAmenities = computed(() => {
             <div v-if="!isBulk && selectedBookings.length > 0" class="flex-1 overflow-y-auto custom-scrollbar mb-8 flex flex-col gap-8 relative">
                 <section class="w-full bg-surface-default border border-border-default p-3 rounded-default flex flex-col gap-6 text-left shrink-0">
                     <div class="flex gap-3 items-center">
-                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" />
+                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
 
                         <div class="flex flex-col justify-center min-w-0 gap-1 w-full">
                             <span class="text-h4 text-text-primary truncate">{{ displayRoomType }}</span>
@@ -148,7 +116,7 @@ const displayAmenities = computed(() => {
                         <div class="flex flex-col gap-1 text-right">
                             <span class="text-text-secondary">{{ role === 'admin' ? 'Status' : 'Duration' }}</span>
                             <RoomStatusBadge v-if="role === 'admin'" :status="actionType" class="ml-auto mt-0.5" />
-                            <span v-else class="text-body-md text-text-primary">{{ displayDuration }} Months</span>
+                            <span v-else class="text-body-md text-text-primary">{{ displayDuration }}</span>
                         </div>
                     </div>
 

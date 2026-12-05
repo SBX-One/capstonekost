@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import AppDrawer from '@/components/common/AppDrawer.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import BookingDetailSection from '@/components/booking/BookingDetailSection.vue';
 import { normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';

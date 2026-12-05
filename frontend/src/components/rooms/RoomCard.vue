@@ -1,9 +1,9 @@
 <script setup>
 import { computed } from 'vue';
-import { useTenantRoom } from '@/composables/useTenantRoom';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
-import { getImageUrl } from '@/utils/imageUtils';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
+import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
+import { formatRupiah } from '@/utils/formatters';
 
 const props = defineProps({
     room: {
@@ -24,18 +24,19 @@ const props = defineProps({
     },
 });
 
-const { formatRupiah, navigateToDetail } = useTenantRoom();
+const emit = defineEmits(['view']);
 
 const primaryImage = computed(() => {
-    const images = props.room.image_paths;
-
-    if (Array.isArray(images) && images.length > 0) {
-        const featured = images.find(img => img.sort_order === 1) || images[0];
-        return getImageUrl(featured?.path);
-    }
-
-    return null;
+    const images = normalizeImages(props.room?.image_paths);
+    return images.length > 0 ? getImageUrl(images[0].path) : null;
 });
+
+const handleImageError = event => {
+    if (event?.target) {
+        event.target.onerror = null;
+        event.target.src = ROOM_FALLBACK_IMAGE;
+    }
+};
 
 const displayTitle = computed(() => {
     return props.room.room_type?.name || props.room.name || 'Room';
@@ -66,7 +67,7 @@ const resolveFacilityIcon = facilityName => {
 
 const handleCardClick = () => {
     if (props.room.id) {
-        navigateToDetail(props.room.id);
+        emit('view', props.room.id);
     }
 };
 </script>
@@ -78,13 +79,12 @@ const handleCardClick = () => {
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
-            v-if="primaryImage"
-            :src="primaryImage"
+            :src="primaryImage || ROOM_FALLBACK_IMAGE"
             :alt="`Interior of ${displayTitle} - Room ${room.name}`"
             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 will-change-transform"
             loading="lazy"
+            @error="handleImageError"
         />
-        <div v-else class="absolute inset-0 bg-neutral-800" />
 
         <div
             class="absolute inset-x-0 bottom-0 h-[65%] backdrop-blur-md md:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"

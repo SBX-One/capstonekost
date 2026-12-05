@@ -1,7 +1,7 @@
 <script setup>
-import FacilityIcon from '@/components/rooms/FacilityIcon.vue';
+import FacilityIcon from '@/components/common/FacilityIcon.vue';
 
-const props = defineProps({
+defineProps({
     options: {
         type: Array,
         required: true,

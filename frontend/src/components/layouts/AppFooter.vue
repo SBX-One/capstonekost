@@ -1,17 +1,14 @@
 <script setup>
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
+import { buildWhatsAppUrl, WHATSAPP_CONTACT_NUMBER } from '@/utils/formatters';
+
+const whatsappUrl = computed(() => buildWhatsAppUrl(WHATSAPP_CONTACT_NUMBER));
 
 const exploreLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About Us', path: '/about' },
-    { name: 'Rooms', path: '/tenant/rooms' },
-    { name: 'Contact', path: '/contact' },
-];
-
-const legalLinks = [
-    { name: 'Terms & Conditions', path: '/terms' },
-    { name: 'Privacy Policy', path: '/privacy' },
+    { name: 'About Us', path: '/' },
+    { name: 'Rooms', path: '/rooms' },
 ];
 
 const currentYear = computed(() => new Date().getFullYear());
@@ -36,7 +33,7 @@ const currentYear = computed(() => new Date().getFullYear());
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Contact</h3>
                     <ul class="flex flex-col gap-1">
                         <li>
-                            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="link-footer flex! items-center gap-2 group">
+                            <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="link-footer flex! items-center gap-2 group">
                                 <span class="text-neutral-300 group-hover:text-neutral-50 transition-colors">
                                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path
@@ -116,15 +113,6 @@ const currentYear = computed(() => new Date().getFullYear());
 
             <div class="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-6 text-body-sm text-neutral-300 font-medium">
                 <p>&copy; {{ currentYear }} KOSANMU. All Rights Reserved</p>
-
-                <div class="flex items-center gap-4">
-                    <template v-for="(link, index) in legalLinks" :key="link.name">
-                        <RouterLink :to="link.path" class="hover:text-neutral-50 transition-colors focus-visible:outline-none">
-                            {{ link.name }}
-                        </RouterLink>
-                        <span v-if="index !== legalLinks.length - 1" class="text-neutral-600 select-none">|</span>
-                    </template>
-                </div>
             </div>
         </div>
 

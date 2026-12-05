@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { formatRupiah, formatDate } from '@/utils/formatters';
 
 const props = defineProps({
     totalAmount: {
@@ -11,23 +12,6 @@ const props = defineProps({
         default: () => [],
     },
 });
-
-const formatRupiah = number => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        maximumFractionDigits: 0,
-    }).format(number);
-};
-
-const formatDate = dateString => {
-    if (!dateString) return '-';
-    const date = new Date(dateString);
-    const day = date.getDate();
-    const month = date.toLocaleString('en-US', { month: 'short' }).toLowerCase();
-    const year = date.getFullYear().toString().slice(-2);
-    return `${day} ${month} ${year}`;
-};
 
 const flattenedPayments = computed(() => {
     if (!Array.isArray(props.payments) || props.payments.length === 0) {
@@ -91,7 +75,7 @@ const flattenedPayments = computed(() => {
                         </div>
                         <div class="flex flex-col">
                             <span class="text-body-md text-text-primary">Room {{ item.roomName }}</span>
-                            <span class="text-body-sm text-text-secondary">paid on {{ formatDate(item.date) }}</span>
+                            <span class="text-body-sm text-text-secondary">paid on {{ formatDate(item.date, 'D MMM YY') }}</span>
                         </div>
                     </div>
                     <div class="text-body-md text-text-primary text-right whitespace-nowrap">

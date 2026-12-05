@@ -14,8 +14,6 @@ const props = defineProps({
     },
 });
 
-const emit = defineEmits(['change']);
-
 const containerRef = ref(null);
 const itemRefs = ref([]);
 const isAnimated = ref(false);
@@ -50,7 +48,6 @@ const selectOption = opt => {
     const val = getVal(opt);
     if (val === modelValue.value) return;
     modelValue.value = val;
-    emit('change', val);
 };
 
 const onKeyDown = e => {

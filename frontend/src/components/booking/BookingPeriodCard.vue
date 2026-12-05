@@ -5,7 +5,7 @@ import AppCalendarDropdown from '@/components/common/AppCalendarDropdown.vue';
 const moveInDate = defineModel('moveIn', { type: String });
 const moveOutDate = defineModel('moveOut', { type: String });
 
-const props = defineProps({
+defineProps({
     durationMonths: {
         type: Number,
         default: 0,
