@@ -15,16 +15,17 @@ class RoomShowDetailResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'room' => [
+            'message' => 'Successfully fetched data.',
+            'data' => [
                 'id' => $this->resource['id'],
                 'name' => $this->resource['name'],
                 'room_type' => [
-                    'id' => $this->resource->roomType['id'],
+                    'id' => $this->resource['room_type_id'],
                     'name' => $this->resource->roomType['name']
                 ],
                 'price' => $this->resource['price'],
-                'status' => $this->resource['status'],
                 'floor' => $this->resource['floor'],
+                'status' => $this->resource['status'],
                 'overview' => $this->resource['overview'],
                 'description' => $this->resource['description'],
                 'rules' => $this->resource['rules'],
@@ -42,26 +43,30 @@ class RoomShowDetailResource extends JsonResource
                     'id' => $image->id,
                     'path' => $image->image_path,
                     'sort_order' => $image->sort_order
-                ])
-            ],
-            'booking_record' => [
-                $this->resource->bookingRecords->map(fn ($bookingRecord) => [
-                    'tenant_information' => [
-                        'id' => $bookingRecord->id,
-                        'room_id' => $bookingRecord->room_id,
-                        'user_id' => $bookingRecord->user_id,
-                        'name' => $bookingRecord->contact->name,
-                        'phone' => $bookingRecord->contact->phone_number,
-                        'email' => $bookingRecord->contact->email,
-                        'move_in' => $bookingRecord->move_in,
-                        'move_out' => $bookingRecord->move_out,
-                    ],
-                    'rental_payment' => [
-                        'rental_duration' => $bookingRecord->rental_duration,
-                        'payment_status' => $bookingRecord->roomBill->status,
-                        'next_due_date' => $bookingRecord->roomBill->next_due_date
-                    ]
-                ])  
+                ]),
+                'booking_records' => $this->resource->bookingRecords->isNotEmpty()
+                    ? $this->resource->bookingRecords->map(fn ($record) => [
+                        'tenant_information' => [
+                            'name' => $record->contact->name,
+                            'email' => $record->contact->email,
+                            'phone' => $record->contact->phone_number,
+                            'move_in' => $record->move_in,
+                            'move_out' => $record->move_out,
+                        ],
+                        'payment_information' => [
+                            'price' => $this->resource->price,
+                            'rental_duration' => $record->rental_duration,
+                            'payment_status' => $record->roomBill->status,
+                            'next_payment_due' => $record->roomBill->status == "paid" ? null : $record->roomBill->next_due_date
+                        ],
+                    ])
+                    : null,
+                'complaint' => $this->resource->issues
+                    ? $this->resource->issues->map(fn ($issue) => [
+                        'id' => $issue->id, 
+                        'complaint' => $issue->description
+                    ])
+                    : null
             ]
         ];
     }

@@ -52,4 +52,9 @@ class Room extends Model
     {
         return $this->hasMany(BookingRecord::class, 'room_id');
     }
+
+    public function issues(): HasMany
+    {
+        return $this->hasMany(Issue::class, 'room_id');
+    }
 }
