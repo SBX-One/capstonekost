@@ -116,7 +116,7 @@ onUnmounted(() => {
             ref="triggerRef"
             @click="toggleDropdown"
             @keydown="handleKeyDown"
-            class="flex items-center gap-4 min-h-9.5 py-1.5 px-4 border rounded-full transition-colors focus-visible:outline-none cursor-pointer"
+            class="flex items-center gap-2 mobile-sm:gap-4 min-h-9.5 py-1.5 px-2 mobile-sm:px-4 border rounded-full transition-colors focus-visible:outline-none cursor-pointer"
             :class="isOpen ? 'border-border-focus bg-neutral-100' : 'bg-white border-border-default hover:bg-neutral-100'"
             aria-haspopup="menu"
             :aria-expanded="isOpen"
@@ -154,7 +154,7 @@ onUnmounted(() => {
                     id="tenant-dropdown-menu"
                     ref="dropdownRef"
                     :style="dropdownStyle"
-                    class="fixed min-w-53 w-max max-w-[calc(100vw-2rem)] mobile:max-w-xs bg-white rounded-default border border-border-default p-3 flex flex-col gap-2 shadow-default z-9999 origin-top-right"
+                    class="fixed min-w-53 w-max max-w-[calc(100vw-1rem)] mobile:max-w-xs max-h-[calc(100dvh-1rem)] overflow-y-auto bg-white rounded-default border border-border-default p-3 flex flex-col gap-2 shadow-default z-9999 origin-top-right"
                     role="menu"
                     aria-orientation="vertical"
                 >

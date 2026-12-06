@@ -27,7 +27,7 @@ defineEmits(['close', 'submit']);
 
 <template>
     <AppModal :is-open="isOpen" @close="$emit('close')">
-        <div class="text-center flex flex-col items-center p-6 mobile:p-8">
+        <div class="text-center flex flex-col items-center p-4 mobile-sm:p-6 mobile:p-8">
             <h3 class="text-h3 font-bold text-text-primary mb-2 wrap-break-word w-full">{{ title }}</h3>
             <div class="max-h-32 overflow-y-auto w-full px-2 mb-8 custom-scrollbar">
                 <p class="text-body-md text-text-secondary wrap-break-word">{{ message }}</p>

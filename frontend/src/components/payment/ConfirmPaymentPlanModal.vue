@@ -44,7 +44,7 @@ function handleClose() {
 
 <template>
     <AppModal :is-open="isOpen" maxWidth="max-w-xl" :persistent="isSubmitting" :hide-close-button="isSubmitting" @close="handleClose">
-        <div class="p-6 mobile:p-8 pt-10 mobile:pt-12 flex flex-col gap-6">
+        <div class="p-4 mobile-sm:p-6 mobile:p-8 pt-10 mobile:pt-12 flex flex-col gap-6">
             <header class="flex flex-col gap-1">
                 <h2 class="text-h3 text-text-primary tracking-tight">Confirm Payment Plan</h2>
                 <p class="text-body-md text-text-secondary">Review your selected plan before continuing</p>

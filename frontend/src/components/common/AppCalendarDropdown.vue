@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, nextTick, watch, onMounted, onUnmounted } from 'vue';
 import dayjs from 'dayjs';
+import { computeFloatingStyle } from '@/utils/floatingPosition';
 import isBetween from 'dayjs/plugin/isBetween';
 
 dayjs.extend(isBetween);
@@ -161,27 +162,13 @@ const updatePosition = async () => {
         const dropdownEl = dropdownRef.value;
 
         if (dropdownEl) {
-            const dropdownRect = dropdownEl.getBoundingClientRect();
-            const spaceBelow = window.innerHeight - rect.bottom;
-
-            let topPos = rect.bottom + 6;
-            if (spaceBelow < dropdownRect.height && rect.top > dropdownRect.height) {
-                topPos = rect.top - dropdownRect.height - 6;
-            }
-
-            let leftPos = rect.left;
-            const spaceRight = window.innerWidth - leftPos;
-
-            if (spaceRight < dropdownRect.width + 16) {
-                leftPos = window.innerWidth - dropdownRect.width - 16;
-            }
-
-            if (leftPos < 16) leftPos = 16;
-
-            dropdownStyle.value = {
-                top: `${topPos}px`,
-                left: `${leftPos}px`,
-            };
+            const floatingStyle = computeFloatingStyle(rect, dropdownEl.scrollHeight, {
+                maxHeight: Number.MAX_SAFE_INTEGER,
+                width: dropdownEl.offsetWidth,
+                margin: 16,
+            });
+            delete floatingStyle.width;
+            dropdownStyle.value = floatingStyle;
         }
     }
 };
@@ -222,6 +209,7 @@ const handleGlobalEvents = event => {
     if (!isOpen.value) return;
 
     if (event.type === 'keydown' && event.key === 'Escape') {
+        event.stopPropagation();
         closeDropdown();
         triggerRef.value?.focus();
         return;
@@ -317,7 +305,7 @@ onUnmounted(() => {
                 v-if="isOpen"
                 ref="dropdownRef"
                 :style="dropdownStyle"
-                class="fixed w-[calc(100vw-2rem)] mobile:w-92.75 max-w-92.75 p-4 bg-bg-default border border-border-default rounded-default shadow-default z-9999 animate-fadeIn"
+                class="fixed w-[calc(100vw-2rem)] mobile:w-92.75 max-w-92.75 overflow-y-auto overscroll-contain p-4 bg-bg-default border border-border-default rounded-default shadow-default z-9999 animate-fadeIn"
                 role="dialog"
                 aria-label="Calendar dropdown"
             >

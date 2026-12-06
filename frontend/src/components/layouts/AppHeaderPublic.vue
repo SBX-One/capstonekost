@@ -58,11 +58,12 @@ const clearSearch = () => {
 </script>
 
 <template>
-    <header class="sticky top-4 tablet:top-6 z-50 bg-neutral-100 rounded-xl w-full max-w-7xl desktop:max-w-wide desktop-lg:max-w-ultra mx-auto">
-        <nav aria-label="Main Navigation" class="py-2 px-4 tablet:px-8 flex items-center justify-between">
+    <div class="sticky top-0 z-50 bg-bg-default px-200 mobile-sm:px-300 tablet:px-400 pt-200 tablet:pt-300 pb-100">
+    <header class="bg-neutral-100 rounded-xl w-full max-w-7xl desktop:max-w-wide desktop-lg:max-w-ultra mx-auto">
+        <nav aria-label="Main Navigation" class="py-2 px-3 mobile-sm:px-4 tablet:px-8 flex items-center justify-between gap-2">
             <div class="flex items-center shrink-0">
                 <router-link to="/" aria-label="Go to Kosanmu Homepage">
-                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" class="h-7 tablet:h-8 w-auto" />
+                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" class="h-6 mobile-sm:h-7 tablet:h-8 w-auto" />
                 </router-link>
             </div>
 
@@ -103,7 +104,7 @@ const clearSearch = () => {
                 </form>
             </div>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 mobile-sm:gap-3 shrink-0">
                 <template v-if="!isAuthenticated">
                     <router-link to="/register">
                         <BaseButton variant="primary" size="sm"> Sign Up </BaseButton>
@@ -117,4 +118,5 @@ const clearSearch = () => {
             </div>
         </nav>
     </header>
+    </div>
 </template>

@@ -89,7 +89,7 @@ onUnmounted(() => {
             leave-from-class="opacity-100"
             leave-to-class="opacity-0"
         >
-            <div v-if="isOpen" class="fixed inset-0 z-100 flex items-center justify-center bg-neutral-900/50 backdrop-blur-[2px] p-4 mobile:p-6" @click.self="handleBackdropClick">
+            <div v-if="isOpen" class="fixed inset-0 z-100 flex items-center justify-center bg-neutral-900/50 backdrop-blur-[2px] p-3 mobile-sm:p-4 tablet:p-6" @click.self="handleBackdropClick">
                 <transition
                     appear
                     enter-active-class="transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
@@ -105,14 +105,14 @@ onUnmounted(() => {
                         tabindex="-1"
                         role="dialog"
                         aria-modal="true"
-                        :class="['bg-bg-default rounded-default w-full shadow-default relative flex flex-col max-h-[90vh] overflow-hidden focus:outline-none', maxWidth]"
+                        :class="['bg-bg-default rounded-default w-full shadow-default relative flex flex-col max-h-[90dvh] overflow-hidden focus:outline-none', maxWidth]"
                     >
                         <button
                             v-if="!hideCloseButton"
                             type="button"
                             @click="handleBackdropClick"
                             aria-label="Close modal"
-                            class="absolute top-5 right-5 z-20 flex items-center justify-center w-8 h-8 bg-neutral-100 hover:bg-neutral-200 text-text-secondary hover:text-text-primary rounded-full transition-colors cursor-pointer focus-visible:outline-none"
+                            class="absolute top-3 right-3 mobile-sm:top-5 mobile-sm:right-5 z-20 flex items-center justify-center w-8 h-8 bg-neutral-100 hover:bg-neutral-200 text-text-secondary hover:text-text-primary rounded-full transition-colors cursor-pointer focus-visible:outline-none"
                         >
                             <svg class="w-3 h-3" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path d="M0.613281 0.588867L12.6133 13.0889" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
@@ -120,7 +120,11 @@ onUnmounted(() => {
                             </svg>
                         </button>
 
-                        <slot />
+                        <div v-if="$slots.header" class="shrink-0"><slot name="header" /></div>
+                        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col">
+                            <slot />
+                        </div>
+                        <div v-if="$slots.footer" class="shrink-0"><slot name="footer" /></div>
                     </div>
                 </transition>
             </div>

@@ -15,9 +15,9 @@ const currentYear = computed(() => new Date().getFullYear());
 </script>
 
 <template>
-    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 p-4 mobile-sm:p-6 tablet:p-10 flex flex-col gap-8 overflow-hidden">
-        <div class="w-full flex flex-col gap-6 px-2 mobile-sm:px-4 tablet:px-14">
-            <div class="flex flex-col mobile:flex-row mobile:flex-wrap tablet:flex-nowrap justify-between items-start gap-10 mobile:gap-12 tablet:gap-0 w-full pb-8">
+    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 px-300 mobile-sm:px-400 tablet:px-600 laptop:px-800 py-400 tablet:py-500 flex flex-col gap-8 overflow-hidden">
+        <div class="w-full mx-auto desktop:max-w-wide desktop-lg:max-w-ultra flex flex-col gap-6">
+            <div class="grid grid-cols-1 mobile-sm:grid-cols-2 laptop-sm:grid-cols-3 items-start gap-x-400 gap-y-500 tablet:gap-x-600 w-full pb-8">
                 <nav aria-label="Footer Navigation">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h3>
                     <ul class="flex flex-col gap-1">
@@ -29,7 +29,7 @@ const currentYear = computed(() => new Date().getFullYear());
                     </ul>
                 </nav>
 
-                <address class="not-italic">
+                <address class="not-italic min-w-0">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Contact</h3>
                     <ul class="flex flex-col gap-1">
                         <li>
@@ -57,13 +57,13 @@ const currentYear = computed(() => new Date().getFullYear());
                                         />
                                     </svg>
                                 </span>
-                                hello@kosanmu.com
+                                <span class="min-w-0 break-all">hello@kosanmu.com</span>
                             </a>
                         </li>
                     </ul>
                 </address>
 
-                <address class="not-italic">
+                <address class="not-italic mobile-sm:col-span-2 laptop-sm:col-span-1 min-w-0">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Location</h3>
                     <a
                         href="https://maps.google.com/?q=Denpasar+Bali+Indonesia"

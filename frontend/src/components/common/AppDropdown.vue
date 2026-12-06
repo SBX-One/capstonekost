@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
+import { computeFloatingStyle } from '@/utils/floatingPosition';
 
 const props = defineProps({
     id: {
@@ -89,35 +90,21 @@ const triggerStateClasses = computed(() => {
     return 'border-border-default hover:bg-neutral-100 cursor-pointer';
 });
 
-const updatePosition = () => {
-    if (triggerRef.value) {
-        const rect = triggerRef.value.getBoundingClientRect();
-        const dropdownMaxHeight = 240;
-        const spaceBelow = window.innerHeight - rect.bottom;
-
-        if (spaceBelow < dropdownMaxHeight && rect.top > spaceBelow) {
-            dropdownStyle.value = {
-                top: `${rect.top - dropdownMaxHeight - 6}px`,
-                left: `${rect.left}px`,
-                width: `${rect.width}px`,
-            };
-        } else {
-            dropdownStyle.value = {
-                top: `${rect.bottom + 6}px`,
-                left: `${rect.left}px`,
-                width: `${rect.width}px`,
-            };
-        }
-    }
+const updatePosition = async () => {
+    if (!triggerRef.value || !isOpen.value) return;
+    const rect = triggerRef.value.getBoundingClientRect();
+    const contentHeight = dropdownRef.value?.scrollHeight ?? (props.options.length + 1) * (props.size === 'sm' ? 36 : 44);
+    dropdownStyle.value = computeFloatingStyle(rect, contentHeight);
 };
 
 const toggleDropdown = async () => {
     if (props.disabled) return;
     isOpen.value = !isOpen.value;
     if (isOpen.value) {
-        updatePosition();
         activeIndex.value = -1;
+        updatePosition();
         await nextTick();
+        updatePosition();
     } else {
         emit('blur');
     }
@@ -144,6 +131,7 @@ const handleKeyDown = e => {
     }
 
     if (e.key === 'Escape') {
+        e.stopPropagation();
         isOpen.value = false;
         triggerRef.value?.focus();
         emit('blur');
@@ -227,7 +215,7 @@ onUnmounted(() => {
                     v-if="isOpen"
                     ref="dropdownRef"
                     :style="dropdownStyle"
-                    class="fixed bg-bg-default border border-border-default rounded-default shadow-default z-9999 max-h-60 overflow-y-auto custom-scrollbar flex flex-col"
+                    class="fixed bg-bg-default border border-border-default rounded-default shadow-default z-9999 max-h-60 overflow-y-auto overscroll-contain custom-scrollbar flex flex-col"
                     :class="{ 'divide-y divide-border-default': divided }"
                     role="listbox"
                 >

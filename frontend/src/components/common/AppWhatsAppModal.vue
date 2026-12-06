@@ -58,7 +58,7 @@ function handleContinue() {
 
 <template>
     <AppModal :is-open="isOpen" @close="$emit('close')">
-        <section aria-labelledby="whatsapp-modal-title" aria-describedby="whatsapp-modal-description" class="p-6 pt-12 flex flex-col items-center gap-6">
+        <section aria-labelledby="whatsapp-modal-title" aria-describedby="whatsapp-modal-description" class="p-4 mobile-sm:p-6 pt-12 flex flex-col items-center gap-6">
             <div class="inline-flex items-center justify-center p-3 rounded-default bg-green-50 shrink-0">
                 <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path

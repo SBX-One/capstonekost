@@ -63,7 +63,7 @@ const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoo
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-lg" @close="handleClose">
-        <div class="flex flex-col p-6 mobile:p-8 h-full">
+        <div class="flex flex-col p-4 mobile-sm:p-6 mobile:p-8">
             <header class="flex flex-col items-center text-center gap-4 mb-8 mt-2 shrink-0">
                 <svg class="w-15 h-15 text-status-success" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -129,7 +129,7 @@ const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoo
                 </section>
             </div>
 
-            <footer class="flex w-full gap-4 shrink-0 z-10">
+            <footer class="flex flex-col-reverse mobile-sm:flex-row w-full gap-3 mobile-sm:gap-4 shrink-0 z-10">
                 <BaseButton variant="primary" size="md" :block="true" @click="handleClose"> Back to Booking {{ isBulk ? 'List' : 'History' }} </BaseButton>
             </footer>
         </div>

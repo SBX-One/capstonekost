@@ -64,9 +64,9 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
 </script>
 
 <template>
-    <header class="h-1000 bg-neutral-50 border-b border-border-default px-300 tablet:px-600 flex items-center justify-between gap-200 sticky top-0 z-20">
-        <div class="flex items-center gap-200 min-w-0">
-            <button type="button" class="laptop-sm:hidden p-2 -ml-2 rounded-xl text-text-primary hover:bg-neutral-200 transition-colors cursor-pointer shrink-0" aria-label="Open menu" @click="emit('toggle-sidebar')">
+    <header class="h-1000 bg-neutral-50 border-b border-border-default px-200 mobile-sm:px-300 tablet:px-600 laptop:px-700 desktop-lg:px-800 flex items-center justify-between gap-100 mobile-sm:gap-200 sticky top-0 z-20">
+        <div class="flex items-center gap-100 mobile-sm:gap-200 min-w-0">
+            <button type="button" class="laptop-sm:hidden w-10 h-10 flex items-center justify-center rounded-xl text-text-primary hover:bg-neutral-200 transition-colors cursor-pointer shrink-0" aria-label="Open menu" @click="emit('toggle-sidebar')">
                 <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="3" y1="6" x2="21" y2="6" />
                     <line x1="3" y1="12" x2="21" y2="12" />
@@ -74,12 +74,12 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
                 </svg>
             </button>
             <div class="min-w-0">
-                <h2 class="text-h4 tablet:text-h3 text-text-primary tracking-tight truncate">{{ pageTitle }}</h2>
+                <h2 class="text-h5 mobile-sm:text-h4 tablet:text-h3 text-text-primary tracking-tight truncate">{{ pageTitle }}</h2>
                 <p class="hidden mobile:block text-body-sm text-text-secondary truncate">Welcome back to Kosanmu web app.</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-200 tablet:gap-400 shrink-0">
+        <div class="flex items-center gap-100 mobile-sm:gap-200 tablet:gap-400 shrink-0">
             <div v-if="showSearch" class="relative hidden tablet:block w-72 transition-all duration-300">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-secondary">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -97,9 +97,9 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
                 />
             </div>
 
-            <div class="flex items-center gap-3 pl-4 border-l border-border-default select-none">
+            <div class="flex items-center gap-3 mobile:pl-4 mobile:border-l border-border-default select-none">
                 <div
-                    class="w-10 h-10 rounded-full border border-border-default bg-action-primary text-text-inverse font-bold text-body-sm shadow-default flex items-center justify-center overflow-hidden shrink-0"
+                    class="w-9 h-9 mobile-sm:w-10 mobile-sm:h-10 rounded-full border border-border-default bg-action-primary text-text-inverse font-bold text-body-sm shadow-default flex items-center justify-center overflow-hidden shrink-0"
                 >
                     <img v-if="userAvatar" :src="userAvatar" :alt="userName" class="w-full h-full object-cover" />
                     <span v-else class="leading-none text-center">{{ userInitials }}</span>

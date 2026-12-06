@@ -112,7 +112,7 @@ const handleConfirm = () => {
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-lg" :persistent="isSubmitting" :hideCloseButton="isSubmitting" @close="handleClose">
-        <div class="flex flex-col p-6 mobile:p-8 h-full">
+        <div class="flex flex-col p-4 mobile-sm:p-6 mobile:p-8">
             <header class="flex flex-col items-center text-center gap-4 mb-8 mt-2 shrink-0">
                 <div class="w-15 h-15 bg-red-50 text-action-destructive rounded-default flex items-center justify-center shrink-0" aria-hidden="true">
                     <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -239,7 +239,7 @@ const handleConfirm = () => {
                 </div>
             </div>
 
-            <footer class="flex w-full gap-4 shrink-0 z-10">
+            <footer class="flex flex-col-reverse mobile-sm:flex-row w-full gap-3 mobile-sm:gap-4 shrink-0 z-10">
                 <BaseButton variant="secondary" size="md" class="flex-1" @click="handleClose" :disabled="isSubmitting"> Cancel </BaseButton>
                 <BaseButton variant="destructive" size="md" class="flex-1 relative" @click="handleConfirm" :disabled="!isFormValid || isSubmitting" aria-live="polite">
                     <span :class="{ 'opacity-0': isSubmitting }"> {{ actionText }} {{ isBulk ? 'All' : 'Booking' }} </span>

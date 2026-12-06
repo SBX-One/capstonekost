@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useMediaQuery } from '@vueuse/core';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
@@ -51,13 +52,16 @@ const normalizedFacilities = computed(() => {
     return props.room.facilities.map(item => (typeof item === 'object' ? item.name : item));
 });
 
+const isTabletUp = useMediaQuery('(min-width: 768px)');
+const maxVisibleFacilities = computed(() => (isTabletUp.value ? 3 : 2));
+
 const displayedFacilities = computed(() => {
-    return normalizedFacilities.value.slice(0, 3);
+    return normalizedFacilities.value.slice(0, maxVisibleFacilities.value);
 });
 
 const extraFacilitiesCount = computed(() => {
     const total = normalizedFacilities.value.length;
-    return total > 3 ? total - 3 : 0;
+    return Math.max(total - maxVisibleFacilities.value, 0);
 });
 
 const resolveFacilityIcon = facilityName => {
@@ -75,7 +79,7 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full aspect-4/5 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
+        class="group relative w-full h-[350px] mobile-sm:h-[370px] tablet:h-[390px] laptop:h-[400px] desktop:h-[420px] rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
@@ -87,7 +91,7 @@ const handleCardClick = () => {
         />
 
         <div
-            class="absolute inset-x-0 bottom-0 h-[65%] backdrop-blur-md tablet:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"
+            class="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-md tablet:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"
             aria-hidden="true"
         />
 
@@ -98,7 +102,7 @@ const handleCardClick = () => {
             <RoomStatusBadge :status="room.status" />
         </div>
 
-        <div class="relative z-10 flex flex-col gap-5 tablet:gap-6 text-text-inverse">
+        <div class="relative z-10 flex flex-col gap-3 tablet:gap-4 text-text-inverse min-w-0">
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-h4 text-text-inverse font-semibold tracking-tight truncate drop-shadow-xs">
@@ -109,7 +113,7 @@ const handleCardClick = () => {
                     </span>
                 </div>
 
-                <p class="text-body-md text-text-inverse line-clamp-2 leading-relaxed">
+                <p class="text-body-md text-text-inverse line-clamp-1 leading-relaxed">
                     {{ displayOverview }}
                 </p>
             </div>
@@ -121,17 +125,17 @@ const handleCardClick = () => {
                 <span class="text-body-sm text-text-inverse font-normal"> /month </span>
             </div>
 
-            <div class="flex items-center gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-nowrap overflow-hidden">
                 <div
                     v-for="facility in displayedFacilities"
                     :key="facility"
-                    class="inline-flex items-center gap-2 px-2 py-1 text-body-sm text-text-inverse bg-black/40 backdrop-blur-md rounded-xl border border-white/15 transition-colors hover:bg-black/55"
+                    class="inline-flex items-center gap-2 px-2 py-1 min-w-0 shrink whitespace-nowrap text-body-sm text-text-inverse bg-black/40 backdrop-blur-md rounded-xl border border-white/15 transition-colors hover:bg-black/55"
                 >
                     <FacilityIcon :name="resolveFacilityIcon(facility)" class="w-3.5 h-3.5 text-text-inverse" />
-                    <span>{{ facility }}</span>
+                    <span class="truncate">{{ facility }}</span>
                 </div>
 
-                <span v-if="extraFacilitiesCount > 0" class="text-body-sm text-text-inverse font-medium px-2 py-1"> +{{ extraFacilitiesCount }} </span>
+                <span v-if="extraFacilitiesCount > 0" class="text-body-sm text-text-inverse font-medium px-2 py-1 shrink-0"> +{{ extraFacilitiesCount }} </span>
             </div>
         </div>
     </article>
