@@ -163,7 +163,7 @@ onUnmounted(() => {
                         <button
                             :id="`tenant-menu-item-${index}`"
                             @click="selectOption(item)"
-                            class="flex items-center gap-3 w-full px-3 py-2 rounded-default transition-colors focus-visible:outline-none cursor-pointer group"
+                            class="flex items-center gap-3 w-full px-3 py-2 rounded-default transition-colors focus-ring cursor-pointer group"
                             :class="[
                                 item.isDanger ? 'text-status-error hover:bg-status-error-bg' : 'text-neutral-600 hover:bg-neutral-100 hover:text-text-primary',
                                 { 'bg-neutral-100 text-text-primary': !item.isDanger && activeIndex === index },

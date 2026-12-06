@@ -65,8 +65,10 @@ const status = computed(() => props.booking.booking_records?.status || 'pending'
         <td class="py-4 px-4 align-middle text-center whitespace-nowrap">
             <button
                 @click="$emit('view', booking)"
-                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
+                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus-ring"
                 title="View Booking Detail"
+                aria-label="View booking detail"
+                type="button"
             >
                 <Eye class="w-5 h-5 shrink-0 block" />
             </button>

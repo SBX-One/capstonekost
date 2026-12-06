@@ -11,7 +11,7 @@ const isSidebarOpen = ref(false);
         <AppSidebar :is-open="isSidebarOpen" @close="isSidebarOpen = false" />
 
         <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
-            <AppHeader @toggle-sidebar="isSidebarOpen = !isSidebarOpen" />
+            <AppHeader :sidebar-open="isSidebarOpen" @toggle-sidebar="isSidebarOpen = !isSidebarOpen" />
             <main class="flex-1 min-w-0 p-300 mobile:p-400 tablet:p-500 overflow-y-auto overflow-x-hidden bg-bg-default">
                 <div class="mx-auto w-full min-w-0 desktop:max-w-wide desktop-lg:max-w-ultra">
                     <router-view />

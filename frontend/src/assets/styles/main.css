@@ -160,6 +160,11 @@ body {
     font-weight: 600;
 }
 
+/* --- FOCUS UTILITIES --- */
+@utility focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2;
+}
+
 /* --- FOOTER & NAV LINK UTILITIES --- */
 @utility link-footer {
     @apply text-body-md tablet:text-body-lg font-medium text-neutral-300 hover:text-neutral-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-sm w-fit inline-block;

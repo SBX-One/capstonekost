@@ -1,4 +1,6 @@
 <script setup>
+import EmptyState from '@/components/common/EmptyState.vue';
+import { Inbox } from 'lucide-vue-next';
 import { computed } from 'vue';
 import AdminBookingTableRow from '@/components/booking/AdminBookingTableRow.vue';
 
@@ -95,7 +97,7 @@ const toggleSelectAll = event => {
                     </tr>
 
                     <tr v-else-if="bookings.length === 0">
-                        <td :colspan="isDashboard ? 8 : 11" class="py-12 text-center text-text-secondary text-body-md">No booking records found.</td>
+                        <td :colspan="isDashboard ? 8 : 11"><EmptyState :icon="Inbox" title="No bookings found" description="No booking records match the current filters." /></td>
                     </tr>
 
                     <template v-else>

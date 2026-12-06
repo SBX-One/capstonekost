@@ -191,9 +191,10 @@ onBeforeUnmount(() => {
                 <button
                     type="button"
                     @click.stop="removeImage(activePreviewIndex)"
-                    class="absolute top-4 right-4 z-20 bg-neutral-900/60 hover:bg-status-error text-neutral-50 p-2 rounded-full backdrop-blur-sm transition-colors"
+                    aria-label="Remove image"
+                    class="absolute top-4 right-4 z-20 bg-neutral-900/60 hover:bg-status-error text-neutral-50 p-2 rounded-full backdrop-blur-sm transition-colors cursor-pointer focus-ring"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
                 <div class="absolute inset-0 bg-black/40 z-10 flex flex-col items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
                     <BaseButton variant="secondary" class="bg-white border-none" @click.stop="triggerFileInput(activePreviewIndex)"> Change Image </BaseButton>

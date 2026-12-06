@@ -1,4 +1,6 @@
 <script setup>
+import EmptyState from '@/components/common/EmptyState.vue';
+import { Inbox } from 'lucide-vue-next';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -201,9 +203,7 @@ onMounted(async () => {
                 </div>
             </section>
 
-            <div v-if="!recentBooking && historyBookings.length === 0" class="py-16 text-center bg-surface-default rounded-default border border-border-default">
-                <p class="text-body-lg text-text-secondary">You don't have any booking records matching your search.</p>
-            </div>
+            <EmptyState v-if="!recentBooking && historyBookings.length === 0" :icon="Inbox" title="No bookings found" description="You don't have any booking records matching your search." class="bg-surface-default rounded-default border border-border-default" />
 
             <div v-if="totalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between">
                 <p class="text-body-sm text-text-secondary pl-2">

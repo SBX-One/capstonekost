@@ -10,6 +10,8 @@ import PaymentOverviewCard from '@/components/payment/PaymentOverviewCard.vue';
 import PaymentDetailModal from '@/components/payment/PaymentDetailModal.vue';
 import AppPagination from '@/components/common/AppPagination.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
+import EmptyState from '@/components/common/EmptyState.vue';
+import { Receipt } from 'lucide-vue-next';
 
 const route = useRoute();
 const router = useRouter();
@@ -197,7 +199,7 @@ onUnmounted(() => {
                 :tabindex="activeFilter === tab.value ? 0 : -1"
                 @click="handleFilterSelect(tab.value)"
                 @keydown="handleTabKeydown($event, index)"
-                class="px-4 py-2.5 mobile-sm:px-5 tablet:px-6 tablet:py-3 min-h-10 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-visible:outline-none"
+                class="px-4 py-2.5 mobile-sm:px-5 tablet:px-6 tablet:py-3 min-h-10 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-ring"
                 :class="activeFilter === tab.value ? 'bg-action-primary text-text-inverse border-border-focus' : 'bg-bg-default text-text-primary border-border-default hover:bg-neutral-100'"
             >
                 {{ tab.label }}
@@ -274,32 +276,17 @@ onUnmounted(() => {
             </div>
         </template>
 
-        <section v-else aria-label="Empty payment history" class="flex-1 py-16 mobile:py-20 px-6 mobile:px-10 flex flex-col items-center justify-center text-center gap-4">
-            <svg class="w-28 h-28 shrink-0 text-text-secondary" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path
-                    d="M27 40.5H40.5M40.5 40.5L22.5 22.5M40.5 40.5L85.5 85.5M13.5 13.5L22.5 22.5M22.5 22.5H18C15.6131 22.5 13.3239 23.4482 11.636 25.136C9.94821 26.8239 9 29.1131 9 31.5V76.5C9 78.8869 9.94821 81.1761 11.636 82.864C13.3239 84.5518 15.6131 85.5 18 85.5H85.5M85.5 85.5L94.5 94.5M85.5 85.5H90C92.3869 85.5 94.6761 84.5518 96.364 82.864C98.0518 81.1761 99 78.8869 99 76.5V40.5M99 40.5V31.5C99 29.1131 98.0518 26.8239 96.364 25.136C94.6761 23.4482 92.3869 22.5 90 22.5H45M99 40.5H63"
-                    stroke-width="6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke="currentColor"
-                />
-            </svg>
-
-            <div class="flex flex-col items-center gap-2 max-w-2xl">
-                <h2 class="text-h3 text-text-primary tracking-tight">
-                    {{ isFiltered ? 'No Matching Payment Records' : 'No Payment History Yet' }}
-                </h2>
-                <p class="text-h4 text-text-secondary">
-                    {{
-                        isFiltered
-                            ? 'There are no payment records under this status filter. Try switching to another status.'
-                            : 'Your recorded transactions will appear here once the admin has recorded your payment'
-                    }}
-                </p>
-            </div>
-
-            <BaseButton v-if="isFiltered" variant="secondary" size="md" class="mt-2" @click="handleFilterSelect('all')"> Show All Payments </BaseButton>
-        </section>
+        <EmptyState
+            v-else
+            :icon="Receipt"
+            :title="isFiltered ? 'No Matching Payment Records' : 'No Payment History Yet'"
+            :description="isFiltered ? 'There are no payment records under this status filter. Try switching to another status.' : 'Your recorded transactions will appear here once the admin has recorded your payment'"
+            class="flex-1"
+        >
+            <template v-if="isFiltered" #action>
+                <BaseButton variant="secondary" size="md" @click="handleFilterSelect('all')"> Show All Payments </BaseButton>
+            </template>
+        </EmptyState>
 
         <PaymentDetailModal :is-open="isDetailModalOpen" :payment="selectedPaymentDetail" :is-loading="isFetchingDetail" :error="error" @close="handleCloseDetailModal" @retry="handleRetryDetail" />
     </div>

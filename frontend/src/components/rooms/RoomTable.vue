@@ -1,4 +1,6 @@
 <script setup>
+import EmptyState from '@/components/common/EmptyState.vue';
+import { BedDouble } from 'lucide-vue-next';
 import { computed } from 'vue';
 import RoomTableRow from '@/components/rooms/RoomTableRow.vue';
 
@@ -83,7 +85,7 @@ const toggleSelectAll = event => {
                     </tr>
 
                     <tr v-else-if="rooms.length === 0">
-                        <td colspan="8" class="py-12 text-center text-text-secondary text-body-md">No rooms found matching the selected filter.</td>
+                        <td colspan="8"><EmptyState :icon="BedDouble" title="No rooms found" description="No rooms match the selected filter." /></td>
                     </tr>
 
                     <template v-else>

@@ -131,7 +131,7 @@ onUnmounted(() => {
                                 v-if="!hideCloseButton"
                                 type="button"
                                 @click="handleCloseRequest"
-                                class="p-2 -mr-2 text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none cursor-pointer"
+                                class="p-2 -mr-2 rounded-default text-text-secondary hover:text-text-primary transition-colors focus-ring cursor-pointer"
                                 aria-label="Close drawer"
                             >
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -141,7 +141,7 @@ const handleSubmit = async () => {
     <div class="w-full min-w-0 min-h-screen" :aria-busy="isRoomFetching">
         <PageHeader title="Book Your Room" subtitle="Fill in your details and select your preferred stay dates to submit your booking request.">
             <template #back>
-                <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer focus:outline-none">
+                <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer rounded-default focus-ring">
                     <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
                         <path d="M8.33301 5L3.33301 10L8.33301 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />

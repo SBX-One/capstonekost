@@ -61,7 +61,7 @@ const priceRangeModel = computed({
                 v-if="hasActiveFilters"
                 type="button"
                 @click="$emit('reset')"
-                class="text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer px-2 py-1"
+                class="text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer px-2 py-1 rounded-default focus-ring"
             >
                 Clear Filters
             </button>

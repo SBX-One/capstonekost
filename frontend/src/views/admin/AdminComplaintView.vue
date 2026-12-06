@@ -260,7 +260,7 @@ onUnmounted(() => {
                     :tabindex="activeFilter === tab.value ? 0 : -1"
                     @click="handleFilterSelect(tab.value)"
                     @keydown="handleTabKeydown($event, index)"
-                    class="px-4 py-2.5 mobile-sm:px-5 tablet:px-6 tablet:py-3 min-h-10 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-visible:outline-none"
+                    class="px-4 py-2.5 mobile-sm:px-5 tablet:px-6 tablet:py-3 min-h-10 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-ring"
                     :class="activeFilter === tab.value ? 'bg-action-primary text-text-inverse border-border-focus' : 'bg-bg-default text-text-primary border-border-default hover:bg-neutral-100'"
                 >
                     {{ tab.label }}

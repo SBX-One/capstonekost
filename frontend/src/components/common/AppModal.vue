@@ -112,7 +112,7 @@ onUnmounted(() => {
                             type="button"
                             @click="handleBackdropClick"
                             aria-label="Close modal"
-                            class="absolute top-3 right-3 mobile-sm:top-5 mobile-sm:right-5 z-20 flex items-center justify-center w-8 h-8 bg-neutral-100 hover:bg-neutral-200 text-text-secondary hover:text-text-primary rounded-full transition-colors cursor-pointer focus-visible:outline-none"
+                            class="absolute top-3 right-3 mobile-sm:top-5 mobile-sm:right-5 z-20 flex items-center justify-center w-8 h-8 bg-neutral-100 hover:bg-neutral-200 text-text-secondary hover:text-text-primary rounded-full transition-colors cursor-pointer focus-ring"
                         >
                             <svg class="w-3 h-3" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path d="M0.613281 0.588867L12.6133 13.0889" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />

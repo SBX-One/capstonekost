@@ -88,7 +88,7 @@ const handleBookClick = payload => {
 
 <template>
     <div class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 pt-400 mobile:pt-500 tablet:pt-600 laptop-sm:pt-700 laptop:pt-800 desktop-lg:pt-900 pb-500 tablet:pb-700 laptop-sm:pb-800 laptop:pb-1000 desktop-lg:pb-1100 mx-auto min-w-0 desktop:max-w-wide desktop-lg:max-w-ultra" :aria-busy="isFetchingDetail">
-        <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-300 tablet:mb-400 min-h-10 w-fit cursor-pointer focus:outline-none">
+        <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-300 tablet:mb-400 min-h-10 w-fit cursor-pointer rounded-default focus-ring">
             <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
                 <path d="M8.33301 5L3.33301 10L8.33301 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />

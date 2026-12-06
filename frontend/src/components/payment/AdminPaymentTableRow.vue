@@ -40,7 +40,7 @@ defineEmits(['view']);
             <button
                 type="button"
                 @click="$emit('view', payment)"
-                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
+                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus-ring"
                 title="View Payment Details"
                 aria-label="View Payment Details"
             >

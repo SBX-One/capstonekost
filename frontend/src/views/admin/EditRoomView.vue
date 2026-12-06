@@ -258,8 +258,9 @@ const submitForm = async () => {
                                         <button
                                             type="button"
                                             :disabled="!form.price || form.price <= 0"
-                                            @click.stop="adjustPrice(-50000)"
-                                            class="w-8 h-full flex items-center justify-center transition-colors focus:outline-none"
+                                            aria-label="Decrease price by Rp50.000"
+ @click.stop="adjustPrice(-50000)"
+                                            class="w-8 h-full flex items-center justify-center transition-colors focus-ring"
                                             :class="
                                                 !form.price || form.price <= 0
                                                     ? 'text-neutral-300 cursor-not-allowed bg-neutral-50'
@@ -273,8 +274,9 @@ const submitForm = async () => {
                                         <div class="w-px h-3.5 bg-border-default"></div>
                                         <button
                                             type="button"
-                                            @click.stop="adjustPrice(50000)"
-                                            class="w-8 h-full flex items-center justify-center text-text-secondary hover:text-neutral-900 hover:bg-neutral-100 transition-colors focus:outline-none cursor-pointer"
+                                            aria-label="Increase price by Rp50.000"
+ @click.stop="adjustPrice(50000)"
+                                            class="w-8 h-full flex items-center justify-center text-text-secondary hover:text-neutral-900 hover:bg-neutral-100 transition-colors focus-ring cursor-pointer"
                                         >
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />

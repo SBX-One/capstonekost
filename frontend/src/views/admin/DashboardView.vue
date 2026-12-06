@@ -54,7 +54,7 @@ onMounted(() => {
                 <p class="text-body-lg text-text-secondary">Monitor room occupancy, booking activity, and monthly payments at a glance</p>
             </div>
 
-            <button class="flex items-center gap-4 p-3 border border-border-default rounded-default text-h5 text-text-primary hover:bg-neutral-200 transition-colors focus:outline-none cursor-pointer">
+            <button type="button" class="flex items-center gap-4 p-3 border border-border-default rounded-default text-h5 text-text-primary hover:bg-neutral-200 transition-colors focus-ring cursor-pointer">
                 <svg class="w-6 h-6 text-text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g clip-path="url(#clip0_3645_38471)">
                         <path

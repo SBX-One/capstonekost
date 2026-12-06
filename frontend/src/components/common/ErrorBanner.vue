@@ -17,8 +17,8 @@ defineEmits(['retry', 'dismiss']);
             <slot></slot>
         </div>
         <div v-if="retryable || dismissible" class="flex items-center gap-300 shrink-0">
-            <button v-if="retryable" type="button" class="text-label-btn-md cursor-pointer" @click="$emit('retry')">Retry</button>
-            <button v-if="dismissible" type="button" class="text-label-btn-md cursor-pointer" @click="$emit('dismiss')">Dismiss</button>
+            <button v-if="retryable" type="button" class="text-label-btn-md cursor-pointer rounded-default focus-ring" @click="$emit('retry')">Retry</button>
+            <button v-if="dismissible" type="button" class="text-label-btn-md cursor-pointer rounded-default focus-ring" @click="$emit('dismiss')">Dismiss</button>
         </div>
     </div>
 </template>

@@ -1,4 +1,6 @@
 <script setup>
+import EmptyState from '@/components/common/EmptyState.vue';
+import { Receipt } from 'lucide-vue-next';
 import AdminPaymentTableRow from '@/components/payment/AdminPaymentTableRow.vue';
 
 defineProps({
@@ -50,7 +52,7 @@ defineEmits(['view']);
                     </tr>
 
                     <tr v-else-if="payments.length === 0">
-                        <td colspan="7" class="py-12 text-center text-text-secondary text-body-md">No payment transactions found.</td>
+                        <td colspan="7"><EmptyState :icon="Receipt" title="No payments found" description="No payment transactions match the current filters." /></td>
                     </tr>
 
                     <template v-else>

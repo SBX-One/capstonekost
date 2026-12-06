@@ -6,6 +6,8 @@ import RoomCard from '@/components/rooms/RoomCard.vue';
 import RoomCardSkeleton from '@/components/rooms/RoomCardSkeleton.vue';
 import AppPagination from '@/components/common/AppPagination.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
+import EmptyState from '@/components/common/EmptyState.vue';
+import { SearchX } from 'lucide-vue-next';
 
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useRoomFilter } from '@/composables/useRoomFilter';
@@ -115,16 +117,11 @@ onMounted(() => {
                     <RoomCard v-for="room in rooms" :key="room.id" :room="room" @view="navigateToDetail" />
                 </template>
 
-                <div v-else class="col-span-full w-full py-20 flex flex-col items-center justify-center text-center px-4">
-                    <div class="w-16 h-16 mb-4 text-neutral-400 bg-neutral-100 rounded-full flex items-center justify-center">
-                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-h4 text-text-primary mb-2">No rooms found</h3>
-                    <p class="text-body-md text-text-secondary max-w-md mb-6">We couldn't find any available rooms matching your current filters.</p>
-                    <BaseButton variant="primary" size="md" @click="handleResetFilters"> Clear All Filters </BaseButton>
-                </div>
+                <EmptyState class="col-span-full" :icon="SearchX" title="No rooms found" description="We couldn't find any available rooms matching your current filters.">
+                    <template #action>
+                        <BaseButton variant="primary" size="md" @click="handleResetFilters"> Clear All Filters </BaseButton>
+                    </template>
+                </EmptyState>
             </div>
         </section>
 

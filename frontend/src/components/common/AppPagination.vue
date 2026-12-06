@@ -62,12 +62,12 @@ const changePage = page => {
             :disabled="currentPage === 1"
             @click="changePage(currentPage - 1)"
             :class="[
-                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150',
+                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 focus-ring',
                 currentPage === 1 ? 'text-text-disabled cursor-not-allowed bg-transparent' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-900 active:text-white cursor-pointer',
             ]"
-            aria-label="Previous Page"
+            aria-label="Previous page"
         >
-            <svg class="w-4 h-4" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.25 0.75L0.75 5.25L5.25 9.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </button>
@@ -78,10 +78,11 @@ const changePage = page => {
             <button
                 v-else
                 type="button"
+                :aria-label="`Page ${page}`"
                 @click="changePage(page)"
                 :aria-current="page === currentPage ? 'page' : undefined"
                 :class="[
-                    'w-10 h-10 rounded-xl text-body-md flex items-center justify-center transition-all duration-150 cursor-pointer',
+                    'w-10 h-10 rounded-xl text-body-md flex items-center justify-center transition-all duration-150 cursor-pointer focus-ring',
                     page === currentPage ? 'bg-neutral-900 text-neutral-50' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-200',
                 ]"
             >
@@ -94,12 +95,12 @@ const changePage = page => {
             :disabled="currentPage === totalPages"
             @click="changePage(currentPage + 1)"
             :class="[
-                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150',
+                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 focus-ring',
                 currentPage === totalPages ? 'text-text-disabled cursor-not-allowed bg-transparent' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-900 active:text-white cursor-pointer',
             ]"
-            aria-label="Next Page"
+            aria-label="Next page"
         >
-            <svg class="w-4 h-4" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 6 11" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0.75 0.75L5.25 5.25L0.75 9.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </button>
