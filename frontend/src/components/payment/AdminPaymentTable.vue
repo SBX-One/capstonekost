@@ -18,17 +18,17 @@ defineEmits(['view']);
 
 <template>
     <div class="bg-bg-default border border-border-default rounded-default overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="w-full min-w-0 overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-225">
                 <thead>
                     <tr class="border-b border-border-default bg-neutral-100 text-body-md text-text-secondary uppercase tracking-wider">
-                        <th class="py-3.5 px-4 font-medium">Name</th>
-                        <th class="py-3.5 px-4 font-medium">Room</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Name</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Room</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Payment Plan</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Payment Date</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Payment Amount</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Payment Method</th>
-                        <th class="py-3.5 px-4 font-medium text-center">Action</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium text-center">Action</th>
                     </tr>
                 </thead>
 

@@ -12,14 +12,14 @@ defineProps({
 </script>
 
 <template>
-    <section class="bg-surface-default rounded-default px-4 mobile:px-8 py-6 flex flex-col w-full h-full">
-        <header class="flex items-start justify-between mb-6">
-            <div class="flex flex-col">
-                <h3 class="text-h4 text-text-primary">{{ title }}</h3>
+    <section class="bg-surface-default rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col w-full min-w-0 h-full">
+        <header class="flex flex-col mobile:flex-row mobile:items-center mobile:justify-between gap-300 mb-300 mobile-sm:mb-400">
+            <div class="flex flex-col min-w-0">
+                <h3 class="text-h5 mobile-sm:text-h4 text-text-primary wrap-break-word">{{ title }}</h3>
                 <p v-if="subtitle" class="text-body-md text-text-secondary">{{ subtitle }}</p>
             </div>
 
-            <div v-if="$slots.action" class="shrink-0 ml-4">
+            <div v-if="$slots.action" class="w-full mobile:w-auto shrink-0 flex">
                 <slot name="action"></slot>
             </div>
         </header>
@@ -28,7 +28,7 @@ defineProps({
             <slot></slot>
         </div>
 
-        <footer v-if="$slots.footer" class="pt-6 border-t border-border-default">
+        <footer v-if="$slots.footer" class="pt-400 border-t border-border-default">
             <slot name="footer"></slot>
         </footer>
     </section>

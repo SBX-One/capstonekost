@@ -63,8 +63,8 @@ const flattenedPayments = computed(() => {
             </div>
 
             <div class="flex flex-col gap-4 flex-1">
-                <div v-for="item in flattenedPayments" :key="item.id" class="flex items-start justify-between gap-4 px-2 py-3 bg-bg-default rounded-default">
-                    <div class="flex items-start gap-2">
+                <div v-for="item in flattenedPayments" :key="item.id" class="flex flex-col mobile-sm:flex-row items-start justify-between gap-1 mobile-sm:gap-4 px-2 py-3 bg-bg-default rounded-default">
+                    <div class="flex items-start gap-2 min-w-0">
                         <div class="w-6 h-6 rounded-full bg-surface-default flex items-center justify-center mt-1">
                             <svg class="w-2 h-2 text-text-primary" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -73,12 +73,12 @@ const flattenedPayments = computed(() => {
                                 />
                             </svg>
                         </div>
-                        <div class="flex flex-col">
-                            <span class="text-body-md text-text-primary">Room {{ item.roomName }}</span>
+                        <div class="flex flex-col min-w-0">
+                            <span class="text-body-md text-text-primary wrap-break-word">Room {{ item.roomName }}</span>
                             <span class="text-body-sm text-text-secondary">paid on {{ formatDate(item.date, 'D MMM YY') }}</span>
                         </div>
                     </div>
-                    <div class="text-body-md text-text-primary text-right whitespace-nowrap">
+                    <div class="text-body-md text-text-primary mobile-sm:text-right whitespace-nowrap pl-8 mobile-sm:pl-0">
                         {{ formatRupiah(item.amount) }}
                     </div>
                 </div>
@@ -87,7 +87,7 @@ const flattenedPayments = computed(() => {
     </template>
 
     <template v-else>
-        <div class="bg-neutral-100 flex flex-col items-center justify-center gap-6 px-4 mobile:px-8 py-16 rounded-default">
+        <div class="bg-neutral-100 flex flex-col items-center justify-center gap-6 px-4 mobile-sm:px-5 tablet:px-8 py-10 mobile-sm:py-16 rounded-default">
             <div class="w-20 h-20 rounded-full bg-bg-default flex items-center justify-center">
                 <svg class="w-10 h-10 text-text-secondary" viewBox="0 0 12 9" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path

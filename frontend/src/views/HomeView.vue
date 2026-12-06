@@ -16,8 +16,8 @@ const goToRoomDetail = id => router.push({ name: 'tenant-room-detail', params: {
 <template>
     <HeroSection @browse="goToRooms()" />
     <AboutSection />
-    <RoomTypeSection @browse="goToRooms" @view-room="goToRoomDetail" />
     <FeaturedRoomsSection @browse="goToRooms()" @view-room="goToRoomDetail" />
+    <RoomTypeSection @browse="goToRooms" @view-room="goToRoomDetail" />
     <TestimonialSection />
     <CTASection @browse="goToRooms()" />
 </template>

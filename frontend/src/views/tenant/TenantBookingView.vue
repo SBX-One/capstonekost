@@ -167,7 +167,7 @@ onMounted(async () => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <div class="mb-16">
+        <div class="mb-600 tablet:mb-900">
             <TenantBookingHero @action="navigateToBrowseRooms" />
         </div>
 

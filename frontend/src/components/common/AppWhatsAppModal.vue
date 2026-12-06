@@ -71,7 +71,7 @@ function handleContinue() {
             </div>
 
             <div class="flex flex-col items-center text-center gap-2 w-full">
-                <h3 id="whatsapp-modal-title" class="text-h3 text-text-primary wrap-break-word w-full">
+                <h3 id="whatsapp-modal-title" class="text-h4 mobile-sm:text-h3 leading-snug text-text-primary wrap-break-word w-full px-2 mobile-sm:px-4">
                     {{ title }}
                 </h3>
                 <p id="whatsapp-modal-description" class="text-body-md text-text-secondary wrap-break-word w-full">
@@ -81,7 +81,7 @@ function handleContinue() {
             </div>
 
             <div class="flex flex-col gap-3 w-full">
-                <BaseButton variant="primary" size="sm" :block="true" :disabled="!isPhoneAvailable" @click="handleContinue">
+                <BaseButton variant="primary" size="md" :block="true" :disabled="!isPhoneAvailable" @click="handleContinue">
                     <template #icon-left>
                         <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path
@@ -96,7 +96,7 @@ function handleContinue() {
                     {{ confirmText }}
                 </BaseButton>
 
-                <BaseButton variant="secondary" size="sm" :block="true" @click="$emit('close')">
+                <BaseButton variant="secondary" size="md" :block="true" @click="$emit('close')">
                     {{ cancelText }}
                 </BaseButton>
             </div>

@@ -47,14 +47,14 @@ const toggleSelectAll = event => {
 
 <template>
     <div :class="isDashboard ? 'overflow-hidden' : 'bg-bg-default border border-border-default rounded-default overflow-hidden'">
-        <div class="overflow-x-auto">
+        <div class="w-full min-w-0 overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-250">
                 <thead>
                     <tr
                         class="text-body-md uppercase tracking-wider"
                         :class="isDashboard ? 'bg-neutral-900 text-neutral-50 rounded-t-default' : 'bg-neutral-100 text-text-secondary border-b border-border-default'"
                     >
-                        <th v-if="!isDashboard" class="py-3.5 px-4 w-10">
+                        <th v-if="!isDashboard" class="whitespace-nowrap py-3.5 px-4 w-10">
                             <input
                                 type="checkbox"
                                 :checked="isAllSelected"
@@ -63,17 +63,17 @@ const toggleSelectAll = event => {
                                 class="w-5 h-5 rounded-default border border-border-default bg-bg-default checked:bg-neutral-900 checked:border-neutral-900 indeterminate:bg-neutral-900 indeterminate:border-neutral-900 focus:ring-0 focus:ring-offset-0 cursor-pointer appearance-none relative flex items-center justify-center transition-colors checked:after:content-[''] checked:after:w-1.5 checked:after:h-2.5 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:absolute checked:after:-mt-0.5 indeterminate:after:content-[''] indeterminate:after:w-2.5 indeterminate:after:h-0.5 indeterminate:after:bg-white indeterminate:after:absolute"
                             />
                         </th>
-                        <th class="py-3.5 px-4 font-medium" :class="isDashboard ? 'rounded-tl-default' : ''">Room</th>
-                        <th class="py-3.5 px-4 font-medium">Name</th>
-                        <th class="py-3.5 px-4 font-medium">Email</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium" :class="isDashboard ? 'rounded-tl-default' : ''">Room</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Name</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Email</th>
                         <th v-if="!isDashboard" class="py-3.5 px-4 font-medium whitespace-nowrap">Phone Number</th>
                         <th v-if="isDashboard" class="py-3.5 px-4 font-medium whitespace-nowrap">Booking Period</th>
                         <th v-if="!isDashboard" class="py-3.5 px-4 font-medium whitespace-nowrap">Move-in</th>
                         <th v-if="!isDashboard" class="py-3.5 px-4 font-medium whitespace-nowrap">Move-out</th>
-                        <th class="py-3.5 px-4 font-medium">Duration</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Duration</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Price Total</th>
-                        <th class="py-3.5 px-4 font-medium">Status</th>
-                        <th class="py-3.5 px-4 font-medium text-center rounded-tr-default">Action</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Status</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium text-center rounded-tr-default">Action</th>
                     </tr>
                 </thead>
 

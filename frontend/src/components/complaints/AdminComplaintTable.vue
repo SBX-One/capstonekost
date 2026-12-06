@@ -23,24 +23,24 @@ defineEmits(['view', 'reset-filter']);
 
 <template>
     <div class="bg-bg-default border border-border-default rounded-default overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-200">
+        <div class="w-full min-w-0 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-225">
                 <thead>
                     <tr class="border-b border-border-default bg-neutral-100 text-body-md text-text-secondary uppercase tracking-wider">
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Attached Photo</th>
-                        <th class="py-3.5 px-4 font-medium">Location</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Location</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Tenant Name</th>
-                        <th class="py-3.5 px-4 font-medium">Issues</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Issues</th>
                         <th class="py-3.5 px-4 font-medium whitespace-nowrap">Reported Date</th>
-                        <th class="py-3.5 px-4 font-medium">Status</th>
-                        <th class="py-3.5 px-4 font-medium text-center">Actions</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium">Status</th>
+                        <th class="whitespace-nowrap py-3.5 px-4 font-medium text-center">Actions</th>
                     </tr>
                 </thead>
 
                 <tbody v-if="isFetching && issues.length === 0" class="animate-pulse">
                     <tr v-for="i in 5" :key="'admin-complaint-skeleton-' + i" class="border-b border-border-default last:border-none">
                         <td class="py-4 px-4 align-middle">
-                            <div class="w-37.5 h-25 bg-neutral-200 rounded-default shrink-0"></div>
+                            <div class="w-16 h-12 mobile-sm:w-20 mobile-sm:h-14 bg-neutral-200 rounded-default shrink-0"></div>
                         </td>
                         <td class="py-4 px-4 align-middle max-w-44">
                             <div class="h-5 my-0.5 w-28 max-w-full bg-neutral-200 rounded-default"></div>
@@ -58,7 +58,7 @@ defineEmits(['view', 'reset-filter']);
                             <div class="h-8 w-20 bg-neutral-200 rounded-xl"></div>
                         </td>
                         <td class="py-4 px-4 align-middle text-center whitespace-nowrap">
-                            <div class="w-9 h-9 bg-neutral-200 rounded-default inline-block"></div>
+                            <div class="w-8 h-8 bg-neutral-200 rounded-default inline-block"></div>
                         </td>
                     </tr>
                 </tbody>

@@ -214,9 +214,9 @@ const submitForm = async () => {
                 </section>
             </div>
 
-            <div class="mt-10 pt-8 border-t border-border-default flex flex-wrap items-center justify-end gap-4">
-                <BaseButton variant="secondary" type="button" size="md" :disabled="isMutating" @click="goBack">Cancel</BaseButton>
-                <BaseButton type="submit" variant="primary" size="md" :disabled="isSubmitDisabled">
+            <div class="mt-500 pt-400 border-t border-border-default flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center mobile-sm:justify-end gap-200 mobile-sm:gap-300">
+                <BaseButton variant="secondary" type="button" size="md" class="w-full mobile-sm:w-auto" :disabled="isMutating" @click="goBack">Cancel</BaseButton>
+                <BaseButton type="submit" variant="primary" size="md" class="w-full mobile-sm:w-auto" :disabled="isSubmitDisabled">
                     {{ isMutating ? 'Submitting...' : 'Report an Issue' }}
                 </BaseButton>
             </div>

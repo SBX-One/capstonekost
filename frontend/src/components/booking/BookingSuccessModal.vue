@@ -74,8 +74,8 @@ const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoo
                     />
                 </svg>
 
-                <div class="flex flex-col gap-1">
-                    <h2 id="modal-success-title" class="text-h3 text-text-primary">{{ modalTitle }}</h2>
+                <div class="flex flex-col gap-1 min-w-0 pr-8 mobile-sm:pr-10">
+                    <h2 id="modal-success-title" class="text-h4 mobile-sm:text-h3 leading-snug wrap-break-word text-text-primary">{{ modalTitle }}</h2>
                     <p class="text-body-md text-text-secondary">
                         {{ modalDescription }}
                     </p>

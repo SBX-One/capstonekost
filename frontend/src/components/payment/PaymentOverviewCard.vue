@@ -14,8 +14,8 @@ defineEmits(['view-detail']);
 
 <template>
     <article class="w-full bg-neutral-100 rounded-default p-4 mobile-sm:p-6 flex flex-col gap-4">
-        <header class="flex items-start justify-between gap-4">
-            <h2 class="text-h3 text-text-primary tracking-tight">
+        <header class="flex flex-col mobile-sm:flex-row items-start justify-between gap-2 mobile-sm:gap-4">
+            <h2 class="text-h4 mobile-sm:text-h3 text-text-primary tracking-tight wrap-break-word min-w-0">
                 {{ payment.title }}
             </h2>
             <PaymentStatusBadge :status="payment.statusKey" :label="payment.badgeLabel" />
@@ -26,7 +26,7 @@ defineEmits(['view-detail']);
         <div class="flex flex-col mobile-sm:flex-row mobile-sm:items-start gap-4 mobile-sm:gap-8 mobile:gap-12">
             <div class="flex flex-col gap-1 min-w-0">
                 <span class="text-h5 text-text-secondary">{{ payment.dateLabel }}</span>
-                <strong class="text-h2 tracking-tight wrap-break-word" :class="payment.dateValueClass">
+                <strong class="text-h3 mobile-sm:text-h2 tracking-tight wrap-break-word" :class="payment.dateValueClass">
                     {{ payment.dateValue }}
                 </strong>
             </div>

@@ -51,7 +51,7 @@ onMounted(() => {
 <template>
     <DashboardBaseCard title="Room Occupancy" subtitle="Current room availability">
         <span class="sr-only"> Graphic showing room occupancy. {{ occupied }} rooms are occupied, and {{ available }} rooms are available out of {{ totalRooms }} total rooms. </span>
-        <div class="flex items-center gap-8 w-full h-full" aria-hidden="true">
+        <div class="flex flex-col mobile-sm:flex-row items-center gap-400 mobile-sm:gap-500 w-full min-w-0 h-full" aria-hidden="true">
             <div class="relative w-32 h-32 shrink-0">
                 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 128 128" role="img" aria-labelledby="occupancyChartTitle">
                     <title id="occupancyChartTitle">Room Occupancy Donut Chart</title>
@@ -78,23 +78,23 @@ onMounted(() => {
                 </div>
             </div>
 
-            <ul class="flex flex-col justify-center gap-2 flex-1 max-w-55 m-0 p-0 list-none">
-                <li class="flex items-center gap-4 w-full text-body-md">
-                    <div class="flex items-center gap-2 text-text-primary flex-1">
+            <ul class="flex flex-col justify-center gap-200 w-full min-w-0 mobile-sm:flex-1 mobile-sm:max-w-55 m-0 p-0 list-none">
+                <li class="flex items-center gap-300 w-full text-body-md">
+                    <div class="flex items-center gap-100 text-text-primary flex-1 min-w-0">
                         <span class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0" aria-hidden="true"></span>
                         <span class="font-medium">Occupied</span>
                     </div>
-                    <span class="text-text-primary font-medium text-right tabular-nums">{{ occupied }}</span>
-                    <span class="text-text-primary font-medium text-right tabular-nums min-w-[5ch]">{{ occupiedPercentage }}</span>
+                    <span class="text-text-primary font-medium text-right tabular-nums shrink-0">{{ occupied }}</span>
+                    <span class="text-text-primary font-medium text-right tabular-nums whitespace-nowrap shrink-0 min-w-[7ch]">{{ occupiedPercentage }}</span>
                 </li>
 
-                <li class="flex items-center gap-4 w-full text-body-md">
-                    <div class="flex items-center gap-2 text-text-primary flex-1">
+                <li class="flex items-center gap-300 w-full text-body-md">
+                    <div class="flex items-center gap-100 text-text-primary flex-1 min-w-0">
                         <span class="w-2.5 h-2.5 rounded-full bg-neutral-900 shrink-0" aria-hidden="true"></span>
                         <span class="font-medium">Available</span>
                     </div>
-                    <span class="text-text-primary font-medium text-right tabular-nums">{{ available }}</span>
-                    <span class="text-text-primary font-medium text-right tabular-nums min-w-[5ch]">{{ availablePercentage }}</span>
+                    <span class="text-text-primary font-medium text-right tabular-nums shrink-0">{{ available }}</span>
+                    <span class="text-text-primary font-medium text-right tabular-nums whitespace-nowrap shrink-0 min-w-[7ch]">{{ availablePercentage }}</span>
                 </li>
             </ul>
         </div>

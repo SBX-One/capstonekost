@@ -197,7 +197,7 @@ const submitForm = async () => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <div class="flex flex-col gap-1 mb-16">
+        <div class="flex flex-col gap-1 mb-600 tablet:mb-900">
             <h1 class="text-h2 text-text-primary tracking-tight">Edit Room</h1>
             <p class="text-body-lg text-text-secondary">Update room details, facilities, pricing, and photos.</p>
         </div>
@@ -332,9 +332,9 @@ const submitForm = async () => {
                 </div>
             </div>
 
-            <div class="mt-600 pt-500 border-t border-border-default flex justify-end gap-300">
-                <BaseButton variant="secondary" type="button" size="lg" @click="router.back()">Cancel</BaseButton>
-                <BaseButton type="submit" variant="primary" size="lg" :disabled="isSubmitDisabled">
+            <div class="mt-600 pt-500 border-t border-border-default flex flex-col-reverse mobile-sm:flex-row mobile-sm:justify-end gap-200 mobile-sm:gap-300">
+                <BaseButton variant="secondary" type="button" size="lg" class="w-full mobile-sm:w-auto" @click="router.back()">Cancel</BaseButton>
+                <BaseButton type="submit" variant="primary" size="lg" class="w-full mobile-sm:w-auto" :disabled="isSubmitDisabled">
                     {{ isMutating ? 'Saving...' : 'Save Changes' }}
                 </BaseButton>
             </div>

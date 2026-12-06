@@ -75,16 +75,16 @@ const priceRangeModel = computed({
                     <FacilityChipGroup :options="facilityOptions" v-model="facilitiesFilter" />
                 </div>
 
-                <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center gap-3 shrink-0 w-full laptop-sm:w-auto mobile-sm:justify-end mt-4 laptop-sm:mt-0">
+                <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center gap-2 mobile-sm:gap-3 shrink-0 w-full laptop-sm:w-auto mobile-sm:justify-end mt-4 laptop-sm:mt-0">
                     <button
                         v-if="hasActiveFilters"
                         type="button"
                         @click="$emit('reset')"
-                        class="text-label-btn-md text-text-secondary hover:text-text-primary focus-visible:outline-none rounded-xl px-2 py-1 transition-colors cursor-pointer"
+                        class="text-label-btn-md text-text-secondary hover:text-text-primary focus-visible:outline-none rounded-xl px-2 py-2 mobile-sm:py-1 min-h-10 mobile-sm:min-h-0 transition-colors cursor-pointer"
                     >
                         Clear Filters
                     </button>
-                    <BaseButton type="submit" variant="primary" size="md" :disabled="isFetching">
+                    <BaseButton type="submit" variant="primary" size="md" :disabled="isFetching" class="w-full mobile-sm:w-auto">
                         {{ isFetching ? 'Applying...' : 'Apply Filters' }}
                     </BaseButton>
                 </div>

@@ -59,17 +59,17 @@ defineEmits(['close', 'confirm']);
                 </slot>
             </div>
 
-            <h3 class="text-h3 font-bold text-text-primary mb-2 wrap-break-word w-full">{{ title }}</h3>
+            <h3 class="text-h4 mobile-sm:text-h3 leading-snug font-bold text-text-primary mb-2 wrap-break-word w-full px-2 mobile-sm:px-4">{{ title }}</h3>
             <div class="max-h-32 overflow-y-auto w-full px-2 mb-8 custom-scrollbar">
                 <p class="text-body-md text-text-secondary wrap-break-word">{{ message }}</p>
             </div>
 
-            <div class="flex items-center gap-4 w-full">
-                <BaseButton variant="secondary" size="sm" :block="true" @click="$emit('close')">
+            <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center gap-200 mobile-sm:gap-300 w-full">
+                <BaseButton variant="secondary" size="md" :block="true" @click="$emit('close')">
                     {{ cancelText }}
                 </BaseButton>
 
-                <BaseButton variant="destructive" size="sm" :block="true" @click="$emit('confirm')">
+                <BaseButton variant="destructive" size="md" :block="true" @click="$emit('confirm')">
                     {{ confirmText }}
                 </BaseButton>
             </div>

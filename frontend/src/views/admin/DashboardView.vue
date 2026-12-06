@@ -48,7 +48,7 @@ onMounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-16">
+        <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-600 tablet:mb-900">
             <div class="flex flex-col gap-1">
                 <h1 class="text-h2 text-text-primary tracking-tight">Dashboard Overview</h1>
                 <p class="text-body-lg text-text-secondary">Monitor room occupancy, booking activity, and monthly payments at a glance</p>
@@ -90,7 +90,7 @@ onMounted(() => {
         </div>
 
         <template v-else-if="dashboardData">
-            <section class="grid grid-cols-1 tablet:grid-cols-3 gap-4 mb-6">
+            <section class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mb-6">
                 <DashboardMetricCard label="TOTAL ROOMS" :value="metrics.total_rooms" description="Registered rooms" @click-action="goToPage('admin-rooms')" />
                 <DashboardMetricCard label="ACTIVE BOOKINGS" :value="metrics.active_bookings" description="Currently active" @click-action="goToPage('admin-bookings')" />
                 <DashboardMetricCard
@@ -118,7 +118,7 @@ onMounted(() => {
                     <template #action>
                         <button
                             @click="goToPage('admin-bookings')"
-                            class="flex items-center gap-4 p-3 bg-bg-default border border-border-default rounded-default text-h5 text-text-primary hover:bg-neutral-200 transition-colors focus:outline-none cursor-pointer"
+                            class="flex items-center justify-center w-full mobile:w-auto whitespace-nowrap gap-300 p-200 bg-bg-default border border-border-default rounded-default text-h5 text-text-primary hover:bg-neutral-200 transition-colors focus:outline-none cursor-pointer"
                         >
                             View all bookings
                             <svg class="w-2 h-3.5" width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">

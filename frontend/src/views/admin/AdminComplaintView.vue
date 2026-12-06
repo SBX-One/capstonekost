@@ -249,7 +249,7 @@ onUnmounted(() => {
         <PageHeader title="Reported Issues" subtitle="Monitor reported issues and ensure every concern is properly addressed." />
 
         <section aria-label="Reported issues management">
-            <div role="tablist" aria-label="Filter complaint status" class="flex flex-wrap items-center gap-2 mb-6">
+            <div role="tablist" aria-label="Filter complaint status" class="flex flex-wrap items-center gap-1.5 mobile-sm:gap-2 mb-4 mobile-sm:mb-6">
                 <button
                     v-for="(tab, index) in filterTabs"
                     :key="tab.value"
@@ -260,7 +260,7 @@ onUnmounted(() => {
                     :tabindex="activeFilter === tab.value ? 0 : -1"
                     @click="handleFilterSelect(tab.value)"
                     @keydown="handleTabKeydown($event, index)"
-                    class="px-6 py-3 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-visible:outline-none"
+                    class="px-4 py-2.5 mobile-sm:px-5 tablet:px-6 tablet:py-3 min-h-10 rounded-xl text-label-btn-md border transition-colors cursor-pointer focus-visible:outline-none"
                     :class="activeFilter === tab.value ? 'bg-action-primary text-text-inverse border-border-focus' : 'bg-bg-default text-text-primary border-border-default hover:bg-neutral-100'"
                 >
                     {{ tab.label }}

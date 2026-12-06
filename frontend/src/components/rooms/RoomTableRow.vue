@@ -68,20 +68,20 @@ const formattedFacilities = computed(() => {
                 <img
                     :src="roomImage"
                     :alt="roomName"
-                    class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-default"
+                    class="w-16 h-12 mobile-sm:w-20 mobile-sm:h-14 tablet:w-37.5 tablet:h-25 shrink-0 object-cover rounded-default border border-border-default shadow-default"
                     @error="handleImageError"
                 />
-                <span class="text-body-md text-text-primary font-medium max-w-[200px] truncate" :title="roomName">
+                <span class="text-body-md text-text-primary font-medium whitespace-nowrap shrink-0" :title="roomName">
                     {{ roomName }}
                 </span>
             </div>
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-secondary max-w-37.5 truncate" :title="roomTypeName">
+        <td class="py-4 px-4 align-middle text-body-md text-text-secondary whitespace-nowrap" :title="roomTypeName">
             {{ roomTypeName }}
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-secondary">
+        <td class="py-4 px-4 align-middle text-body-md text-text-secondary whitespace-nowrap">
             {{ room.floor ?? '-' }}
         </td>
 
@@ -89,7 +89,7 @@ const formattedFacilities = computed(() => {
             {{ formatRupiah(room.price) }}
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-sm text-text-secondary max-w-xs truncate" :title="formattedFacilities">
+        <td class="py-4 px-4 align-middle text-body-sm text-text-secondary max-w-52 truncate" :title="formattedFacilities">
             {{ formattedFacilities }}
         </td>
 

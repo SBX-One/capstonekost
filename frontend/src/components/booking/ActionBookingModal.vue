@@ -138,8 +138,8 @@ const handleConfirm = () => {
                         />
                     </svg>
                 </div>
-                <div class="flex flex-col gap-1">
-                    <h2 id="modal-action-title" class="text-h3 text-text-primary">{{ actionText }} {{ bookingCountText }}?</h2>
+                <div class="flex flex-col gap-1 min-w-0 pr-8 mobile-sm:pr-10">
+                    <h2 id="modal-action-title" class="text-h4 mobile-sm:text-h3 leading-snug wrap-break-word text-text-primary">{{ actionText }} {{ bookingCountText }}?</h2>
                     <p class="text-body-md text-text-secondary">
                         Are you sure you want to {{ actionText.toLowerCase() }} {{ isBulk ? 'these' : 'this' }} request{{ isBulk ? 's' : '' }}? This action cannot be undone.
                     </p>

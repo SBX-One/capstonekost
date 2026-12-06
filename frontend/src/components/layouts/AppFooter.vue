@@ -57,7 +57,7 @@ const currentYear = computed(() => new Date().getFullYear());
                                         />
                                     </svg>
                                 </span>
-                                <span class="min-w-0 break-all">hello@kosanmu.com</span>
+                                hello@kosanmu.com
                             </a>
                         </li>
                     </ul>
@@ -116,8 +116,7 @@ const currentYear = computed(() => new Date().getFullYear());
             </div>
         </div>
 
-        <div class="w-full flex justify-center items-end select-none pointer-events-none mt-auto">
-            <h1 class="sr-only">Kosanmu</h1>
+        <div class="w-full mx-auto desktop:max-w-wide desktop-lg:max-w-ultra flex justify-center items-end select-none pointer-events-none mt-auto">
             <img src="@/assets/images/branding/logo-kosanmu-footer.svg" alt="Kosanmu" loading="lazy" class="w-full h-auto block" />
         </div>
     </footer>

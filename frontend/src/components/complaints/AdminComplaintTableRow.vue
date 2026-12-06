@@ -26,12 +26,12 @@ const issueImage = computed(() => {
             <img
                 :src="issueImage"
                 :alt="issue.title || 'Issue attachment'"
-                class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-default"
+                class="w-16 h-12 mobile-sm:w-20 mobile-sm:h-14 tablet:w-37.5 tablet:h-25 shrink-0 object-cover rounded-default border border-border-default shadow-default"
                 @error="$event.target.src = neutralFallbackImage"
             />
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary max-w-44">
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary max-w-52 truncate" :title="issue.location">
             {{ issue.location || '-' }}
         </td>
 
@@ -39,7 +39,7 @@ const issueImage = computed(() => {
             {{ issue.tenantName || '-' }}
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium max-w-52">
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium max-w-52 truncate" :title="issue.title">
             {{ issue.title || '-' }}
         </td>
 
@@ -57,9 +57,9 @@ const issueImage = computed(() => {
                 @click="$emit('view', issue)"
                 :aria-label="`View details for ${issue.title || 'issue'}`"
                 title="View Details"
-                class="p-1.5 inline-flex items-center justify-center rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
+                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
             >
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="w-5 h-5 shrink-0 block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                         fill-rule="evenodd"
                         clip-rule="evenodd"

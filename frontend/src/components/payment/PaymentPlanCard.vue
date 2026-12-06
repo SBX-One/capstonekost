@@ -40,7 +40,7 @@ function handleSelect() {
         @click="handleSelect"
         @keydown.enter.prevent="handleSelect"
         @keydown.space.prevent="handleSelect"
-        class="w-full rounded-default px-6 mobile:px-10 py-8 flex items-start justify-between gap-4 border transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-focus focus-visible:ring-offset-1"
+        class="w-full rounded-default px-4 mobile-sm:px-6 tablet:px-10 py-5 mobile-sm:py-8 flex items-start justify-between gap-3 mobile-sm:gap-4 border transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-focus focus-visible:ring-offset-1"
         :class="[disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer', selected ? 'bg-neutral-100 border-border-focus' : 'bg-neutral-100 border-border-default hover:bg-neutral-300']"
     >
         <div class="flex flex-col gap-2 min-w-0">
@@ -48,7 +48,7 @@ function handleSelect() {
                 {{ title }}
             </h3>
 
-            <p class="text-h2 text-text-primary tracking-tight wrap-break-word">
+            <p class="text-h3 mobile-sm:text-h2 text-text-primary tracking-tight wrap-break-word">
                 {{ amount }}
             </p>
 
@@ -58,7 +58,7 @@ function handleSelect() {
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-            <span class="text-label-btn-md text-text-secondary">
+            <span class="text-label-badge mobile-sm:text-label-btn-md text-text-secondary">
                 {{ selected ? 'Selected' : 'Select Plan' }}
             </span>
 

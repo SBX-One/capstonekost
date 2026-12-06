@@ -121,7 +121,7 @@ const showFooter = computed(() => {
         <DetailSectionCard title="Contact Details">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Full Name</span>
-                <span class="text-text-primary text-right max-w-[60%] truncate">{{ contactData.name || '-' }}</span>
+                <span class="text-text-primary text-right min-w-0 wrap-break-word">{{ contactData.name || '-' }}</span>
             </div>
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Phone Number</span>
@@ -129,7 +129,7 @@ const showFooter = computed(() => {
             </div>
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Email Address</span>
-                <span class="text-text-primary text-right max-w-[60%] truncate">{{ contactData.email || '-' }}</span>
+                <span class="text-text-primary text-right min-w-0 wrap-break-word">{{ contactData.email || '-' }}</span>
             </div>
         </DetailSectionCard>
 

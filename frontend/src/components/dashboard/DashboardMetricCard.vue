@@ -18,13 +18,13 @@ defineEmits(['click-action']);
 </script>
 
 <template>
-    <div class="bg-neutral-900 rounded-default px-4 mobile:px-8 py-6 flex items-end justify-between transition-transform hover:-translate-y-1 hover:shadow-default cursor-pointer group" @click="$emit('click-action')">
-        <div class="flex flex-col gap-2 text-text-inverse">
+    <div class="bg-neutral-900 rounded-default p-400 mobile-sm:p-500 tablet:p-600 gap-200 flex min-w-0 items-end justify-between transition-transform hover:-translate-y-1 hover:shadow-default cursor-pointer group" @click="$emit('click-action')">
+        <div class="flex flex-col gap-2 text-text-inverse min-w-0">
             <span class="text-body-sm uppercase tracking-wider text-neutral-400">
                 {{ label }}
             </span>
 
-            <span class="text-h2 font-semibold">
+            <span class="text-h3 mobile-sm:text-h2 font-semibold wrap-break-word">
                 {{ value }}
             </span>
 

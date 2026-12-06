@@ -12,11 +12,11 @@ defineEmits(['view']);
 
 <template>
     <tr class="border-b border-border-default last:border-none hover:bg-neutral-50/80 transition-colors">
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium max-w-44 truncate" :title="payment.tenantName">
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium max-w-52 truncate" :title="payment.tenantName">
             {{ payment.tenantName }}
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium whitespace-nowrap">
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium whitespace-nowrap shrink-0">
             {{ payment.roomNumber }}
         </td>
 
@@ -28,7 +28,7 @@ defineEmits(['view']);
             {{ payment.paymentDateLabel }}
         </td>
 
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium whitespace-nowrap">
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium whitespace-nowrap shrink-0">
             {{ payment.formattedAmount }}
         </td>
 
@@ -40,11 +40,11 @@ defineEmits(['view']);
             <button
                 type="button"
                 @click="$emit('view', payment)"
-                class="p-1.5 inline-flex items-center justify-center rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
+                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
                 title="View Payment Details"
                 aria-label="View Payment Details"
             >
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg class="w-5 h-5 shrink-0 block" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path
                         fill-rule="evenodd"
                         clip-rule="evenodd"

@@ -152,7 +152,7 @@ const handleSubmit = async () => {
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-md" :persistent="isSubmitting" :hideCloseButton="isSubmitting" @close="closeModal">
         <form @submit.prevent="handleSubmit" class="flex flex-col p-4 mobile-sm:p-6 mobile:p-8 gap-6 w-full bg-bg-default" aria-labelledby="modal-add-facility-title">
-            <h2 id="modal-add-facility-title" class="text-h4 text-text-primary pr-8">Add Facilities</h2>
+            <h2 id="modal-add-facility-title" class="text-h4 mobile-sm:text-h3 leading-snug wrap-break-word text-text-primary pr-8 mobile-sm:pr-10">Add Facilities</h2>
 
             <div class="flex flex-col gap-4">
                 <BaseInput id="facility-name" v-model="form.name" label="Facility Name" placeholder="e.g. Gym" :error="errors.name" :disabled="isSubmitting" @blur="validateField('name', form.name)" />

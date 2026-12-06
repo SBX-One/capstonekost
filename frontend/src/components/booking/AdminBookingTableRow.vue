@@ -51,8 +51,8 @@ const status = computed(() => props.booking.booking_records?.status || 'pending'
         </td>
 
         <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium whitespace-nowrap">{{ roomName }}</td>
-        <td class="py-4 px-4 align-middle text-body-md text-text-primary max-w-37.5 truncate" :title="tenantName">{{ tenantName }}</td>
-        <td class="py-4 px-4 align-middle text-body-md text-text-secondary max-w-[200px] truncate" :title="tenantEmail">{{ tenantEmail }}</td>
+        <td class="py-4 px-4 align-middle text-body-md text-text-primary max-w-52 truncate" :title="tenantName">{{ tenantName }}</td>
+        <td class="py-4 px-4 align-middle text-body-md text-text-secondary max-w-52 truncate" :title="tenantEmail">{{ tenantEmail }}</td>
         <td v-if="!isDashboard" class="py-4 px-4 align-middle text-body-md text-text-secondary whitespace-nowrap">{{ tenantPhone }}</td>
         <td v-if="isDashboard" class="py-4 px-4 align-middle text-body-md text-text-secondary whitespace-nowrap">{{ bookingPeriod }}</td>
         <td v-if="!isDashboard" class="py-4 px-4 align-middle text-body-md text-text-secondary whitespace-nowrap">{{ moveIn }}</td>
@@ -65,10 +65,10 @@ const status = computed(() => props.booking.booking_records?.status || 'pending'
         <td class="py-4 px-4 align-middle text-center whitespace-nowrap">
             <button
                 @click="$emit('view', booking)"
-                class="p-1.5 inline-flex items-center justify-center rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
+                class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-default text-text-secondary hover:text-action-primary hover:bg-action-secondary-hover transition-colors cursor-pointer focus:outline-none"
                 title="View Booking Detail"
             >
-                <Eye class="w-6 h-6" />
+                <Eye class="w-5 h-5 shrink-0 block" />
             </button>
         </td>
     </tr>

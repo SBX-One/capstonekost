@@ -172,8 +172,8 @@ const handleClose = () => {
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-xl" @close="handleClose">
         <div role="region" aria-labelledby="payment-detail-modal-title" :aria-busy="isLoading && !payment" class="flex-1 overflow-y-auto custom-scrollbar p-4 mobile-sm:p-6 mobile:p-8 flex flex-col gap-6 mobile:gap-8">
-            <header class="flex items-center justify-between pr-10 shrink-0">
-                <h2 id="payment-detail-modal-title" class="text-h3 text-text-primary tracking-tight">Payment Details</h2>
+            <header class="flex items-center justify-between pr-8 mobile-sm:pr-10 shrink-0">
+                <h2 id="payment-detail-modal-title" class="text-h4 mobile-sm:text-h3 leading-snug wrap-break-word min-w-0 text-text-primary tracking-tight">Payment Details</h2>
             </header>
 
             <div v-if="isLoading && !payment" role="status" aria-label="Loading payment details" class="flex flex-col gap-6 mobile:gap-8 animate-pulse">

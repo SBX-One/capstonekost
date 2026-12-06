@@ -73,7 +73,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="prevImage"
                 aria-label="Previous image"
-                class="absolute left-4 laptop-sm:left-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute left-3 laptop-sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-all cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -87,7 +87,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="nextImage"
                 aria-label="Next image"
-                class="absolute right-4 laptop-sm:right-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute right-3 laptop-sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-all cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path

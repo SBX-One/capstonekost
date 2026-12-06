@@ -154,11 +154,11 @@ function handleImageError(event) {
                 <DetailSectionCard v-if="tenantInfo" title="Tenant Information">
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Name</span>
-                        <span class="text-text-primary text-right max-w-[60%] truncate">{{ tenantInfo.name || '-' }}</span>
+                        <span class="text-text-primary text-right min-w-0 wrap-break-word">{{ tenantInfo.name || '-' }}</span>
                     </div>
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Email Address</span>
-                        <span class="text-text-primary text-right max-w-[60%] truncate">{{ tenantInfo.email || '-' }}</span>
+                        <span class="text-text-primary text-right min-w-0 wrap-break-word">{{ tenantInfo.email || '-' }}</span>
                     </div>
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Phone</span>

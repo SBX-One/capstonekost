@@ -40,23 +40,23 @@ const priceRangeModel = computed({
 </script>
 
 <template>
-    <div class="flex items-center justify-between gap-4 select-none w-full">
-        <div class="flex items-center gap-3 flex-wrap">
-            <div class="w-52">
+    <div class="flex flex-col tablet:flex-row tablet:items-center justify-between gap-3 mobile-sm:gap-4 select-none w-full">
+        <div class="grid grid-cols-1 mobile-sm:grid-cols-2 tablet:flex tablet:items-center tablet:flex-wrap gap-3 w-full tablet:w-auto min-w-0">
+            <div class="w-full tablet:w-52">
                 <AppDropdown v-model="priceRangeModel" :options="priceRanges" placeholder="Any Price" size="sm" />
             </div>
-            <div class="w-44">
+            <div class="w-full tablet:w-44">
                 <AppDropdown v-model="roomTypeFilter" :options="roomTypes" placeholder="All Room Types" size="sm" />
             </div>
-            <div class="w-36">
+            <div class="w-full tablet:w-36">
                 <AppDropdown v-model="floorFilter" :options="floors" placeholder="All Floors" size="sm" />
             </div>
-            <div class="w-40">
+            <div class="w-full tablet:w-40">
                 <AppDropdown v-model="statusFilter" :options="statuses" placeholder="All Statuses" size="sm" />
             </div>
         </div>
 
-        <div class="min-w-22.5 text-right">
+        <div class="tablet:min-w-22.5 text-right">
             <button
                 v-if="hasActiveFilters"
                 type="button"

@@ -27,7 +27,7 @@ const handleBookRoom = () => {
 </script>
 
 <template>
-    <div class="bg-neutral-200 rounded-default px-6 py-8 flex flex-col gap-10 shadow-default">
+    <div class="bg-neutral-200 rounded-default p-400 mobile:px-400 mobile:py-500 flex flex-col gap-400 mobile:gap-500 shadow-default w-full min-w-0">
         <div class="flex flex-col gap-1 min-w-0">
             <span class="text-h5 text-text-secondary truncate">Monthly rent</span>
             <span class="text-h2 mobile:text-h1 font-bold text-text-primary leading-tight wrap-break-word">
@@ -44,7 +44,7 @@ const handleBookRoom = () => {
             <BaseButton variant="secondary" size="lg" block @click="handleAskOwner"> Ask the Owner </BaseButton>
             <BaseButton variant="primary" size="lg" block @click="handleBookRoom" :disabled="!checkInDate"> Book Room </BaseButton>
             <div class="flex items-center justify-center gap-3 text-text-secondary p-3">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M12 1.5C6.20156 1.5 1.5 6.20156 1.5 12C1.5 17.7984 6.20156 22.5 12 22.5C17.7984 22.5 22.5 17.7984 22.5 12C22.5 6.20156 17.7984 1.5 12 1.5ZM12 20.7188C7.18594 20.7188 3.28125 16.8141 3.28125 12C3.28125 7.18594 7.18594 3.28125 12 3.28125C16.8141 3.28125 20.7188 7.18594 20.7188 12C20.7188 16.8141 16.8141 20.7188 12 20.7188Z"
                         fill="currentColor"

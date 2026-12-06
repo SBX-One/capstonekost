@@ -50,7 +50,7 @@ const handleImageError = () => {
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default px-6 mobile:px-8 py-8 mobile:py-10 shadow-default laptop-sm:sticky laptop-sm:top-24">
+    <section class="bg-surface-default border border-border-default rounded-default p-400 mobile:px-500 mobile:py-600 shadow-default laptop-sm:sticky laptop-sm:top-24">
         <h2 class="text-h3 text-text-primary mb-2">Booking Summary</h2>
         <p class="text-body-md text-text-secondary mb-8">Review your room and booking details</p>
 
@@ -64,12 +64,12 @@ const handleImageError = () => {
         </div>
 
         <div class="flex flex-col gap-8">
-            <div class="flex justify-between items-start">
-                <div class="flex flex-col gap-1">
-                    <h3 class="text-h4 text-text-primary">{{ room.room_type?.name || 'Standard Room' }}</h3>
-                    <p class="text-body-sm text-text-secondary">Room {{ room.name }} &bull; Floor {{ room.floor }}</p>
+            <div class="flex flex-col mobile-sm:flex-row justify-between items-start gap-3">
+                <div class="flex flex-col gap-1 min-w-0">
+                    <h3 class="text-h4 text-text-primary wrap-break-word">{{ room.room_type?.name || 'Standard Room' }}</h3>
+                    <p class="text-body-sm text-text-secondary wrap-break-word">Room {{ room.name }} &bull; Floor {{ room.floor }}</p>
                 </div>
-                <div class="text-right flex flex-col gap-1">
+                <div class="mobile-sm:text-right flex flex-col gap-1 min-w-0">
                     <p class="text-body-sm text-text-secondary">monthly rent</p>
                     <p class="text-h4 font-bold text-text-primary">{{ formatRupiah(room?.price) }}</p>
                 </div>

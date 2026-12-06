@@ -265,10 +265,10 @@ onMounted(async () => {
         </PageHeader>
 
         <div class="mb-6 flex items-center">
-            <div v-if="hasSelection" class="w-full flex flex-col tablet:flex-row items-center justify-between gap-4 px-6 py-3 bg-white border border-border-default rounded-default animate-fade-in">
+            <div v-if="hasSelection" class="w-full flex flex-col tablet:flex-row items-stretch tablet:items-center justify-between gap-300 px-300 mobile:px-400 py-300 bg-surface-default border border-border-default rounded-default animate-fade-in">
                 <div class="text-body-lg font-semibold text-text-primary">{{ selectedBookingIds.length }} Selected</div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-col mobile-sm:flex-row mobile-sm:flex-wrap mobile-sm:items-center gap-200 w-full tablet:w-auto [&>button]:w-full mobile-sm:[&>button]:w-auto">
                     <BaseButton variant="success" size="md" @click="handleAction('approve')" :disabled="isFetchingDetails || isMutating">
                         <span v-if="isFetchingDetails && currentActionType === 'approve'" class="flex items-center gap-2">
                             <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

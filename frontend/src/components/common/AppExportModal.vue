@@ -172,8 +172,8 @@ function handleSubmit() {
 <template>
     <AppModal :is-open="isOpen" max-width="max-w-3xl" :persistent="isExporting" :hide-close-button="isExporting" @close="handleClose">
         <div role="region" aria-labelledby="export-modal-title" :aria-busy="isExporting" class="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col gap-12">
-            <header class="flex flex-col gap-1 pr-10 shrink-0">
-                <h2 id="export-modal-title" class="text-h2 text-text-primary tracking-tight">
+            <header class="flex flex-col gap-1 pr-8 mobile-sm:pr-10 shrink-0">
+                <h2 id="export-modal-title" class="text-h3 mobile-sm:text-h2 leading-snug wrap-break-word text-text-primary tracking-tight">
                     {{ title }}
                 </h2>
                 <p v-if="subtitle" class="text-body-md text-text-secondary">

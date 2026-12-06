@@ -119,8 +119,8 @@ onMounted(() => {
         <ErrorBanner v-if="error" :message="error" dismissible @dismiss="clearError" />
 
         <form @submit.prevent="submitForm" class="flex flex-col gap-8" novalidate>
-            <div class="flex flex-col gap-16">
-                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-10">
+            <div class="flex flex-col gap-600 tablet:gap-800">
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-400 tablet:gap-500">
                     <div class="flex flex-col gap-3 w-full">
                         <label for="record-booking-select" class="text-body-lg text-text-primary flex items-center gap-1"> Select a Booking <span class="text-status-error">*</span></label>
                         <AppDropdown
@@ -179,7 +179,7 @@ onMounted(() => {
                     />
                 </div>
 
-                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-10">
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-400 tablet:gap-500">
                     <div class="flex flex-col gap-3 w-full">
                         <label for="record-payment-date" class="text-body-lg text-text-primary flex items-center gap-1"> Payment Date <span class="text-status-error">*</span></label>
                         <AppCalendarDropdown
@@ -235,9 +235,9 @@ onMounted(() => {
                 </BaseInput>
             </div>
 
-            <div class="flex items-center justify-end gap-4">
-                <BaseButton variant="secondary" type="button" size="md" :disabled="isMutating" @click="router.push({ name: 'admin-payments' })"> Cancel </BaseButton>
-                <BaseButton type="submit" variant="primary" size="md" :disabled="isSubmitDisabled">
+            <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center mobile-sm:justify-end gap-200 mobile-sm:gap-300">
+                <BaseButton variant="secondary" type="button" size="md" class="w-full mobile-sm:w-auto" :disabled="isMutating" @click="router.push({ name: 'admin-payments' })"> Cancel </BaseButton>
+                <BaseButton type="submit" variant="primary" size="md" class="w-full mobile-sm:w-auto" :disabled="isSubmitDisabled">
                     {{ isMutating ? 'Recording...' : 'Record Payment' }}
                 </BaseButton>
             </div>

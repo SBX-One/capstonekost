@@ -29,12 +29,12 @@ const props = defineProps({
 const sizeClasses = computed(() => {
     switch (props.size) {
         case 'sm':
-            return 'p-200 text-body-sm';
+            return 'min-h-8 px-200 py-100 text-label-badge';
         case 'lg':
-            return 'px-500 py-300 text-label-btn-lg';
+            return 'min-h-11 px-400 mobile-sm:px-500 py-200 text-label-btn-lg';
         case 'md':
         default:
-            return 'px-400 py-200 text-label-btn-md';
+            return 'min-h-10 px-300 mobile-sm:px-400 py-100 text-label-btn-md';
     }
 });
 
@@ -63,7 +63,7 @@ const variantClasses = computed(() => {
     <button
         :type="type"
         :disabled="disabled || variant === 'disabled'"
-        class="inline-flex items-center justify-center gap-200 rounded-xl font-semibold transition-colors duration-200 focus:outline-none"
+        class="inline-flex items-center justify-center gap-100 max-w-full min-w-0 text-center rounded-xl font-semibold transition-colors duration-200 focus:outline-none [&>svg]:shrink-0"
         :class="[sizeClasses, variantClasses, block ? 'w-full' : 'w-fit', disabled || variant === 'disabled' ? 'cursor-not-allowed' : 'cursor-pointer']"
     >
         <slot name="icon-left" />

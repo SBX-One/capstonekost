@@ -186,8 +186,8 @@ async function handleSubmit() {
             :aria-busy="isMutating"
             class="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col gap-12"
         >
-            <header class="flex flex-col gap-1 pr-10 shrink-0">
-                <h2 id="update-issue-modal-title" class="text-h3 text-text-primary tracking-tight">Update Issue Report</h2>
+            <header class="flex flex-col gap-1 pr-8 mobile-sm:pr-10 shrink-0">
+                <h2 id="update-issue-modal-title" class="text-h4 mobile-sm:text-h3 leading-snug wrap-break-word text-text-primary tracking-tight">Update Issue Report</h2>
                 <p id="update-issue-modal-subtitle" class="text-body-md text-text-secondary">Share an update on the progress of this reported issues with the tenant.</p>
             </header>
 
@@ -230,9 +230,9 @@ async function handleSubmit() {
             </div>
 
             <div class="flex flex-col-reverse mobile:flex-row items-center gap-3 w-full">
-                <BaseButton variant="secondary" size="sm" type="button" :block="true" :disabled="isMutating" @click="handleClose"> Cancel </BaseButton>
+                <BaseButton variant="secondary" size="md" type="button" :block="true" :disabled="isMutating" @click="handleClose"> Cancel </BaseButton>
 
-                <BaseButton :variant="modeConfig.submitVariant" size="sm" type="submit" :block="true" :disabled="isMutating">
+                <BaseButton :variant="modeConfig.submitVariant" size="md" type="submit" :block="true" :disabled="isMutating">
                     {{ submitButtonLabel }}
                 </BaseButton>
             </div>

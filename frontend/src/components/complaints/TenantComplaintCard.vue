@@ -23,7 +23,7 @@ watch(
 </script>
 
 <template>
-    <article :aria-labelledby="`complaint-title-${complaint.id}`" class="bg-neutral-100 rounded-default p-4.5 flex flex-col gap-6">
+    <article :aria-labelledby="`complaint-title-${complaint.id}`" class="bg-neutral-100 rounded-default p-4 mobile-sm:p-5 tablet:p-6 flex flex-col gap-4 mobile-sm:gap-6">
         <div class="flex flex-col mobile:flex-row mobile:items-start justify-between gap-4 mobile:gap-5">
             <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-5 flex-1 min-w-0">
                 <div class="w-full mobile:w-56 tablet:w-60 aspect-16/10 rounded-default overflow-hidden shrink-0 bg-neutral-200 flex items-center justify-center">
@@ -79,9 +79,9 @@ watch(
             </div>
         </div>
 
-        <div class="pt-6 border-t border-border-default flex flex-wrap items-center justify-between gap-4">
-            <p class="text-h5 text-text-primary">Reported on {{ complaint.createdAtLabel }}.</p>
-            <BaseButton variant="secondary" size="sm" @click="emit('view-detail', complaint.id)"> View Detail </BaseButton>
+        <div class="pt-4 mobile-sm:pt-6 border-t border-border-default flex flex-col mobile-sm:flex-row mobile-sm:items-center justify-between gap-3 mobile-sm:gap-4">
+            <p class="text-body-md mobile-sm:text-h5 text-text-primary wrap-break-word min-w-0">Reported on {{ complaint.createdAtLabel }}.</p>
+            <BaseButton variant="secondary" size="sm" class="w-full mobile-sm:w-auto" @click="emit('view-detail', complaint.id)"> View Detail </BaseButton>
         </div>
     </article>
 </template>

@@ -34,11 +34,11 @@ watch(moveOutDate, newVal => {
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
-        <h2 class="text-h3 text-text-primary mb-2">Stay Period</h2>
-        <p class="text-body-md text-text-secondary mb-8">Select your move-in and move-out dates to set your rental period</p>
+    <section class="bg-white border border-border-default rounded-default p-4 mobile-sm:p-5 tablet:p-6 laptop-sm:p-10 shadow-default">
+        <h2 class="text-h4 mobile-sm:text-h3 text-text-primary mb-2">Stay Period</h2>
+        <p class="text-body-md text-text-secondary mb-6 mobile-sm:mb-8">Select your move-in and move-out dates to set your rental period</p>
 
-        <div class="grid grid-cols-1 mobile:grid-cols-2 gap-4 mb-4">
+        <div class="grid grid-cols-1 mobile-sm:grid-cols-2 gap-4 mb-4">
             <div class="space-y-4">
                 <label class="text-h4 text-text-primary block">Move-in Date</label>
                 <AppCalendarDropdown id="moveIn" placeholder="Select Move-in Date" v-model="moveInDate" :booked-dates="bookedDates" @blur="$emit('validate', 'moveIn', moveInDate)" />
@@ -51,7 +51,7 @@ watch(moveOutDate, newVal => {
             </div>
         </div>
 
-        <div class="flex justify-end items-center gap-4 mb-10">
+        <div class="flex justify-end items-center gap-4 mb-6 mobile-sm:mb-10">
             <div class="flex items-center gap-1">
                 <span class="w-2 h-2 rounded-full bg-action-disabled"></span>
                 <span class="text-body-sm text-text-disabled">Booked</span>
@@ -62,7 +62,7 @@ watch(moveOutDate, newVal => {
             </div>
         </div>
 
-        <div class="bg-neutral-100 rounded-default px-4 py-6 flex items-center justify-between">
+        <div class="bg-neutral-100 rounded-default px-4 py-4 mobile-sm:py-6 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <svg class="w-6 h-6 text-text-primary" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
