@@ -122,7 +122,7 @@ onUnmounted(() => {
             :aria-expanded="isOpen"
             aria-controls="tenant-dropdown-menu"
             :aria-activedescendant="activeIndex >= 0 ? `tenant-menu-item-${activeIndex}` : undefined"
-            aria-label="User profile menu"
+            :aria-label="`${user?.name || 'Tenant'}, profile menu`"
         >
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-full bg-neutral-900 text-white flex items-center justify-center overflow-hidden shrink-0">
@@ -135,7 +135,7 @@ onUnmounted(() => {
                 </span>
             </div>
 
-            <svg class="w-5 h-5 text-text-primary transition-transform duration-200" :class="{ 'rotate-180': isOpen }" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-5 h-5 text-text-primary transition-transform duration-200" :class="{ 'rotate-180': isOpen }" aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M15 12L10 7L5 12L3 11L10 4L17 11L15 12Z" fill="currentColor" />
             </svg>
         </button>

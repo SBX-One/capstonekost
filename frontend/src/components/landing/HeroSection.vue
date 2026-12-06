@@ -13,7 +13,6 @@ defineEmits(['browse']);
                     <button
                         @click="$emit('browse')"
                         class="group flex items-center gap-3 text-h5 text-text-primary hover:text-action-primary-hover focus:outline-none rounded transition-colors cursor-pointer"
-                        aria-label="Explore all available rooms"
                     >
                         <span>Explore Rooms</span>
                         <svg class="w-6 h-auto transform transition-transform group-hover:translate-x-1" viewBox="0 0 26 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
