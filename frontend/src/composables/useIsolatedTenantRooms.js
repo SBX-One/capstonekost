@@ -1,6 +1,14 @@
+/**
+ * @module composables/useIsolatedTenantRooms
+ * Local, store-independent tenant room list.
+ */
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
 
+/**
+ * Fetch tenant rooms from GET `/tenant/rooms` into local state, independent of `useTenantRoomStore` (abortable).
+ * @returns {object}
+ */
 export function useIsolatedTenantRooms() {
     const localRoomMap = ref(new Map());
     const localRooms = computed(() => Array.from(localRoomMap.value.values()));
@@ -10,6 +18,12 @@ export function useIsolatedTenantRooms() {
     const localCache = new Map();
     let abortController = null;
 
+    /**
+     * Fetch a short room list (page 1) into local state, memoized per `limit` and room type; aborts the previous request.
+     *
+     * @param {{limit?: number, per_page?: number, room_type?: number|string}} [params]
+     * @returns {Promise<void>}
+     */
     const fetchIsolatedRooms = async (params = {}) => {
         const limit = parseInt(params.limit || params.per_page, 10) || 6;
         const typeId = params.room_type || '';
@@ -88,6 +102,11 @@ export function useIsolatedTenantRooms() {
         }
     };
 
+    /**
+     * Abort the in-flight local room request, if any.
+     *
+     * @returns {void}
+     */
     const abortIsolatedFetch = () => {
         abortController?.abort();
     };

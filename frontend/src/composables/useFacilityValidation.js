@@ -1,6 +1,14 @@
+/**
+ * @module composables/useFacilityValidation
+ * Facility validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, maxLength } from '@/utils/validators'
 
+/**
+ * Validation rules for the add-facility form.
+ * @returns {object}
+ */
 export function useFacilityValidation() {
     const rules = {
         name: [

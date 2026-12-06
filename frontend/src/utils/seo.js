@@ -1,5 +1,18 @@
+/**
+ * @module utils/seo
+ * Per-route SEO metadata.
+ */
+/** Fallback description when a route defines none. */
 const DEFAULT_DESCRIPTION = 'Find a comfortable boarding house room that fits your needs. Browse available rooms, compare facilities and book online with Kosanmu.';
 
+/**
+ * Create or update a `<meta>` tag in `<head>`.
+ *
+ * @param {'name'|'property'} attr
+ * @param {string} key
+ * @param {string} content
+ * @returns {void}
+ */
 const upsertMeta = (attr, key, content) => {
     let el = document.head.querySelector(`meta[${attr}="${key}"]`);
     if (!el) {
@@ -10,6 +23,12 @@ const upsertMeta = (attr, key, content) => {
     el.setAttribute('content', content);
 };
 
+/**
+ * Create or update the canonical `<link>`.
+ *
+ * @param {string} href
+ * @returns {void}
+ */
 const upsertCanonical = href => {
     let el = document.head.querySelector('link[rel="canonical"]');
     if (!el) {
@@ -20,6 +39,11 @@ const upsertCanonical = href => {
     el.setAttribute('href', href);
 };
 
+/**
+ * Update document title, description, robots, Open Graph title/description/url, and canonical link.
+ * @param {{title?: string, description?: string, robots?: string}} [meta]
+ * @returns {void}
+ */
 export const setPageMeta = ({ title, description, robots } = {}) => {
     const desc = description || DEFAULT_DESCRIPTION;
 

@@ -1,3 +1,7 @@
+/**
+ * @module composables/useUnsavedChangesGuard
+ * Route-leave and beforeunload guard for dirty forms.
+ */
 import { onBeforeUnmount, unref, watch } from 'vue';
 import { onBeforeRouteLeave } from 'vue-router';
 import { useConfirmDialog } from '@/composables/useConfirmDialog';
@@ -11,12 +15,16 @@ import { useConfirmDialog } from '@/composables/useConfirmDialog';
  */
 export function useUnsavedChangesGuard(isDirtyRef, { isSubmitting, blockWhile, dialog } = {}) {
     const { state, confirmNavigation, respond } = useConfirmDialog();
+    // `ownsDialog` marks that THIS guard opened the shared dialog, so on unmount we only dismiss a dialog
+    // we own and never close one that belongs to another component.
     let ownsDialog = false;
 
     onBeforeRouteLeave(async () => {
+        // Request in flight: cancel navigation outright instead of asking, so data is not lost mid-save.
         if (unref(blockWhile)) return false;
         if (!unref(isDirtyRef) || unref(isSubmitting)) return true;
 
+        // If a dialog is already open (e.g. repeated back presses) we did not open it and must not claim it.
         const opensDialog = !state.isOpen;
         if (opensDialog) ownsDialog = true;
         const allowed = await confirmNavigation(dialog);
@@ -24,11 +32,14 @@ export function useUnsavedChangesGuard(isDirtyRef, { isSubmitting, blockWhile, d
         return allowed;
     });
 
+    // Native prompt for tab close/refresh, which the router guard cannot intercept.
     const handleBeforeUnload = event => {
         event.preventDefault();
         event.returnValue = '';
     };
 
+    // Add the beforeunload listener only while there is something to lose; a permanent listener would
+    // block every refresh and defeat bfcache.
     let listening = false;
     const setListener = active => {
         if (active === listening) return;

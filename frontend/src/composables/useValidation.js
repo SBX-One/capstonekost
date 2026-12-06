@@ -1,6 +1,16 @@
+/**
+ * @module composables/useValidation
+ * Generic form validation.
+ */
 import { reactive, computed } from "vue"
 import { validate } from "@/utils/validators"
 
+/**
+ * Rule-driven form validation. Each rule is a validator from `@/utils/validators`; the first failing rule supplies the message.
+ *
+ * @param {Record<string, Array<(value: *) => {valid: boolean, message: string}>>} rules - Field name to validators.
+ * @returns {{errors: object, validateField: Function, validateAll: Function, isValid: import('vue').ComputedRef<boolean>, setFieldError: Function, setErrors: Function, clearErrors: Function}}
+ */
 export function useValidation(rules) {
     const errors = reactive({})
 
@@ -8,6 +18,13 @@ export function useValidation(rules) {
         errors[field] = ''
     })
 
+    /**
+     * Validate one field against its rules and store the first error message.
+     *
+     * @param {string} field
+     * @param {*} value
+     * @returns {boolean} `true` if valid.
+     */
     function validateField(field, value) {
         const fieldRules = rules[field] || []
 
@@ -17,6 +34,12 @@ export function useValidation(rules) {
         return result.valid
     }
 
+    /**
+     * Validate every field in the rules map against `formData`.
+     *
+     * @param {object} formData
+     * @returns {boolean} `true` if all fields are valid.
+     */
     function validateAll(formData) {
         let isValid = true
 
@@ -38,12 +61,25 @@ export function useValidation(rules) {
         Object.values(errors).every(err => err === '')
     )
 
+    /**
+     * Set a field error, e.g. from server validation. Unknown fields are ignored.
+     *
+     * @param {string} field
+     * @param {string} message
+     * @returns {void}
+     */
     function setFieldError(field, message) {
         if (field in errors) {
             errors[field] = message
         }
     }
 
+    /**
+     * Apply a server error map; array messages use the first entry.
+     *
+     * @param {Record<string, string|string[]>} errorMap
+     * @returns {void}
+     */
     function setErrors(errorMap) {
         if (!errorMap || typeof errorMap !== 'object') return
         Object.entries(errorMap).forEach(([field, message]) => {
@@ -51,6 +87,11 @@ export function useValidation(rules) {
         })
     }
 
+    /**
+     * Reset all field errors to empty strings.
+     *
+     * @returns {void}
+     */
     function clearErrors() {
         Object.keys(rules).forEach(field => {
             errors[field] = ''

@@ -1,3 +1,7 @@
+/**
+ * @module composables/useRoomMeta
+ * Room metadata options.
+ */
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
 import { formatRupiah } from '@/utils/formatters';
@@ -16,7 +20,18 @@ const metaData = ref({
 const isMetaFetching = ref(false);
 const hasFetchedMeta = ref(false);
 
+/**
+ * Load room metadata (types, floors, facilities) from GET `/rooms/meta`.
+ * @returns {object}
+ */
 export function useRoomMeta() {
+    /**
+     * Load room metadata once (types, floors, price ranges, statuses, reasons) from GET `/rooms/meta`; shared module-level state avoids refetching.
+     *
+     * @param {boolean} [forceRefresh=false] - Refetch even if already loaded.
+     * @returns {Promise<void>}
+     * @throws {Error} Internally if the payload has no `data`; surfaced via the composable error state.
+     */
     const fetchRoomMeta = async (forceRefresh = false) => {
         if (isMetaFetching.value || (hasFetchedMeta.value && !forceRefresh)) return;
 

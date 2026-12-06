@@ -1,3 +1,7 @@
+/**
+ * @module composables/useAdminComplaint
+ * Admin issue facade.
+ */
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useAdminComplaintStore } from '@/stores/adminComplaintStore';
@@ -18,17 +22,33 @@ const STATUS_MAP = {
     resolved: 'resolved',
 };
 
+/**
+ * Map a raw issue status to `open`, `in_progress`, or `resolved` (unknown/empty becomes `open`).
+ *
+ * @param {string} rawStatus
+ * @returns {'open'|'in_progress'|'resolved'}
+ */
 function normalizeStatus(rawStatus) {
     const normalized = String(rawStatus || 'open').toLowerCase().trim();
     return STATUS_MAP[normalized] || 'open';
 }
 
+/**
+ * Format a date, returning `''` instead of `'-'` when missing so the UI can hide the field.
+ *
+ * @param {string|Date|null} dateValue
+ * @returns {string}
+ */
 function formatOptionalDate(dateValue) {
     if (!dateValue) return '';
     const formatted = formatDate(dateValue);
     return formatted && formatted !== '-' ? formatted : '';
 }
 
+/**
+ * Wrap `useAdminComplaintStore` for admin issue views. Rows and details are normalized for display (status mapped to `open`/`in_progress`/`resolved`, images via `normalizeImages`); actions are the store's, unchanged.
+ * @returns {{formattedIssues: import('vue').ComputedRef<Array<object>>, filterTabs: Array<{label: string, value: string}>, getIssueDetailById: (id: number|string) => object|null, isFetching: object, isFetchingDetail: object, isMutating: object, error: object, validationErrors: object, totalCount: object, fetchIssues: Function, fetchIssueDetails: Function, startHandlingIssue: Function, resolveIssue: Function, clearError: Function, clearValidationErrors: Function}}
+ */
 export function useAdminComplaint() {
     const adminComplaintStore = useAdminComplaintStore();
 
@@ -44,6 +64,12 @@ export function useAdminComplaint() {
         totalCount,
     } = storeToRefs(adminComplaintStore);
 
+    /**
+     * Map a raw issue to a table-row view model (title, tenant name, location, status, date labels, images, thumbnail).
+     *
+     * @param {object|null} item - Raw API issue.
+     * @returns {object|null} View model with `raw` kept for reference.
+     */
     function normalizeIssueRow(item) {
         if (!item) return null;
 
@@ -64,6 +90,12 @@ export function useAdminComplaint() {
         };
     }
 
+    /**
+     * Map a raw issue detail to a view model: tenant contact, location, status, date labels, images, `adminResponse` (description, images), and a `timeline` of submitted/in-progress/resolved timestamps. Falls back across `issues_information` and top-level fields.
+     *
+     * @param {object|null} item - Raw API detail.
+     * @returns {object|null}
+     */
     function normalizeIssueDetail(item) {
         if (!item) return null;
 
@@ -126,14 +158,27 @@ export function useAdminComplaint() {
         };
     }
 
+    /** Issues from the store mapped to display view models. */
     const formattedIssues = computed(() =>
         issues.value.map(normalizeIssueRow).filter(Boolean)
     );
 
+    /**
+     * Look up a raw issue detail in the store map.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getRawIssueDetailById(id) {
         return issueDetails.value.get(Number(id)) || null;
     }
 
+    /**
+     * Get the normalized issue detail for an id.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getIssueDetailById(id) {
         return normalizeIssueDetail(getRawIssueDetailById(id));
     }

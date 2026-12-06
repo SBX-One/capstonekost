@@ -1,6 +1,14 @@
+/**
+ * @module composables/useRegisterValidation
+ * Register validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, minLength, maxLength, isValidEmail, isValidPhone } from '@/utils/validators'
 
+/**
+ * Validation rules for the register form.
+ * @returns {object}
+ */
 export function useRegisterValidation() {
     const rules = {
         fullName: [

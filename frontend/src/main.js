@@ -22,6 +22,7 @@ AOS.init({
     disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 })
 
+// bfcache restore (back button after logout) skips guards; re-check the token and force /login.
 window.addEventListener('pageshow', (event) => {
     if (event.persisted && !localStorage.getItem('auth_token')) {
         window.location.replace('/login');

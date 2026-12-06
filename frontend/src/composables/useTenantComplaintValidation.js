@@ -1,6 +1,14 @@
+/**
+ * @module composables/useTenantComplaintValidation
+ * Tenant issue validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, maxLength, isPositiveInteger, validateFileArray } from '@/utils/validators'
 
+/**
+ * Validation rules for the create-issue form.
+ * @returns {object}
+ */
 export function useTenantComplaintValidation() {
     const rules = {
         room_id: [

@@ -1,8 +1,17 @@
+/**
+ * @module stores/tenantRoomStore
+ * Tenant room catalogue store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
 import { immutableSet } from '@/utils/mapUtils';
 
+/**
+ * Pinia store (id `tenantRoom`) for the public/tenant room catalogue (`/tenant/rooms*`).
+ *
+ * @returns {object} Store with `rooms`, `isFetching`, `isFetchingDetail`, `totalCount`, `error`, `getRoomById`, `fetchTenantRooms`, `fetchTenantRoomById`.
+ */
 export const useTenantRoomStore = defineStore('tenantRoom', () => {
     let controller = null;
     let detailController = null;
@@ -15,14 +24,28 @@ export const useTenantRoomStore = defineStore('tenantRoom', () => {
     const totalCount = ref(0);
     const cache = new Map();
 
+    /** Getter: rooms as an array (insertion order of `roomMap`). */
     const rooms = computed(() => Array.from(roomMap.value.values()));
 
+    /**
+     * Look up a cached room.
+     *
+     * @param {number|string} id
+     * @returns {object|undefined}
+     */
     function getRoomById(id) {
         const numericId = Number(id)
         if (isNaN(numericId)) return undefined
         return roomMap.value.get(numericId)
     }
 
+    /**
+     * Fetch a page of rooms from GET `/tenant/rooms`.
+     *
+     * @param {number} [page=1]
+     * @param {object} [params]
+     * @returns {Promise<void>}
+     */
     async function fetchTenantRooms(page = 1, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit || params.per_page, 10) || 6;
@@ -118,6 +141,12 @@ export const useTenantRoomStore = defineStore('tenantRoom', () => {
         }
     }
 
+    /**
+     * Fetch one room from GET `/tenant/rooms/:id`.
+     *
+     * @param {number|string} id
+     * @returns {Promise<object|null>}
+     */
     async function fetchTenantRoomById(id) {
         const numericId = Number(id);
         if (isNaN(numericId) || numericId <= 0) {

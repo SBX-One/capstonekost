@@ -1,3 +1,7 @@
+/**
+ * @module composables/useAdminPayment
+ * Admin payment facade.
+ */
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useAdminPaymentStore } from '@/stores/adminPaymentStore';
@@ -14,6 +18,7 @@ import {
 } from '@/utils/sanitizers';
 import { downloadBlob } from '@/utils/downloadUtils';
 
+/** Payment method choices for the record-payment form. */
 const PAYMENT_METHOD_OPTIONS = [
     { label: 'Cash', value: 'cash' },
     { label: 'Bank Transfer', value: 'transfer' },
@@ -25,12 +30,25 @@ const PAYMENT_METHOD_LABELS = {
     'bank transfer': 'Bank Transfer',
 };
 
+/**
+ * Turn a raw payment method into a label (`Cash`, `Bank Transfer`); unknown values pass through trimmed.
+ *
+ * @param {string} rawMethod
+ * @returns {string} `'-'` when empty.
+ */
 function formatPaymentMethod(rawMethod) {
     if (!rawMethod || typeof rawMethod !== 'string') return '-';
     const normalized = rawMethod.trim().toLowerCase();
     return PAYMENT_METHOD_LABELS[normalized] || rawMethod.trim();
 }
 
+/**
+ * Find a record by id in a `Map` (numeric/raw/string keys), array, or plain object. Needed because the API returns ids as numbers or strings.
+ *
+ * @param {Map|Array|object|null} collection
+ * @param {number|string} id
+ * @returns {object|null}
+ */
 function lookupRecordById(collection, id) {
     if (id === undefined || id === null || id === '' || !collection) return null;
 
@@ -50,6 +68,12 @@ function lookupRecordById(collection, id) {
     return collection[id] || collection[String(id)] || null;
 }
 
+/**
+ * Flatten a raw admin payment item (booking, payment record, room, tenant contact) into the labels both row and detail views need.
+ *
+ * @param {object} item - Raw API payment.
+ * @returns {object} Context with ids, `tenantName`, `roomNumber`, amount and date labels, `statusKey`.
+ */
 function extractAdminPaymentContext(item) {
     const booking = item.booking_record || {};
     const payment = item.payment_record || item;
@@ -86,6 +110,10 @@ function extractAdminPaymentContext(item) {
     };
 }
 
+/**
+ * Wrap `useAdminPaymentStore` for admin payment views: normalizes rows/details for display, builds the booking dropdown, and sanitizes record and export payloads before calling the store.
+ * @returns {object} `formattedPayments`, `bookingDropdownOptions`, loading/error refs, `paymentMethodOptions`, `getPaymentDetailById`, `getRecordableBookingById`, `submitPaymentRecord`, `downloadPaymentsCsv`, and the store's fetch/clear actions.
+ */
 export function useAdminPayment() {
     const adminPaymentStore = useAdminPaymentStore();
 
@@ -103,6 +131,12 @@ export function useAdminPayment() {
         totalCount,
     } = storeToRefs(adminPaymentStore);
 
+    /**
+     * Map a raw payment to a table-row model.
+     *
+     * @param {object|null} item
+     * @returns {object|null}
+     */
     function normalizePaymentRow(item) {
         if (!item) return null;
 
@@ -130,6 +164,12 @@ export function useAdminPayment() {
         };
     }
 
+    /**
+     * Map a raw payment to a detail-drawer model, including notes (`'-'` when empty) and rental period.
+     *
+     * @param {object|null} item
+     * @returns {object|null}
+     */
     function normalizePaymentDetail(item) {
         if (!item) return null;
 
@@ -168,6 +208,12 @@ export function useAdminPayment() {
         };
     }
 
+    /**
+     * Map a booking eligible for a new payment record to a dropdown option; ids that are not positive integers are rejected.
+     *
+     * @param {object|null} item
+     * @returns {{id: number, value: number, label: string, tenantName: string, roomName: string, remainingBalance: number|null, raw: object}|null}
+     */
     function normalizeRecordableBooking(item) {
         if (!item) return null;
 
@@ -192,24 +238,44 @@ export function useAdminPayment() {
         };
     }
 
+    /** Payments from the store mapped to table-row models. */
     const formattedPayments = computed(() =>
         payments.value.map(normalizePaymentRow).filter(Boolean)
     );
 
+    /** Recordable bookings as dropdown options, excluding fully paid ones (`remainingBalance === 0`). */
     const bookingDropdownOptions = computed(() =>
         recordableBookings.value
             .map(normalizeRecordableBooking)
             .filter(booking => booking && booking.remainingBalance !== 0)
     );
 
+    /**
+     * Look up a raw payment detail in the store.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getRawPaymentDetailById(id) {
         return lookupRecordById(paymentDetails.value, id);
     }
 
+    /**
+     * Get the normalized payment detail for an id.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getPaymentDetailById(id) {
         return normalizePaymentDetail(getRawPaymentDetailById(id));
     }
 
+    /**
+     * Find a dropdown option by booking id.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getRecordableBookingById(id) {
         return (
             bookingDropdownOptions.value.find(option => String(option.id) === String(id)) ||
@@ -217,11 +283,23 @@ export function useAdminPayment() {
         );
     }
 
+    /**
+     * Sanitize the form, then create the payment record via the store.
+     *
+     * @param {object} rawFormData
+     * @returns {Promise<boolean>} `true` on success; field errors land in `validationErrors`.
+     */
     async function submitPaymentRecord(rawFormData) {
         const cleanPayload = sanitizeRecordPaymentPayload(rawFormData);
         return await adminPaymentStore.createPaymentRecord(cleanPayload);
     }
 
+    /**
+     * Sanitize the filters, export payments, and trigger a browser download.
+     *
+     * @param {object} [rawFilterParams]
+     * @returns {Promise<boolean>} `false` when the export failed or returned no file.
+     */
     async function downloadPaymentsCsv(rawFilterParams = {}) {
         const cleanParams = sanitizeExportPaymentParams(rawFilterParams);
         const result = await adminPaymentStore.exportPayments(cleanParams);

@@ -1,7 +1,19 @@
+/**
+ * @module composables/useBookingDisplay
+ * Booking display helpers.
+ */
 import { computed } from 'vue';
 import { getImageUrl, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import { formatRupiah, formatDate, formatDuration, formatRoomTypeName } from '@/utils/formatters';
 
+/**
+ * Derive display values for one or many selected bookings, tolerating both the admin shape
+ * (`room`, `booking_record`, `contacts`) and the tenant shape (`booked_room`, flat fields).
+ *
+ * @param {import('vue').Ref<Array<object>>} selectedBookings - Selected booking records.
+ * @param {import('vue').Ref<boolean>} isBulk - `true` when several bookings are selected (single-booking fields become empty).
+ * @returns {object} `singleBooking`, `totalAmount`, `getPrimaryImage(item)`, `display*` computeds, `handleImageError(event)`.
+ */
 export function useBookingDisplay(selectedBookings, isBulk) {
     const singleBooking = computed(() => (isBulk.value || !selectedBookings.value.length ? {} : selectedBookings.value[0]));
 

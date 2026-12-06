@@ -1,3 +1,7 @@
+/**
+ * @module stores/tenantBookingStore
+ * Tenant booking store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -10,6 +14,12 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `tenantBooking`) for the tenant's bookings (`/tenant/bookings`, `/tenant/rooms/book*`).
+ * Splits results into `recentBooking` and a history map; list pages are cached.
+ *
+ * @returns {object} Store with booking state, loading flags, `error` and actions.
+ */
 export const useTenantBookingStore = defineStore('tenantBooking', () => {
     let controller = null;
     let detailController = null;
@@ -26,13 +36,25 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
     const validationErrors = ref({});
     const totalCount = ref(0);
 
+    /** Getter: past bookings as an array; the latest booking is held separately in `recentBooking`. */
     const historyBookings = computed(() => Array.from(historyBookingsMap.value.values()));
 
+    /**
+     * Drop cached list pages (and detail data where kept) so the next fetch hits the API. Called after every mutation.
+     *
+     * @returns {void}
+     */
     function clearCache() {
         listCache.clear();
         bookingDetails.value.clear();
     }
 
+    /**
+     * Pick and coerce the fields the booking endpoint accepts (`rental_duration` becomes an integer).
+     *
+     * @param {object} formData
+     * @returns {{move_in: string, move_out: string, rental_duration: number, name: string, email: string, phone: string}}
+     */
     function formatBookingPayload(formData) {
         return {
             move_in: formData.move_in,
@@ -44,6 +66,13 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         };
     }
 
+    /**
+     * Fetch the tenant's bookings from GET `/tenant/bookings`.
+     *
+     * @param {number} page
+     * @param {object} [params] - `limit`, `search`.
+     * @returns {Promise<void>}
+     */
     async function fetchBookings(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit, 10) || 5;
@@ -133,6 +162,12 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         }
     }
 
+    /**
+     * Fetch booking details from GET `/tenant/rooms/book/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchBookingDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds);
 
@@ -196,6 +231,13 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
             .filter(Boolean);
     }
 
+    /**
+     * Submit a booking via POST `/tenant/rooms/book/:roomId`.
+     *
+     * @param {number|string} roomId
+     * @param {{move_in: string, move_out: string, rental_duration: number|string, name: string, email: string, phone: string}} bookingData
+     * @returns {Promise<boolean>}
+     */
     async function submitBooking(roomId, bookingData) {
         if (!roomId) {
             error.value = 'Room ID is required to create a booking.';
@@ -229,6 +271,13 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         }
     }
 
+    /**
+     * Cancel a booking via POST `/tenant/rooms/book/cancel/:id`.
+     *
+     * @param {number|string} id
+     * @param {string} cancelReason
+     * @returns {Promise<boolean>}
+     */
     async function cancelBooking(id, cancelReason) {
         const numericId = parseInt(id, 10);
         if (!numericId || numericId <= 0) {
@@ -289,6 +338,11 @@ export const useTenantBookingStore = defineStore('tenantBooking', () => {
         }
     }
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null
     }

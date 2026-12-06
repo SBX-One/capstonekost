@@ -1,6 +1,14 @@
+/**
+ * @module composables/useAdminComplaintValidation
+ * Admin issue validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, maxLength, isPositiveInteger, validateFileArray } from '@/utils/validators'
 
+/**
+ * Validation for admin issue actions; `mode='resolve'` adds a required `response_id`; the default `'handle'` validates `issue_id`, `description` (max 255) and `images`.
+ * @returns {object}
+ */
 export function useAdminComplaintValidation(mode = 'handle') {
     const baseRules = {
         issue_id: [

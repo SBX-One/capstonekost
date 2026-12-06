@@ -1,3 +1,7 @@
+/**
+ * @module stores/adminPaymentStore
+ * Admin payment store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -14,6 +18,11 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `adminPayment`) for admin payments (`/admin/payments*`).
+ *
+ * @returns {object} Store with `payments`, `paymentDetails`, `recordableBookings`, loading flags, `error`, `validationErrors`, `totalCount` and actions.
+ */
 export const useAdminPaymentStore = defineStore('adminPayment', () => {
     let listController = null;
     let bookingsController = null;
@@ -33,22 +42,45 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
     const validationErrors = ref({});
     const totalCount = ref(0);
 
+    /** Getter: payments as an array (insertion order of `paymentsMap`). */
     const payments = computed(() => Array.from(paymentsMap.value.values()));
 
+    /**
+     * Drop cached list pages (and detail data where kept) so the next fetch hits the API. Called after every mutation.
+     *
+     * @returns {void}
+     */
     function clearCache() {
         listCache.clear();
         paymentDetails.value.clear();
         recordableBookings.value = [];
     }
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null;
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {};
     }
 
+    /**
+     * Fetch a page of payments from GET `/admin/payments`.
+     *
+     * @param {number} page
+     * @param {object} [params]
+     * @returns {Promise<void>}
+     */
     async function fetchPayments(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit, 10) || 9;
@@ -124,6 +156,12 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         }
     }
 
+    /**
+     * Fetch payment details from GET `/admin/payments/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchPaymentDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds);
 
@@ -186,6 +224,12 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
             .filter(Boolean);
     }
 
+    /**
+     * Fetch bookings that can receive a manual payment record via GET `/admin/payments/record`.
+     *
+     * @param {boolean} [forceRefresh=false] - Bypass cached list.
+     * @returns {Promise<void>}
+     */
     async function fetchRecordableBookings(forceRefresh = false) {
         if (!forceRefresh && recordableBookings.value.length > 0) {
             return recordableBookings.value;
@@ -223,6 +267,12 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         }
     }
 
+    /**
+     * Record a payment via POST `/admin/payments/record`.
+     *
+     * @param {object} payload
+     * @returns {Promise<boolean>}
+     */
     async function createPaymentRecord(payload) {
         if (isMutating.value) return false;
 
@@ -243,6 +293,12 @@ export const useAdminPaymentStore = defineStore('adminPayment', () => {
         }
     }
 
+    /**
+     * Export payments as CSV via GET `/admin/payments/export`.
+     *
+     * @param {object} [params]
+     * @returns {Promise<{blob: Blob, filename: string}|null>}
+     */
     async function exportPayments(params = {}) {
         if (isExporting.value) return null;
 

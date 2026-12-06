@@ -1,3 +1,7 @@
+/**
+ * @module composables/useExportBookingValidation
+ * Booking export validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { oneOf, optionalPositiveInteger, createDateRangeRules } from '@/utils/validators'
 
@@ -12,6 +16,10 @@ export const BOOKING_EXPORT_STATUS_OPTIONS = Object.freeze([
 
 const BOOKING_EXPORT_STATUSES = BOOKING_EXPORT_STATUS_OPTIONS.map(option => option.value);
 
+/**
+ * Validation for the booking export form.
+ * @returns {object}
+ */
 export function useExportBookingValidation(formData) {
     const rules = {
         ...createDateRangeRules(formData),

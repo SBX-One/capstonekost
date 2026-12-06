@@ -1,7 +1,15 @@
+/**
+ * @module composables/useRoomValidation
+ * Room form validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, isNumeric, minValue, maxLength, validateFileArray } from '@/utils/validators'
 import { formatRupiah } from '@/utils/formatters'
 
+/**
+ * Validation rules for the room form (name, type, floor, price >= Rp50.000, overview, description, rules, facilities, images). When `isEdit` is true the primary image is not required; images are always limited to 4 files of 2MB.
+ * @returns {object}
+ */
 export function useRoomValidation(isEdit = false) {
 
     const rules = {

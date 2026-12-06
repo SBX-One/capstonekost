@@ -1,13 +1,27 @@
+/**
+ * @module composables/useAdminDashboard
+ * Admin dashboard data.
+ */
 import { ref } from 'vue';
 import apiClient from '@/services/api';
 import { sanitizeNumber } from '@/utils/sanitizers';
 
+/**
+ * Load admin dashboard stats from GET `/admin/dashboard` (aborts the previous request, sanitizes numbers).
+ * @returns {object}
+ */
 export function useAdminDashboard() {
     const dashboardData = ref(null)
     const isLoading = ref(false)
     const error = ref(null)
     let controller = null
 
+    /**
+     * Coerce every value of a stats object to a finite number so charts and cards never receive `NaN`/strings.
+     *
+     * @param {object} obj
+     * @returns {Object<string, number>} `{}` for non-objects/arrays.
+     */
     const sanitizeObjectNumbers = (obj) => {
         if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return {}
         return Object.keys(obj).reduce((acc, key) => {
@@ -16,6 +30,11 @@ export function useAdminDashboard() {
         }, {})
     }
 
+    /**
+     * Fetch GET `/admin/dashboard`, aborting any previous request; sets `dashboardData`, `isLoading`, `error`.
+     *
+     * @returns {Promise<void>}
+     */
     const fetchDashboardData = async () => {
         controller?.abort()
         const currentController = new AbortController()

@@ -1,3 +1,7 @@
+/**
+ * @module router
+ * Route table, auth/role guards, scroll handling, and page metadata.
+ */
 import { nextTick } from 'vue';
 import AOS from 'aos';
 import { createRouter, createWebHistory } from 'vue-router';
@@ -6,6 +10,7 @@ import { setPageMeta } from '@/utils/seo';
 
 const APP_NAME = import.meta.env.VITE_APP_NAME || 'Kost Management';
 
+/** Map of user role to its dashboard route name. */
 const ROLE_HOME_ROUTE = Object.freeze({
     admin: 'admin-dashboard',
     tenant: 'tenant-dashboard',
@@ -200,12 +205,27 @@ const routes = [
     },
 ];
 
+/**
+ * Application router (history mode).
+ *
+ * - `scrollBehavior`: restores saved position, smooth-scrolls to hashes, ignores same-path
+ *   navigations (query-only changes), otherwise jumps to top.
+ * - `beforeEach`: redirects unauthenticated users to `login` with `?redirect=`, sends authenticated
+ *   users away from `guestOnly` routes, and sends users with the wrong `meta.role` to their role home.
+ * - `afterEach`: resets the `<main>` scroll, refreshes AOS, and updates title/description/robots via `setPageMeta`.
+ *
+ * Route meta keys: `title`, `description`, `requiresAuth`, `role`, `guestOnly`, `robots`,
+ * `showSearchInNavbar`, `showSearchInHeader`.
+ *
+ * @type {import('vue-router').Router}
+ */
 const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition;
         if (to.hash) return { el: to.hash, behavior: 'smooth' };
+        // Query-only changes (filters, ?page=) keep the scroll; pagination handles its own scroll.
         if (to.path === from.path) return false;
         return { top: 0, left: 0, behavior: 'instant' };
     },
@@ -219,6 +239,7 @@ router.beforeEach(to => {
 
     const requiresAuth = to.matched.some(record => record.meta?.requiresAuth);
     const isGuestOnly = to.matched.some(record => record.meta?.guestOnly);
+    // Deepest matched route wins so a child route can override its layout's role.
     const requiredRole = [...to.matched].reverse().find(record => record.meta?.role)?.meta?.role;
 
     if (requiresAuth && !isAuthenticated) {
@@ -242,8 +263,10 @@ router.beforeEach(to => {
 router.afterEach((to, from) => {
     nextTick(() => {
         if (!to.hash && to.path !== from.path) {
+            // App Shell: <main> scrolls, not the window, so the router's scrollBehavior cannot reset it.
             document.querySelector('main')?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }
+        // Let the new view's DOM settle before AOS re-measures its elements.
         setTimeout(() => AOS.refresh(), 100);
     });
     const matched = [...to.matched].reverse();

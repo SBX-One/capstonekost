@@ -1,3 +1,7 @@
+/**
+ * @module composables/useTenantPayment
+ * Tenant payment facade.
+ */
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useTenantPaymentStore } from '@/stores/tenantPaymentStore';
@@ -12,6 +16,7 @@ import {
     formatRoomTypeName,
 } from '@/utils/formatters';
 
+/** Status filter tabs for the payment list. */
 const PAYMENT_FILTER_TABS = [
     { label: 'All', value: 'all' },
     { label: 'Unpaid', value: 'unpaid' },
@@ -21,6 +26,7 @@ const PAYMENT_FILTER_TABS = [
     { label: 'Cancelled', value: 'cancelled' },
 ];
 
+/** Per-status badge classes and labels (date/footers differ by status, e.g. cancelled shows the cancellation reason). */
 const STATUS_UI_MAP = {
     unpaid: {
         badgeLabel: 'Unpaid',
@@ -77,6 +83,13 @@ const VALID_BOOKING_STATUSES = [
     'approved',
 ];
 
+/**
+ * Resolve the UI status key; a cancellation always wins, `partially paid` variants collapse to `partial`, unknown values default to `unpaid`.
+ *
+ * @param {string} rawStatus - Lowercased API status.
+ * @param {boolean} hasCancellation
+ * @returns {'cancelled'|'partial'|'overdue'|'paid'|'unpaid'}
+ */
 function resolveStatusKey(rawStatus, hasCancellation) {
     if (hasCancellation || rawStatus === 'cancelled' || rawStatus === 'canceled') return 'cancelled';
     if (['partial', 'partially paid', 'partially_paid'].includes(rawStatus)) return 'partial';
@@ -85,11 +98,23 @@ function resolveStatusKey(rawStatus, hasCancellation) {
     return 'unpaid';
 }
 
+/**
+ * Normalize a booking status; unknown values fall back to `approved`.
+ *
+ * @param {string} rawStatus
+ * @returns {string}
+ */
 function resolveBookingStatus(rawStatus) {
     const normalized = String(rawStatus || '').toLowerCase().trim();
     return VALID_BOOKING_STATUSES.includes(normalized) ? normalized : 'approved';
 }
 
+/**
+ * Normalize a payment plan to `monthly`, `full`, or `''` (not chosen).
+ *
+ * @param {string} rawPlan
+ * @returns {'monthly'|'full'|''}
+ */
 function normalizePlanKey(rawPlan) {
     const normalized = String(rawPlan || '').toLowerCase().trim();
     if (normalized === 'monthly' || normalized === 'monthly payment') return 'monthly';
@@ -97,6 +122,12 @@ function normalizePlanKey(rawPlan) {
     return '';
 }
 
+/**
+ * Get the rental duration in months from `rental_duration`, else derived from `move_in`/`move_out` (rounded up, minimum 1).
+ *
+ * @param {object} booking
+ * @returns {number}
+ */
 function resolveDurationMonths(booking) {
     const rawDuration = Number(booking?.rental_duration);
     if (Number.isFinite(rawDuration) && rawDuration > 0) return rawDuration;
@@ -111,6 +142,13 @@ function resolveDurationMonths(booking) {
     return 1;
 }
 
+/**
+ * Find a record by id in a `Map`, array, or plain object (ids may be numbers or strings).
+ *
+ * @param {Map|Array|object|null} collection
+ * @param {number|string} id
+ * @returns {object|null}
+ */
 function lookupRecordById(collection, id) {
     if (id === undefined || id === null || id === '' || !collection) return null;
 
@@ -130,6 +168,12 @@ function lookupRecordById(collection, id) {
     return collection[id] || collection[String(id)] || null;
 }
 
+/**
+ * Flatten a raw tenant payment (booking information, payment record, upcoming payment, cancellation) into a common context.
+ *
+ * @param {object} item - Raw API payment.
+ * @returns {object} Context with ids, `statusKey`, `ui`, plan, rental period, and cancellation data.
+ */
 function extractPaymentContext(item) {
     const booking = item.booking_information || item.booking_record || item;
     const payment = item.payment_record || item;
@@ -161,6 +205,10 @@ function extractPaymentContext(item) {
     };
 }
 
+/**
+ * Wrap `useTenantPaymentStore` for tenant payment views: maps each payment/booking to a card model with status badge, labels, plan, and period.
+ * @returns {object} `formattedPayments`, `filterTabs`, `getCurrentPaymentById`, `getPaymentDetailById`, loading/error refs, and the store's fetch, `confirmPaymentPlan`, and clear actions.
+ */
 export function useTenantPayment() {
     const tenantPaymentStore = useTenantPaymentStore();
 
@@ -177,14 +225,32 @@ export function useTenantPayment() {
         totalCount,
     } = storeToRefs(tenantPaymentStore);
 
+    /**
+     * Look up a raw current-payment record in the store.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getRawCurrentPaymentById(id) {
         return lookupRecordById(currentPayments.value, id);
     }
 
+    /**
+     * Look up a raw payment detail in the store.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getRawPaymentDetailById(id) {
         return lookupRecordById(paymentDetails.value, id);
     }
 
+    /**
+     * Map a raw payment to a list-card model: `title` (room type and number), `statusKey`, status-specific `dateValue`, plan label, rental period, `totalAmount`, `totalPaid`, and `footerValue` (remaining balance, or the cancellation reason).
+     *
+     * @param {object|null} item
+     * @returns {object|null}
+     */
     function normalizePaymentCard(item) {
         if (!item) return null;
 
@@ -238,6 +304,12 @@ export function useTenantPayment() {
         };
     }
 
+    /**
+     * Map a raw current payment to the payment-page model: `billingId`, duration, total and monthly cost, `confirmedPlan`, and `upcomingPayment` (amount, due label, `deadlineSource` for `usePaymentCountdown`).
+     *
+     * @param {object|null} item
+     * @returns {object|null}
+     */
     function normalizeCurrentPayment(item) {
         if (!item) return null;
 
@@ -313,6 +385,12 @@ export function useTenantPayment() {
         };
     }
 
+    /**
+     * Map a raw payment to the detail-modal model: payment/booking ids, status flags (`isOverdue`, `isCancelled`), grace-period text, formatted totals, cancellation info, room label, rental period.
+     *
+     * @param {object|null} item
+     * @returns {object|null}
+     */
     function normalizePaymentDetail(item) {
         if (!item) return null;
 
@@ -363,14 +441,27 @@ export function useTenantPayment() {
         };
     }
 
+    /**
+     * Get the normalized current payment for a booking id.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getCurrentPaymentById(id) {
         return normalizeCurrentPayment(getRawCurrentPaymentById(id));
     }
 
+    /**
+     * Get the normalized payment detail for an id.
+     *
+     * @param {number|string} id
+     * @returns {object|null}
+     */
     function getPaymentDetailById(id) {
         return normalizePaymentDetail(getRawPaymentDetailById(id));
     }
 
+    /** Payments from the store mapped to card models. */
     const formattedPayments = computed(() =>
         payments.value.map(normalizePaymentCard).filter(Boolean)
     );

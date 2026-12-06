@@ -1,3 +1,7 @@
+/**
+ * @module stores/bookingStore
+ * Admin booking store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -13,6 +17,11 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `booking`) for admin bookings (`/admin/bookings*`, `/admin/rooms/bookings/*`).
+ *
+ * @returns {object} Store with `bookings`, `isFetching`, `isMutating`, `isExporting`, `error`, `validationErrors`, `totalCount` and actions.
+ */
 export const useBookingStore = defineStore('booking', () => {
     let controller = null
     let detailController = null
@@ -29,8 +38,16 @@ export const useBookingStore = defineStore('booking', () => {
     const listCache = new Map()
     const bookingDetails = ref(new Map())
 
+    /** Getter: bookings as an array (insertion order of `bookingsMap`). */
     const bookings = computed(() => Array.from(bookingsMap.value.values()))
 
+    /**
+     * Fetch a page of bookings from GET `/admin/bookings`.
+     *
+     * @param {number} page
+     * @param {object} [params]
+     * @returns {Promise<void>}
+     */
     async function fetchBookings(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1
         const limit = parseInt(params.limit, 10) || 10
@@ -113,6 +130,12 @@ export const useBookingStore = defineStore('booking', () => {
         }
     }
 
+    /**
+     * Fetch booking details from GET `/admin/bookings/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchBookingDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds)
 
@@ -176,6 +199,12 @@ export const useBookingStore = defineStore('booking', () => {
             .filter(Boolean)
     }
 
+    /**
+     * Approve bookings via POST `/admin/rooms/bookings/approve`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<boolean>}
+     */
     async function approveBookings(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds)
 
@@ -243,6 +272,13 @@ export const useBookingStore = defineStore('booking', () => {
         }
     }
 
+    /**
+     * Reject bookings via POST `/admin/rooms/bookings/reject`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @param {string} rejectReason
+     * @returns {Promise<boolean>}
+     */
     async function rejectBookings(payloadIds, rejectReason) {
         const validNumericIds = getValidNumericIds(payloadIds)
 
@@ -321,6 +357,12 @@ export const useBookingStore = defineStore('booking', () => {
         }
     }
 
+    /**
+     * Export bookings as CSV via GET `/admin/bookings/export`.
+     *
+     * @param {object} [params]
+     * @returns {Promise<{blob: Blob, filename: string}|null>}
+     */
     async function exportBookings(params = {}) {
         if (isExporting.value) return null
 
@@ -372,10 +414,20 @@ export const useBookingStore = defineStore('booking', () => {
         }
     }
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {}
     }

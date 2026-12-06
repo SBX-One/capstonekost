@@ -1,3 +1,7 @@
+/**
+ * @module stores/tenantPaymentStore
+ * Tenant payment store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -11,6 +15,11 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `tenantPayment`) for the tenant's payments (`/tenant/payments*`).
+ *
+ * @returns {object} Store with `payments`, `currentPayments`, `paymentDetails`, loading flags, `error`, `validationErrors`, `totalCount` and actions.
+ */
 export const useTenantPaymentStore = defineStore('tenantPayment', () => {
     let listController = null;
     let currentController = null;
@@ -30,16 +39,34 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
     const totalCount = ref(0);
     const counts = ref(0);
 
+    /** Getter: payments as an array (insertion order of `paymentsMap`). */
     const payments = computed(() => Array.from(paymentsMap.value.values()));
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null;
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {};
     }
 
+    /**
+     * Fetch the tenant's payments from GET `/tenant/payments`.
+     *
+     * @param {number} page
+     * @param {object} [params]
+     * @returns {Promise<void>}
+     */
     async function fetchPayments(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit, 10) || 9;
@@ -126,6 +153,13 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
         }
     }
 
+    /**
+     * Fetch the current payment for a booking via GET `/tenant/payments/current/:id`.
+     *
+     * @param {number|string} id
+     * @param {boolean} [forceRefresh=false]
+     * @returns {Promise<*>}
+     */
     async function fetchCurrentPayment(id, forceRefresh = false) {
         const numericId = getValidNumericId(id);
         if (!numericId) {
@@ -176,6 +210,12 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
         }
     }
 
+    /**
+     * Fetch payment details from GET `/tenant/payments/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchPaymentDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds);
 
@@ -248,6 +288,14 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
             .filter(Boolean);
     }
 
+    /**
+     * Choose a payment plan via PATCH `/tenant/payments/confirm`.
+     *
+     * @param {number|string} billingId
+     * @param {'monthly'|'full'} plan
+     * @param {number|null} [currentBookingId=null]
+     * @returns {Promise<boolean>}
+     */
     async function confirmPaymentPlan(billingId, plan, currentBookingId = null) {
         const numericBillingId = getValidNumericId(billingId);
         if (!numericBillingId) {

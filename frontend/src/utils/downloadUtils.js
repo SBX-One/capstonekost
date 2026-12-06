@@ -1,3 +1,9 @@
+/**
+ * Trigger a browser download for a Blob.
+ * @param {Blob} blob
+ * @param {string} [fallbackFilename='download.csv']
+ * @returns {void}
+ */
 export function downloadBlob(blob, fallbackFilename = 'download.csv') {
     if (!(blob instanceof Blob) || typeof window === 'undefined' || typeof document === 'undefined') {
         return false;

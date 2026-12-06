@@ -1,6 +1,14 @@
+/**
+ * @module composables/useLoginValidation
+ * Login validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { required, isValidEmail, maxLength } from '@/utils/validators'
 
+/**
+ * Validation rules for the login form.
+ * @returns {object}
+ */
 export function useLoginValidation() {
     const rules = {
         email: [

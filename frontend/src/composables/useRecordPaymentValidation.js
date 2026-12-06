@@ -1,3 +1,7 @@
+/**
+ * @module composables/useRecordPaymentValidation
+ * Record payment validation.
+ */
 import { unref } from 'vue'
 import { useValidation } from '@/composables/useValidation'
 import {
@@ -14,6 +18,10 @@ import { formatRupiah } from '@/utils/formatters'
 const MIN_PAYMENT_AMOUNT = 100000
 const VALID_PAYMENT_METHODS = ['transfer', 'cash']
 
+/**
+ * Validation rules for the admin record-payment form.
+ * @returns {object}
+ */
 export function useRecordPaymentValidation(formData, options = {}) {
     const amountRangeValidator = createAmountRangeValidator(
         () => unref(options.maxAmount),

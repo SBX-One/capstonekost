@@ -1,3 +1,7 @@
+/**
+ * @module stores/tenantComplaintStore
+ * Tenant issue/complaint store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -10,6 +14,11 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `tenantComplaint`) for the tenant's reported issues (`/tenant/issues*`).
+ *
+ * @returns {object} Store with `issues`, `issueDetails`, `activeRooms`, loading flags, `error`, `validationErrors`, `totalCount` and actions.
+ */
 export const useTenantComplaintStore = defineStore('tenantComplaint', () => {
     let listController = null;
     let formRoomsController = null;
@@ -28,16 +37,34 @@ export const useTenantComplaintStore = defineStore('tenantComplaint', () => {
     const validationErrors = ref({});
     const totalCount = ref(0);
 
+    /** Getter: issues as an array (insertion order of `issuesMap`). */
     const issues = computed(() => Array.from(issuesMap.value.values()));
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null;
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {};
     }
 
+    /**
+     * Fetch the tenant's issues from GET `/tenant/issues`.
+     *
+     * @param {number} page
+     * @param {object} [params]
+     * @returns {Promise<void>}
+     */
     async function fetchIssues(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit, 10) || 9;
@@ -124,6 +151,12 @@ export const useTenantComplaintStore = defineStore('tenantComplaint', () => {
         }
     }
 
+    /**
+     * Fetch issue details from GET `/tenant/issues/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchIssueDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds);
 
@@ -186,6 +219,12 @@ export const useTenantComplaintStore = defineStore('tenantComplaint', () => {
             .filter(Boolean);
     }
 
+    /**
+     * Load rooms the tenant can report on via GET `/tenant/issues/form`.
+     *
+     * @param {boolean} [forceRefresh=false]
+     * @returns {Promise<void>}
+     */
     async function fetchActiveRooms(forceRefresh = false) {
         if (!forceRefresh && activeRooms.value.length > 0) {
             return activeRooms.value;
@@ -221,6 +260,12 @@ export const useTenantComplaintStore = defineStore('tenantComplaint', () => {
         }
     }
 
+    /**
+     * Create an issue via POST `/tenant/issues` (multipart).
+     *
+     * @param {FormData|object} issueData
+     * @returns {Promise<boolean>}
+     */
     async function createIssue(issueData) {
         if (isMutating.value) return false;
 

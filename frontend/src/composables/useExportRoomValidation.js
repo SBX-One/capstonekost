@@ -1,3 +1,7 @@
+/**
+ * @module composables/useExportRoomValidation
+ * Room export validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import { oneOf, optionalPositiveInteger } from '@/utils/validators'
 
@@ -8,6 +12,10 @@ export const ROOM_EXPORT_STATUS_OPTIONS = Object.freeze([
 
 const ROOM_EXPORT_STATUSES = ROOM_EXPORT_STATUS_OPTIONS.map(option => option.value);
 
+/**
+ * Validation for the room export form.
+ * @returns {object}
+ */
 export function useExportRoomValidation() {
     const rules = {
         room_status: [

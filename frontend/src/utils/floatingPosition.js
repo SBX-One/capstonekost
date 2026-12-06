@@ -1,3 +1,10 @@
+/**
+ * Compute fixed-position style for a dropdown relative to its trigger.
+ * @param {DOMRect} triggerRect
+ * @param {number} contentHeight
+ * @param {{gap?: number, margin?: number, maxHeight?: number, minHeight?: number, width?: number|null}} [options]
+ * @returns {object} Style object.
+ */
 export const computeFloatingStyle = (triggerRect, contentHeight, options = {}) => {
     const { gap = 6, margin = 8, maxHeight = 240, minHeight = 96, width = null } = options;
 

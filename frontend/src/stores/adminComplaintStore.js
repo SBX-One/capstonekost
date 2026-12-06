@@ -1,3 +1,7 @@
+/**
+ * @module stores/adminComplaintStore
+ * Admin issue/complaint store.
+ */
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import apiClient from '@/services/api';
@@ -10,6 +14,11 @@ import {
     evictOldestCacheEntry,
 } from '@/stores/helpers';
 
+/**
+ * Pinia store (id `adminComplaint`) for admin reported issues (`/admin/issues*`).
+ *
+ * @returns {object} Store with `issues`, `issueDetails`, loading flags, `error`, `validationErrors`, `totalCount` and actions.
+ */
 export const useAdminComplaintStore = defineStore('adminComplaint', () => {
     let listController = null;
     let detailController = null;
@@ -25,21 +34,44 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
     const validationErrors = ref({});
     const totalCount = ref(0);
 
+    /** Getter: issues as an array (insertion order of `issuesMap`). */
     const issues = computed(() => Array.from(issuesMap.value.values()));
 
+    /**
+     * Drop cached list pages (and detail data where kept) so the next fetch hits the API. Called after every mutation.
+     *
+     * @returns {void}
+     */
     function clearCache() {
         listCache.clear();
         issueDetails.value.clear();
     }
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null;
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {};
     }
 
+    /**
+     * Fetch a page of issues from GET `/admin/issues`.
+     *
+     * @param {number} page
+     * @param {object} [params] - List filters/limit/search.
+     * @returns {Promise<void>}
+     */
     async function fetchIssues(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1;
         const limit = parseInt(params.limit, 10) || 9;
@@ -126,6 +158,12 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
         }
     }
 
+    /**
+     * Fetch issue details from GET `/admin/issues/detail`.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<*>}
+     */
     async function fetchIssueDetails(payloadIds) {
         const validNumericIds = getValidNumericIds(payloadIds);
 
@@ -188,6 +226,12 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
             .filter(Boolean);
     }
 
+    /**
+     * Mark an issue as being handled via POST `/admin/issues/handle`.
+     *
+     * @param {object} handlingData
+     * @returns {Promise<boolean>}
+     */
     async function startHandlingIssue(handlingData) {
         if (isMutating.value) return false;
 
@@ -213,6 +257,12 @@ export const useAdminComplaintStore = defineStore('adminComplaint', () => {
         }
     }
 
+    /**
+     * Resolve an issue via POST `/admin/issues/resolve`.
+     *
+     * @param {object} resolveData
+     * @returns {Promise<boolean>}
+     */
     async function resolveIssue(resolveData) {
         if (isMutating.value) return false;
 

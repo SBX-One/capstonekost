@@ -1,3 +1,7 @@
+/**
+ * @module composables/useBookingValidation
+ * Booking form validation.
+ */
 import { useValidation } from '@/composables/useValidation'
 import {
     required,
@@ -9,6 +13,10 @@ import {
     isAfterDate
 } from '@/utils/validators'
 
+/**
+ * Validation rules for the tenant booking form.
+ * @returns {object}
+ */
 export function useBookingValidation(formData) {
     const rules = {
         fullName: [

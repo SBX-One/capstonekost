@@ -1,3 +1,7 @@
+/**
+ * @module stores/roomStore
+ * Admin room store.
+ */
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import apiClient from "@/services/api";
@@ -16,6 +20,13 @@ import {
     evictOldestCacheEntry,
 } from "@/stores/helpers";
 
+/**
+ * Pinia store (id `room`) for admin room management (`/admin/rooms*`).
+ * Keeps rooms in a `Map` (`roomMap`), caches list pages (max 50 entries, cleared on any mutation),
+ * and aborts the previous list/detail request before starting a new one.
+ *
+ * @returns {object} Store with `rooms`, loading flags, `error`, `validationErrors`, `totalCount` and the actions below.
+ */
 export const useRoomStore = defineStore('room', () => {
     let controller = null
     let detailController = null
@@ -31,12 +42,25 @@ export const useRoomStore = defineStore('room', () => {
     const totalCount = ref(0)
     const cache = new Map()
 
+    /** Getter: rooms as an array (insertion order of `roomMap`). */
     const rooms = computed(() => Array.from(roomMap.value.values()))
 
+    /**
+     * Drop cached list pages (and detail data where kept) so the next fetch hits the API. Called after every mutation.
+     *
+     * @returns {void}
+     */
     function clearCache() {
         cache.clear()
     }
 
+    /**
+     * Fetch a page of rooms from GET `/admin/rooms` (served from cache on repeat params).
+     *
+     * @param {number} page - 1-based page.
+     * @param {object} [params] - `limit`, `search`, `status`, `room_type`, `floor`, `min_price`, `max_price`, `facilities`.
+     * @returns {Promise<void>}
+     */
     async function fetchRooms(page, params = {}) {
         const effectivePage = parseInt(page || params.page, 10) || 1
         const limit = parseInt(params.limit, 10) || 10
@@ -46,6 +70,7 @@ export const useRoomStore = defineStore('room', () => {
 
         const cacheKey = `page-${effectivePage}-limit-${limit}-search-${params.search || ''}-status-${params.status || ''}-type-${params.room_type || ''}-floor-${params.floor || ''}-min-${params.min_price || ''}-max-${params.max_price || ''}-fac-${facilitiesKey}`
 
+        // Cache hit: restore the page without a request (cache is cleared on every mutation).
         if (cache.has(cacheKey)) {
             const cached = cache.get(cacheKey)
             const newMap = new Map()
@@ -108,6 +133,7 @@ export const useRoomStore = defineStore('room', () => {
 
             evictOldestCacheEntry(cache)
 
+            // Empty pages are not cached so newly added rooms appear on the next visit.
             if (rawList.length > 0) {
                 cache.set(cacheKey, {
                     list: rawList,
@@ -121,12 +147,20 @@ export const useRoomStore = defineStore('room', () => {
 
             error.value = err.response?.data?.message || 'Failed to fetch rooms'
         } finally {
+            // Only the latest request may clear the flag; an aborted older request finishing late must not
+            // hide the loading state of the newer one.
             if (controller === currentController) {
                 isFetching.value = false
             }
         }
     }
 
+    /**
+     * Get one room from the map, else GET `/admin/rooms/:id`.
+     *
+     * @param {number|string} id
+     * @returns {Promise<object|null>} Room or `null` (sets `error` on invalid id/failure).
+     */
     async function fetchRoomById(id) {
         const numericId = Number(id)
         if (isNaN(numericId) || numericId <= 0) {
@@ -168,6 +202,12 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Normalize the complaint payload of a room detail into `{ id, complaint }` items, dropping empty ones.
+     *
+     * @param {Array|object|null} raw
+     * @returns {Array<{id: number|null, complaint: string}>}
+     */
     function normalizeComplaints(raw) {
         const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? [raw] : []
         return list
@@ -178,6 +218,12 @@ export const useRoomStore = defineStore('room', () => {
             .filter(item => item.complaint)
     }
 
+    /**
+     * Fetch room detail via GET `/admin/rooms/detail/:id`.
+     *
+     * @param {number|string} id
+     * @returns {Promise<{room: object, booking_record: Array, complaint: Array}|null|undefined>} `undefined` when the request was aborted.
+     */
     async function fetchRoomDetail(id) {
         const numericId = getValidNumericId(id)
         if (!numericId) {
@@ -226,6 +272,12 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Create a room via POST `/admin/rooms/create` (multipart).
+     *
+     * @param {FormData} roomData
+     * @returns {Promise<boolean>} `true` on success; field errors go to `validationErrors`.
+     */
     async function createRoom(roomData) {
         if (isMutating.value) return false
         isMutating.value = true
@@ -250,6 +302,13 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Update a room via POST `/admin/rooms/update/:id` (multipart).
+     *
+     * @param {number|string} id
+     * @param {FormData} updatedData
+     * @returns {Promise<boolean>}
+     */
     async function updateRoom(id, updatedData) {
         const numericId = Number(id)
         if (isNaN(numericId) || numericId <= 0) {
@@ -280,6 +339,12 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Add a facility via POST `/admin/rooms/facilities/add`.
+     *
+     * @param {object} facilityData
+     * @returns {Promise<boolean>}
+     */
     async function addFacility(facilityData) {
         if (isMutatingFacility.value) return false
         isMutatingFacility.value = true
@@ -299,6 +364,12 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Delete rooms via DELETE `/admin/rooms/delete`. Removes them from the map first and restores them on failure.
+     *
+     * @param {number|string|Array<number|string>} payloadIds
+     * @returns {Promise<boolean>}
+     */
     async function deleteRoom(payloadIds) {
         const idArray = Array.isArray(payloadIds) ? payloadIds : [payloadIds];
         const validNumericIds = getValidNumericIds(idArray);
@@ -313,6 +384,7 @@ export const useRoomStore = defineStore('room', () => {
         isMutating.value = true
         error.value = null
 
+        // Optimistic delete: remove rows from the map immediately, keep a clone to restore if the API fails.
         const deletedRoomsBackup = validNumericIds.reduce((acc, id) => {
             if (roomMap.value.has(id)) {
                 acc.push(cloneRaw(roomMap.value.get(id)));
@@ -347,6 +419,12 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Export rooms as CSV via GET `/admin/rooms/export` (blob).
+     *
+     * @param {{room_status?: string, room_type?: number|string, floors?: number|string}} [params]
+     * @returns {Promise<{blob: Blob, filename: string}|null>}
+     */
     async function exportRooms(params = {}) {
         if (isExporting.value) return null
 
@@ -398,10 +476,20 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    /**
+     * Reset `error`.
+     *
+     * @returns {void}
+     */
     function clearError() {
         error.value = null
     }
 
+    /**
+     * Reset `validationErrors`.
+     *
+     * @returns {void}
+     */
     function clearValidationErrors() {
         validationErrors.value = {}
     }

@@ -1,28 +1,66 @@
+/**
+ * @module utils/sanitizers
+ * Payload and param sanitizers (trim, strip tags, normalize email/phone) applied before store calls. Each `sanitize*Payload`/`sanitize*Params` takes the raw form object and returns the cleaned object.
+ */
+/** Trim a string; non-strings pass through. Internal.
+ * @param {*} value
+ * @returns {*}
+ */
 function trimString(value) {
     if (typeof value !== 'string') return value
     return value.trim()
 }
 
+/**
+ * Remove `<...>` tags from a string. Internal.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function stripTags(value) {
     if (typeof value !== 'string') return value
     return value.replace(/<[^>]*>/g, '')
 }
 
+/**
+ * Trim and lowercase an email. Internal.
+ *
+ * @param {*} email
+ * @returns {*}
+ */
 function sanitizeEmail(email) {
     if (typeof email !== 'string') return email
     return email.trim().toLowerCase()
 }
 
+/**
+ * Trim a phone number and drop characters other than digits, `+`, `-`, and spaces. Internal.
+ *
+ * @param {*} phone
+ * @returns {*}
+ */
 function sanitizePhone(phone) {
     if (typeof phone !== 'string') return phone
     return phone.trim().replace(/[^0-9+\-\s]/g, '')
 }
 
+/**
+ * Coerce a value to a finite number.
+ * @param {*} value
+ * @param {number} [defaultValue=0]
+ * @returns {number}
+ */
 export function sanitizeNumber(value, defaultValue = 0) {
     const num = Number(value)
     return Number.isFinite(num) ? num : defaultValue
 }
 
+/**
+ * Escape HTML special characters to entities. Internal.
+ *
+ * @param {*} text
+ * @returns {*}
+ */
 function escapeHtml(text) {
     if (typeof text !== 'string') return text
 
@@ -38,10 +76,21 @@ function escapeHtml(text) {
     return text.replace(/[&<>"'/]/g, char => htmlEntities[char])
 }
 
+/**
+ * Trim text, strip HTML tags, then HTML-escape `& < > " ' /`. Non-strings are returned unchanged.
+ * @param {*} text
+ * @returns {*} Sanitized string.
+ */
 export function sanitizeText(text) {
     return escapeHtml(stripTags(trimString(text)))
 }
 
+/**
+ * Clean a login/register payload: sanitized `name`, trimmed lowercase `email`, phone stripped to digits/`+`/`-`/spaces, `password` passed through untouched. Other keys are kept.
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload, `{}` for non-objects.
+ */
 export function sanitizeAuthPayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -54,6 +103,12 @@ export function sanitizeAuthPayload(data) {
     }
 }
 
+/**
+ * Clean the admin room form payload: sanitized text fields, numeric `room_type`/`floor`/`price`, `status` forced to `available` or `occupied`, `facilities` reduced to numeric ids. Other keys are kept.
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeRoomPayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -73,6 +128,12 @@ export function sanitizeRoomPayload(data) {
     }
 }
 
+/**
+ * Clean the add-facility payload: sanitized `name` and `information`, `icon_name` defaulting to `'Home'`. Other keys are kept.
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeFacilityPayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -84,6 +145,12 @@ export function sanitizeFacilityPayload(data) {
     }
 }
 
+/**
+ * Clean the record-payment payload: numeric `bookings_id`, truncated integer `amount`, `method` limited to `transfer`/`cash`, sanitized `notes` (or `null`).
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeRecordPaymentPayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -103,6 +170,12 @@ export function sanitizeRecordPaymentPayload(data) {
     }
 }
 
+/**
+ * Clean payment export filters; `status` is limited to `unpaid`, `partially paid`, `paid` (`partial`/`partially_paid` are aliased).
+ *
+ * @param {object} data - Raw filters.
+ * @returns {object} Cleaned params; invalid values become `undefined`.
+ */
 export function sanitizeExportPaymentParams(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -119,6 +192,12 @@ export function sanitizeExportPaymentParams(data) {
     }
 }
 
+/**
+ * Clean booking export filters; `status` is limited to pending, cancelled, rejected, approved, active, completed.
+ *
+ * @param {object} data - Raw filters.
+ * @returns {object} Cleaned params; invalid values become `undefined`.
+ */
 export function sanitizeExportBookingParams(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -133,6 +212,12 @@ export function sanitizeExportBookingParams(data) {
     }
 }
 
+/**
+ * Clean room export filters; `room_status` is limited to `available`/`occupied`.
+ *
+ * @param {object} data - Raw filters.
+ * @returns {object} Cleaned params; invalid values become `undefined`.
+ */
 export function sanitizeExportRoomParams(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -145,6 +230,12 @@ export function sanitizeExportRoomParams(data) {
     }
 }
 
+/**
+ * Clean the tenant issue payload; keeps only `File`/`Blob` images and a positive integer `room_id` (else `null`).
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeCreateIssuePayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -161,6 +252,12 @@ export function sanitizeCreateIssuePayload(data) {
     }
 }
 
+/**
+ * Clean the admin start-handling payload (`issue_id`, `description`, image files).
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeStartHandlingIssuePayload(data) {
     if (!data || typeof data !== 'object') return {}
 
@@ -175,6 +272,12 @@ export function sanitizeStartHandlingIssuePayload(data) {
     }
 }
 
+/**
+ * Clean the admin resolve payload: positive integer `response_id`/`issue_id`, sanitized `description`, `File`/`Blob` images, and numeric `deleted_images` ids.
+ *
+ * @param {object} data - Raw form values.
+ * @returns {object} Cleaned payload.
+ */
 export function sanitizeResolveIssuePayload(data) {
     if (!data || typeof data !== 'object') return {}
 

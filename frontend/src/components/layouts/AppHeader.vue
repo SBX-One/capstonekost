@@ -91,9 +91,9 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
                 @click="emit('toggle-sidebar')"
             >
                 <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? 'translate-y-[6px] rotate-45' : ''" />
+                    <line x1="3" y1="6" x2="21" y2="6" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? 'translate-y-1.5 rotate-45' : ''" />
                     <line x1="3" y1="12" x2="21" y2="12" class="origin-center transition-[opacity,translate,scale,transform] duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? 'scale-x-0 opacity-0' : ''" />
-                    <line x1="3" y1="18" x2="21" y2="18" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? '-translate-y-[6px] -rotate-45' : ''" />
+                    <line x1="3" y1="18" x2="21" y2="18" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? '-translate-y-1.5 -rotate-45' : ''" />
                 </svg>
             </button>
             <div class="min-w-0">

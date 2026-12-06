@@ -1,3 +1,7 @@
+/**
+ * @module composables/useRoomFilter
+ * Room filter state.
+ */
 import { reactive, watch, toRefs } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { watchDebounced } from '@vueuse/core';
@@ -19,8 +23,19 @@ const stableQueryKey = query =>
         .map(key => `${key}=${Array.isArray(query[key]) ? [...query[key]].sort().join(',') : query[key]}`)
         .join('&');
 
+/** Compare two route queries ignoring key order and array order. */
 const isSameQuery = (a, b) => stableQueryKey(a) === stableQueryKey(b);
 
+/**
+ * Room list filter state kept in sync with the URL query string.
+ *
+ * Filter edits are written to the URL after a 400ms debounce (`router.replace`, preserving unmanaged
+ * keys and dropping `page` so results restart at page 1). URL changes (back/forward, shared links)
+ * flow back into the state and invoke `onParamsChange`, so the URL is the single source of truth.
+ *
+ * @param {() => void} [onParamsChange] - Called whenever the URL-driven filters change; typically refetches rooms.
+ * @returns {{search: import('vue').Ref<string>, roomType: import('vue').Ref<string>, floor: import('vue').Ref<string>, minPrice: import('vue').Ref<string>, maxPrice: import('vue').Ref<string>, status: import('vue').Ref<string>, facilities: import('vue').Ref<Array>, resetFilters: () => Promise<void>, getCleanParams: () => object}} `getCleanParams` returns the non-empty filters as API query params.
+ */
 export function useRoomFilter(onParamsChange) {
     const route = useRoute();
     const router = useRouter();
@@ -35,6 +50,7 @@ export function useRoomFilter(onParamsChange) {
         facilities: parseFacilities(route.query.facilities)
     });
 
+    /** Build the managed query params from state, omitting empty values. */
     const getCleanQuery = () => ({
         search: state.search.trim() ? sanitizeText(state.search) : undefined,
         room_type: state.roomType || undefined,
@@ -45,6 +61,7 @@ export function useRoomFilter(onParamsChange) {
         facilities: state.facilities.length > 0 ? [...state.facilities] : undefined
     });
 
+    /** Merge managed filters into the current query: keeps unmanaged keys, drops `page` so results restart at page 1. */
     const buildNextQuery = () => {
         const currentQuery = router.currentRoute.value.query;
         const nextQuery = {};
@@ -99,6 +116,11 @@ export function useRoomFilter(onParamsChange) {
         }
     );
 
+    /**
+     * Whether any filter has a value.
+     *
+     * @returns {boolean}
+     */
     function hasActiveFilters() {
         return Boolean(
             state.search.trim() ||
@@ -111,6 +133,11 @@ export function useRoomFilter(onParamsChange) {
         );
     }
 
+    /**
+     * Clear all filters and update the URL; if the URL already matches, still call `onParamsChange` when filters were active.
+     *
+     * @returns {Promise<void>}
+     */
     async function resetFilters() {
         const hadActiveFilters = hasActiveFilters();
 
