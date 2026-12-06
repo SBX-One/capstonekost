@@ -70,7 +70,7 @@ watch(validationErrors, serverErrors => {
 onBeforeRouteLeave((to, from, next) => {
     if (isFormDirty.value) {
         const answer = window.confirm('You have unsaved changes. Are you sure you want to leave this page?');
-        answer ? next() : next(false);
+        next(answer ? undefined : false);
     } else {
         next();
     }

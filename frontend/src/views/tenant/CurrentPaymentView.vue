@@ -176,7 +176,7 @@ onMounted(() => {
                 <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
                     <div v-for="i in 2" :key="'countdown-skel-' + i" class="bg-neutral-900 rounded-default p-6 mobile:p-8 flex flex-col items-center justify-center gap-2">
                         <div class="h-6 bg-neutral-700 rounded-default w-32"></div>
-                        <div class="h-9 mobile:h-18 bg-neutral-700 rounded-default w-48 max-w-full"></div>
+                        <div class="h-9 mobile:h-950 bg-neutral-700 rounded-default w-48 max-w-full"></div>
                     </div>
                 </div>
             </div>

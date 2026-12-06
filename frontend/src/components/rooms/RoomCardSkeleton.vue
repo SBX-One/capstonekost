@@ -2,7 +2,7 @@
 
 <template>
     <div
-        class="relative w-full h-[350px] mobile-sm:h-[370px] tablet:h-[390px] laptop:h-[400px] desktop:h-[420px] rounded-xl overflow-hidden shadow-default select-none flex flex-col justify-between p-5 tablet:p-6 bg-neutral-800 animate-pulse"
+        class="relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default select-none flex flex-col justify-between p-5 tablet:p-6 bg-neutral-800 animate-pulse"
         aria-hidden="true"
     >
         <div class="absolute inset-0 bg-linear-to-t from-black/90 via-black/35 via-50% to-transparent pointer-events-none" />
