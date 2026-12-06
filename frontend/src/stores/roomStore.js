@@ -168,6 +168,16 @@ export const useRoomStore = defineStore('room', () => {
         }
     }
 
+    function normalizeComplaints(raw) {
+        const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? [raw] : []
+        return list
+            .map(item => ({
+                id: item?.id ?? null,
+                complaint: typeof item?.complaint === 'string' ? item.complaint.trim() : '',
+            }))
+            .filter(item => item.complaint)
+    }
+
     async function fetchRoomDetail(id) {
         const numericId = getValidNumericId(id)
         if (!numericId) {
@@ -200,7 +210,7 @@ export const useRoomStore = defineStore('room', () => {
             return {
                 room: roomData,
                 booking_record: payload.booking_record ?? [],
-                complaint: payload.complaint ?? null,
+                complaint: normalizeComplaints(payload.complaint),
             }
         } catch (err) {
             if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {

@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { watchDebounced } from '@vueuse/core';
+import { X } from 'lucide-vue-next';
 import { useAuthStore } from '@/stores/authStore';
 
 const emit = defineEmits(['toggle-sidebar']);
@@ -36,6 +37,19 @@ watchDebounced(
     },
     { debounce: 400 }
 );
+
+const searchInput = ref(null);
+
+const clearSearch = async () => {
+    searchQuery.value = '';
+    searchInput.value?.focus();
+
+    const query = { ...router.currentRoute.value.query };
+    if (!('search' in query) && !('page' in query)) return;
+    delete query.search;
+    delete query.page;
+    await router.replace({ query }).catch(() => {});
+};
 
 watch(
     () => route.query.search,
@@ -99,12 +113,23 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
                     </svg>
                 </span>
                 <input
+                    ref="searchInput"
                     v-model="searchQuery"
                     type="text"
                     aria-label="Search"
                     placeholder="Search..."
-                    class="w-full pl-10 pr-4 py-2 bg-neutral-100 border border-border-default rounded-default text-body-md focus:outline-none focus:border-border-focus transition-colors"
+                    class="w-full pl-10 pr-10 py-2 bg-neutral-100 border border-border-default rounded-default text-body-md focus:outline-none focus:border-border-focus transition-colors"
+                    @keydown.esc="clearSearch"
                 />
+                <button
+                    v-if="searchQuery"
+                    type="button"
+                    aria-label="Clear search"
+                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text-primary active:scale-[0.97] transform-gpu transition-[color,scale,transform] duration-150 ease-smooth motion-reduce:transition-none cursor-pointer focus-ring rounded-default"
+                    @click="clearSearch"
+                >
+                    <X class="w-4 h-4" aria-hidden="true" />
+                </button>
             </div>
 
             <div class="flex items-center gap-3 mobile:pl-4 mobile:border-l border-border-default select-none">

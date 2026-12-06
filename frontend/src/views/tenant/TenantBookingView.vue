@@ -1,7 +1,7 @@
 <script setup>
 import EmptyState from '@/components/common/EmptyState.vue';
 import TenantBookingCardSkeleton from '@/components/booking/TenantBookingCardSkeleton.vue';
-import { Inbox } from 'lucide-vue-next';
+import { Inbox, SearchX } from 'lucide-vue-next';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -40,6 +40,15 @@ const { currentPage, perPage, resetPage } = usePagination(5, newPage => {
 const { fetchRoomMeta } = useRoomMeta();
 
 const totalPages = computed(() => Math.ceil(totalCount.value / perPage.value) || 1);
+
+const isSearching = computed(() => String(route.query.search || '').trim().length > 0);
+
+const clearSearchQuery = () => {
+    const query = { ...route.query };
+    delete query.search;
+    delete query.page;
+    router.replace({ query });
+};
 
 const navigateToBrowseRooms = () => {
     router.push({ name: 'public-rooms' });
@@ -207,13 +216,14 @@ onMounted(async () => {
 
             <EmptyState
                 v-if="!recentBooking && historyBookings.length === 0 && !error"
-                :icon="Inbox"
-                title="No bookings yet"
-                description="You haven't made any booking requests. Browse available rooms to get started."
+                :icon="isSearching ? SearchX : Inbox"
+                :title="isSearching ? 'No matching bookings found' : 'No bookings yet'"
+                :description="isSearching ? 'No bookings match your search. Try a different keyword or clear the search.' : 'You haven\'t made any booking requests. Browse available rooms to get started.'"
                 class="bg-surface-default rounded-default border border-border-default"
             >
                 <template #action>
-                    <BaseButton variant="primary" size="md" @click="navigateToBrowseRooms"> Browse Rooms </BaseButton>
+                    <BaseButton v-if="isSearching" variant="secondary" size="md" @click="clearSearchQuery"> Clear Search </BaseButton>
+                    <BaseButton v-else variant="primary" size="md" @click="navigateToBrowseRooms"> Browse Rooms </BaseButton>
                 </template>
             </EmptyState>
 

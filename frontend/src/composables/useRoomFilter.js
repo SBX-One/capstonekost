@@ -136,6 +136,7 @@ export function useRoomFilter(onParamsChange) {
     const stateRefs = toRefs(state);
 
     return {
+        search: stateRefs.search,
         roomType: stateRefs.roomType,
         floor: stateRefs.floor,
         minPrice: stateRefs.minPrice,

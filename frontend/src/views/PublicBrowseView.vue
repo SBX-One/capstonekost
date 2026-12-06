@@ -45,12 +45,12 @@ const totalPages = computed(() => {
     return Math.ceil(total / perPage.value) || 1;
 });
 
-const { roomType, floor, minPrice, maxPrice, facilities, resetFilters, getCleanParams } = useRoomFilter(() => {
+const { search, roomType, floor, minPrice, maxPrice, facilities, resetFilters, getCleanParams } = useRoomFilter(() => {
     resetPage();
     fetchData(1);
 });
 
-const isFiltered = computed(() => Boolean(roomType.value || floor.value || minPrice.value || maxPrice.value || facilities.value.length > 0));
+const isFiltered = computed(() => Boolean(search.value?.trim() || roomType.value || floor.value || minPrice.value || maxPrice.value || facilities.value.length > 0));
 
 const draft = ref({
     roomType: roomType.value,

@@ -212,7 +212,7 @@ onUnmounted(() => {
                 <AdminPaymentTable :payments="formattedPayments" :is-loading="isFetching" @view="handleViewDetail" />
             </div>
 
-            <div v-if="safeTotalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-4">
+            <div v-if="safeTotalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between gap-4">
                 <p class="text-body-sm text-text-secondary pl-2">
                     Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                         class="font-semibold text-text-primary"

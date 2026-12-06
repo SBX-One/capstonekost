@@ -61,12 +61,12 @@ const { currentPage, perPage, setPage, resetPage } = usePagination(10, newPage =
     }, 50);
 });
 
-const { roomType, floor, minPrice, maxPrice, status, resetFilters, getCleanParams } = useRoomFilter(() => {
+const { search, roomType, floor, minPrice, maxPrice, status, resetFilters, getCleanParams } = useRoomFilter(() => {
     resetPage();
     loadRooms(1);
 });
 
-const isFiltered = computed(() => Boolean(roomType.value || floor.value || minPrice.value || maxPrice.value || status.value));
+const isFiltered = computed(() => Boolean(search.value?.trim() || roomType.value || floor.value || minPrice.value || maxPrice.value || status.value));
 
 const totalPages = computed(() => {
     return Math.ceil(totalCount.value / perPage.value) || 1;
