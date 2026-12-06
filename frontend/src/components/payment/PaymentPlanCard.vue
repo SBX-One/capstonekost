@@ -44,7 +44,7 @@ function handleSelect() {
         :class="[disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer', selected ? 'bg-neutral-100 border-border-focus' : 'bg-neutral-100 border-border-default hover:bg-neutral-300']"
     >
         <div class="flex flex-col gap-2 min-w-0">
-            <h3 class="text-h4 text-text-primary tracking-tight">
+            <h3 class="text-h4 text-text-primary tracking-tight wrap-break-word">
                 {{ title }}
             </h3>
 
@@ -52,7 +52,7 @@ function handleSelect() {
                 {{ amount }}
             </p>
 
-            <p class="text-h5 text-text-secondary">
+            <p class="text-h5 text-text-secondary wrap-break-word">
                 {{ subtitle }}
             </p>
         </div>

@@ -61,9 +61,9 @@ defineEmits(['view-detail']);
                 </dd>
             </div>
 
-            <div class="flex justify-between items-baseline gap-200 pt-200 border-t border-border-default">
-                <dt class="text-body-md text-text-secondary">{{ payment.footerLabel }}</dt>
-                <dd class="m-0 text-h4 mobile-sm:text-h3 tracking-tight text-right whitespace-nowrap" :class="payment.footerValueClass">
+            <div class="flex flex-col mobile-sm:flex-row mobile-sm:items-baseline mobile-sm:justify-between gap-100 mobile-sm:gap-200 pt-200 border-t border-border-default">
+                <dt class="text-body-md text-text-secondary shrink-0">{{ payment.footerLabel }}</dt>
+                <dd class="m-0 min-w-0 text-body-md font-semibold mobile-sm:text-body-lg mobile-sm:text-right wrap-break-word" :class="payment.footerValueClass">
                     {{ payment.footerValue }}
                 </dd>
             </div>

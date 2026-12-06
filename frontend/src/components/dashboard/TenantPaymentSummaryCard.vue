@@ -63,7 +63,7 @@ const flattenedPayments = computed(() => {
             </div>
 
             <div class="flex flex-col gap-4 flex-1">
-                <div v-for="item in flattenedPayments" :key="item.id" class="flex flex-col mobile-sm:flex-row items-start justify-between gap-1 mobile-sm:gap-4 px-2 py-3 bg-bg-default rounded-default">
+                <div v-for="item in flattenedPayments" :key="item.id" class="flex flex-col mobile-sm:flex-row items-start justify-between gap-1 mobile-sm:gap-4 min-w-0 px-2 py-3 bg-bg-default rounded-default">
                     <div class="flex items-start gap-2 min-w-0">
                         <div class="w-6 h-6 rounded-full bg-surface-default flex items-center justify-center mt-1">
                             <svg class="w-2 h-2 text-text-primary" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
