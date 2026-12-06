@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
+import { setPageMeta } from '@/utils/seo';
 
 const APP_NAME = import.meta.env.VITE_APP_NAME || 'Kost Management';
 
@@ -19,6 +20,7 @@ const routes = [
                 component: () => import('@/views/HomeView.vue'),
                 meta: {
                     title: 'Home',
+                    description: 'Kosanmu offers comfortable, practical boarding house rooms with essential facilities. Discover a room that fits your needs and book online.',
                     showSearchInNavbar: false,
                 },
             },
@@ -28,6 +30,7 @@ const routes = [
                 component: () => import('@/views/PublicBrowseView.vue'),
                 meta: {
                     title: 'Browse Rooms',
+                    description: 'Browse all available Kosanmu rooms. Filter by room type, floor and price to find a comfortable place to live.',
                     showSearchInNavbar: true,
                 },
             },
@@ -37,6 +40,7 @@ const routes = [
                 component: () => import('@/views/PublicRoomDetailView.vue'),
                 meta: {
                     title: 'Room Details',
+                    description: 'View photos, facilities, rules and monthly price of this Kosanmu room, then book or ask the owner directly.',
                     showSearchInNavbar: false,
                 },
                 props: true,
@@ -47,19 +51,19 @@ const routes = [
     {
         path: '/auth',
         component: () => import('@/components/layouts/AuthLayout.vue'),
-        meta: { guestOnly: true },
+        meta: { guestOnly: true, robots: 'noindex, follow' },
         children: [
             {
                 path: '/login',
                 name: 'login',
                 component: () => import('@/views/auth/LoginView.vue'),
-                meta: { title: 'Sign In' },
+                meta: { title: 'Sign In', description: 'Sign in to your Kosanmu account to manage bookings, payments and reported issues.' },
             },
             {
                 path: '/register',
                 name: 'register',
                 component: () => import('@/views/auth/RegisterView.vue'),
-                meta: { title: 'Create Account' },
+                meta: { title: 'Create Account', description: 'Create a Kosanmu account to book a room, pay rent and report issues online.' },
             },
         ],
     },
@@ -67,7 +71,7 @@ const routes = [
     {
         path: '/admin',
         component: () => import('@/components/layouts/AdminLayout.vue'),
-        meta: { requiresAuth: true, role: 'admin' },
+        meta: { requiresAuth: true, role: 'admin', robots: 'noindex, nofollow', description: 'Kosanmu admin area for managing rooms, bookings, payments and reported issues.' },
         children: [
             {
                 path: '',
@@ -131,7 +135,7 @@ const routes = [
     {
         path: '/tenant',
         component: () => import('@/components/layouts/TenantLayout.vue'),
-        meta: { requiresAuth: true, role: 'tenant' },
+        meta: { requiresAuth: true, role: 'tenant', robots: 'noindex, nofollow', description: 'Kosanmu tenant area for managing your bookings, payments and reported issues.' },
         children: [
             {
                 path: '',
@@ -240,8 +244,15 @@ router.beforeEach(to => {
 });
 
 router.afterEach(to => {
-    const pageTitle = [...to.matched].reverse().find(record => record.meta?.title)?.meta?.title;
-    document.title = pageTitle ? `${pageTitle} — ${APP_NAME}` : APP_NAME;
+    const matched = [...to.matched].reverse();
+    const pickMeta = key => matched.find(record => record.meta?.[key])?.meta?.[key];
+    const pageTitle = pickMeta('title');
+
+    setPageMeta({
+        title: pageTitle ? `${pageTitle} — ${APP_NAME}` : APP_NAME,
+        description: pickMeta('description'),
+        robots: pickMeta('robots'),
+    });
 });
 
 export default router;

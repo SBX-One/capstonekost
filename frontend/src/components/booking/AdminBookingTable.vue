@@ -92,6 +92,7 @@ const toggleSelectAll = event => {
                         <th v-if="!isDashboard" class="whitespace-nowrap py-3.5 px-4 w-10">
                             <input
                                 type="checkbox"
+                                aria-label="Select all bookings"
                                 :checked="isAllSelected"
                                 :indeterminate="isIndeterminate"
                                 @change="toggleSelectAll"

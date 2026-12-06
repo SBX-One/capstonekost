@@ -30,7 +30,7 @@ defineEmits(['browse']);
         <div class="w-full h-75 mobile:h-90 tablet:h-104 laptop-sm:h-125 desktop:h-150 desktop-lg:h-160 relative overflow-hidden rounded-xl">
             <img
                 src="@/assets/images/landing/hero-building.webp"
-                alt="Kosanmu modern building facade under a clear blue sky"
+                alt="Kosanmu modern building facade under a clear blue sky" width="1361" height="436" decoding="async"
                 class="absolute inset-0 w-full h-full object-cover object-top"
                 loading="eager"
                 fetchpriority="high"

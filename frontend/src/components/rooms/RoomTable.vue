@@ -68,6 +68,7 @@ const toggleSelectAll = event => {
                         <th class="whitespace-nowrap py-3.5 px-4 w-10">
                             <input
                                 type="checkbox"
+                                aria-label="Select all rooms"
                                 :checked="isAllSelected"
                                 :indeterminate="isIndeterminate"
                                 @change="toggleSelectAll"

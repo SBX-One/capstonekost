@@ -19,6 +19,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-corner-window.webp"
                             alt="Kosanmu cozy corner bedroom by the window with dark panel"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-top"
                             loading="lazy"
                             decoding="async"
@@ -28,6 +30,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-warm-panel.webp"
                             alt="Kosanmu bedroom with warm wall lighting and beige headboard"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"
@@ -40,6 +44,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-master-ac.webp"
                             alt="Kosanmu spacious master bedroom with air conditioner"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"
@@ -49,6 +55,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-minimalist-art.webp"
                             alt="Kosanmu minimalist bedroom featuring wall frame art"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"
@@ -61,6 +69,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-bright-lounge.webp"
                             alt="Kosanmu bright room interior with reading lounge armchair"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"
@@ -70,6 +80,8 @@
                         <img
                             src="@/assets/images/landing/about/about-bedroom-black-headboard.webp"
                             alt="Kosanmu modern room with sleek black headboard"
+                            width="640"
+                            height="1137"
                             class="absolute inset-0 w-full h-full object-cover object-center"
                             loading="lazy"
                             decoding="async"

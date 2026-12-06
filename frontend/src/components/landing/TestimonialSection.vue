@@ -1,5 +1,11 @@
 <script setup>
 import { ref } from 'vue';
+import featuredImage from '@/assets/images/landing/testimonial-featured-samantha-rachel.webp';
+import avatarRocky from '@/assets/images/avatars/testimonial-rocky-james.webp';
+import avatarNicole from '@/assets/images/avatars/testimonial-nicole-kidman.webp';
+import avatarBrian from '@/assets/images/avatars/testimonial-brian-alexander.webp';
+import avatarCatherine from '@/assets/images/avatars/testimonial-catherine-olivia.webp';
+import avatarSamantha from '@/assets/images/avatars/testimonial-samantha-rachel.webp';
 
 const AVATAR_FALLBACK =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='100%25' height='100%25' fill='%23e5e7eb'/%3E%3Ccircle cx='20' cy='16' r='7' fill='%239ca3af'/%3E%3Cpath d='M6 36c0-7.7 6.3-13 14-13s14 5.3 14 13z' fill='%239ca3af'/%3E%3C/svg%3E";
@@ -16,33 +22,33 @@ const testimonials = ref([
         id: 1,
         quote: '"Everything feels convenient here, from the comfortable room to the facilities. It’s a great place to call home."',
         name: 'Rocky James',
-        avatar: 'https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&q=80',
+        avatar: avatarRocky,
     },
     {
         id: 2,
         quote: '"I appreciate the little details that make this place feel special. It’s more than just a room, it’s my comfort zone."',
         name: 'Nicole Kidman',
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+        avatar: avatarNicole,
     },
     {
         id: 3,
         quote: '"I really enjoy living here. The atmosphere is peaceful, and everything feels convenient for my daily routine."',
         name: 'Brian Alexander',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+        avatar: avatarBrian,
     },
     {
         id: 4,
         quote: '"I love how welcoming this place feels. It’s comfortable, peaceful, and honestly feels just like home."',
         name: 'Catherine Olivia',
-        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80',
+        avatar: avatarCatherine,
     },
 ]);
 
 const featuredTestimonial = ref({
-    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80',
+    image: featuredImage,
     quote: 'Living at KOSANMU has been such a great experience. The room is cozy, clean, and has everything I need to feel at home.',
     name: 'Samantha Rachel',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
+    avatar: avatarSamantha,
 });
 </script>
 
@@ -55,8 +61,8 @@ const featuredTestimonial = ref({
                 <article class="laptop-sm:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 laptop-sm:aspect-auto laptop-sm:h-full min-h-125 flex flex-col isolation-auto">
                     <img
                         :src="featuredTestimonial.image"
-                        alt="Portrait of our tenant"
-                        loading="lazy"
+                        alt="Samantha Rachel, KOSANMU tenant" width="800" height="1200"
+                        loading="lazy" decoding="async"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-1200 ease-out group-hover:scale-105"
                     />
 
@@ -80,7 +86,7 @@ const featuredTestimonial = ref({
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <img :src="featuredTestimonial.avatar" :alt="`Avatar of ${featuredTestimonial.name}`" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
+                            <img :src="featuredTestimonial.avatar" :alt="`Avatar of ${featuredTestimonial.name}`" width="160" height="160" decoding="async" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
                             <cite class="text-h5 tracking-wide not-italic text-text-inverse">{{ featuredTestimonial.name }}</cite>
                         </div>
                     </div>
@@ -106,7 +112,7 @@ const featuredTestimonial = ref({
                         </blockquote>
 
                         <div class="flex items-center gap-4">
-                            <img :src="testi.avatar" :alt="`Avatar of ${testi.name}`" loading="lazy" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
+                            <img :src="testi.avatar" :alt="`Avatar of ${testi.name}`" width="160" height="160" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover" @error="handleAvatarError" />
                             <cite class="text-h5 font-bold text-text-primary not-italic">{{ testi.name }}</cite>
                         </div>
                     </article>

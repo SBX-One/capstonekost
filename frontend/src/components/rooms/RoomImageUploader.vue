@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
             <span class="text-body-sm font-medium text-text-primary">Optimizing Image...</span>
         </div>
 
-        <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="handleFileSelect" />
+        <input type="file" aria-label="Upload room images" ref="fileInput" class="hidden" accept="image/*" @change="handleFileSelect" />
 
         <div
             class="w-full aspect-4/3 laptop-sm:aspect-16/10 bg-surface-default border-2 rounded-default flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 ease-in-out cursor-pointer group"
@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
             @click="!displayPreviews[activePreviewIndex] && triggerFileInput(activePreviewIndex)"
         >
             <template v-if="displayPreviews[activePreviewIndex]">
-                <img :src="displayPreviews[activePreviewIndex]" class="w-full h-full object-cover object-center absolute inset-0 z-0 transition-opacity duration-300" />
+                <img :src="displayPreviews[activePreviewIndex]" alt="Selected room image preview" class="w-full h-full object-cover object-center absolute inset-0 z-0 transition-opacity duration-300" />
 
                 <button
                     type="button"
@@ -244,7 +244,7 @@ onBeforeUnmount(() => {
                 @click="handleThumbnailClick(i - 1)"
             >
                 <template v-if="displayPreviews[i - 1]">
-                    <img :src="displayPreviews[i - 1]" class="w-full h-full object-cover object-center absolute inset-0 z-0" />
+                    <img :src="displayPreviews[i - 1]" :alt="`Room image preview ${i}`" class="w-full h-full object-cover object-center absolute inset-0 z-0" />
                     <div class="absolute inset-0 transition-colors duration-300" :class="activePreviewIndex === i - 1 ? 'bg-transparent' : 'bg-black/20 hover:bg-black/10'"></div>
                 </template>
                 <template v-else>

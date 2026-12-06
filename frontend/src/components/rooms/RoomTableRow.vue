@@ -58,6 +58,7 @@ const formattedFacilities = computed(() => {
         <td class="py-4 px-4 align-middle w-10">
             <input
                 type="checkbox"
+                aria-label="Select room"
                 v-model="isSelected"
                 class="w-5 h-5 rounded-default border border-border-default bg-bg-default checked:bg-neutral-900 checked:border-neutral-900 focus:ring-0 focus:ring-offset-0 cursor-pointer appearance-none relative flex items-center justify-center transition-colors checked:after:content-[''] checked:after:w-1.5 checked:after:h-2.5 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:absolute checked:after:-mt-0.5"
             />

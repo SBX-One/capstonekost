@@ -27,6 +27,7 @@ const status = defineModel('status', { type: String, default: '' });
             <input
                 v-model="search"
                 type="text"
+                aria-label="Search room"
                 placeholder="Search room..."
                 class="w-full pl-10 pr-4 py-2.5 bg-bg-default border border-border-default rounded-default text-body-md focus:outline-none focus:border-border-focus transition-colors"
             />

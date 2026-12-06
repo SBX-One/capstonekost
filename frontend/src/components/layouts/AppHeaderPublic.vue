@@ -64,7 +64,7 @@ const clearSearch = () => {
         <nav aria-label="Main Navigation" class="py-2 px-3 mobile-sm:px-4 tablet:px-8 flex items-center justify-between gap-2">
             <div class="flex items-center shrink-0">
                 <router-link to="/" aria-label="Go to Kosanmu Homepage">
-                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" class="h-6 mobile-sm:h-7 tablet:h-8 w-auto" />
+                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" width="132" height="44" fetchpriority="high" class="h-6 mobile-sm:h-7 tablet:h-8 w-auto" />
                 </router-link>
             </div>
 

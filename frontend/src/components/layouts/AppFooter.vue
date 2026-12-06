@@ -19,7 +19,7 @@ const currentYear = computed(() => new Date().getFullYear());
         <div class="w-full mx-auto px-300 mobile:px-400 tablet:px-600 laptop:px-800 desktop:max-w-wide desktop-lg:max-w-ultra flex flex-col gap-400">
             <div class="grid grid-cols-1 mobile-sm:grid-cols-2 laptop-sm:grid-cols-3 items-start gap-x-400 gap-y-500 tablet:gap-x-600 w-full pb-8">
                 <nav aria-label="Footer Navigation">
-                    <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h3>
+                    <h2 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h2>
                     <ul class="flex flex-col gap-1">
                         <li v-for="link in exploreLinks" :key="link.name">
                             <RouterLink :to="link.path" class="link-footer">
@@ -30,7 +30,7 @@ const currentYear = computed(() => new Date().getFullYear());
                 </nav>
 
                 <address class="not-italic min-w-0">
-                    <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Contact</h3>
+                    <h2 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Contact</h2>
                     <ul class="flex flex-col gap-1">
                         <li>
                             <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="link-footer flex! items-center gap-2 group">
@@ -64,7 +64,7 @@ const currentYear = computed(() => new Date().getFullYear());
                 </address>
 
                 <address class="not-italic mobile-sm:col-span-2 laptop-sm:col-span-1 min-w-0">
-                    <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Location</h3>
+                    <h2 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Location</h2>
                     <a
                         href="https://maps.google.com/?q=Denpasar+Bali+Indonesia"
                         target="_blank"
@@ -117,7 +117,7 @@ const currentYear = computed(() => new Date().getFullYear());
         </div>
 
         <div class="w-full mx-auto px-300 mobile:px-400 tablet:px-600 laptop:px-800 desktop:max-w-wide desktop-lg:max-w-ultra flex justify-center items-end select-none pointer-events-none mt-auto">
-            <img src="@/assets/images/branding/logo-kosanmu-footer.svg" alt="Kosanmu" loading="lazy" class="w-full h-auto block" />
+            <img src="@/assets/images/branding/logo-kosanmu-footer.svg" alt="Kosanmu" width="1360" height="384" loading="lazy" decoding="async" class="w-full h-auto block" />
         </div>
     </footer>
 </template>

@@ -79,7 +79,7 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full h-[350px] mobile-sm:h-[370px] tablet:h-[390px] laptop:h-[400px] desktop:h-[420px] rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
+        class="group relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
@@ -87,6 +87,9 @@ const handleCardClick = () => {
             :alt="`Interior of ${displayTitle} - Room ${room.name}`"
             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 will-change-transform"
             loading="lazy"
+            decoding="async"
+            width="400"
+            height="420"
             @error="handleImageError"
         />
 

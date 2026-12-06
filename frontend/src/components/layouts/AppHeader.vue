@@ -95,6 +95,7 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
                 <input
                     v-model="searchQuery"
                     type="text"
+                    aria-label="Search"
                     placeholder="Search..."
                     class="w-full pl-10 pr-4 py-2 bg-neutral-100 border border-border-default rounded-default text-body-md focus:outline-none focus:border-border-focus transition-colors"
                 />

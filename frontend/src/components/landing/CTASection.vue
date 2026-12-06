@@ -1,5 +1,6 @@
 <script setup>
 import BaseButton from '@/components/common/BaseButton.vue';
+import ctaImage from '@/assets/images/landing/cta-bedroom.webp';
 
 defineEmits(['browse']);
 </script>
@@ -17,8 +18,8 @@ defineEmits(['browse']);
 
             <figure class="relative w-full h-75 mobile-sm:h-90 tablet:h-120 laptop-sm:h-150 desktop:h-170 rounded-xl overflow-hidden group">
                 <img
-                    src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
-                    alt="Cozy KOSANMU bedroom interior"
+                    :src="ctaImage"
+                    alt="Cozy KOSANMU bedroom interior" width="1280" height="1280" decoding="async"
                     loading="lazy"
                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-1500 ease-out group-hover:scale-105"
                 />

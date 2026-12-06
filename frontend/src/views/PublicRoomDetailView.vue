@@ -3,7 +3,10 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useAuthStore } from '@/stores/authStore';
-import { WHATSAPP_CONTACT_NUMBER, formatDate } from '@/utils/formatters';
+import { WHATSAPP_CONTACT_NUMBER, formatDate, formatRupiah } from '@/utils/formatters';
+import { setPageMeta } from '@/utils/seo';
+
+const APP_NAME = import.meta.env.VITE_APP_NAME || 'Kost Management';
 
 import RoomDetailGallery from '@/components/rooms/detail/RoomDetailGallery.vue';
 import RoomDetailInfo from '@/components/rooms/detail/RoomDetailInfo.vue';
@@ -58,6 +61,20 @@ watch(
     }
 );
 
+watch(
+    room,
+    value => {
+        if (!value) return;
+        const roomType = value.room_type?.name || value.room_type || 'Room';
+        const summary = value.description || value.overview || '';
+        setPageMeta({
+            title: `${roomType} ${value.name} — ${APP_NAME}`,
+            description: `${roomType} ${value.name}${value.price ? ` for ${formatRupiah(value.price)} per month` : ''}. ${summary}`.trim().slice(0, 160),
+        });
+    },
+    { immediate: true }
+);
+
 const handleBack = () => {
     router.back();
 };
@@ -90,7 +107,7 @@ const handleBookClick = payload => {
 <template>
     <div class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 pt-400 mobile:pt-500 tablet:pt-600 laptop-sm:pt-700 laptop:pt-800 desktop-lg:pt-900 pb-500 tablet:pb-700 laptop-sm:pb-800 laptop:pb-1000 desktop-lg:pb-1100 mx-auto min-w-0 desktop:max-w-wide desktop-lg:max-w-ultra" :aria-busy="isFetchingDetail">
         <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-300 tablet:mb-400 min-h-10 w-fit cursor-pointer rounded-default focus-ring">
-            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
                 <path d="M8.33301 5L3.33301 10L8.33301 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
             </svg>
