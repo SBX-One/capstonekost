@@ -122,16 +122,16 @@ onUnmounted(() => {
                         :aria-labelledby="title || $slots.header ? titleId : undefined"
                         :class="['w-full bg-bg-default h-full flex flex-col relative focus:outline-none', maxWidth]"
                     >
-                        <header v-if="title || !hideCloseButton || $slots.header" :class="['flex items-center justify-between shrink-0 z-10', headerClass]">
+                        <header v-if="title || !hideCloseButton || $slots.header" :class="['flex items-center justify-between gap-300 shrink-0 z-10', headerClass]">
                             <slot name="header" :title-id="titleId">
-                                <h2 :id="titleId" class="text-h2 text-text-primary">{{ title }}</h2>
+                                <h2 :id="titleId" class="min-w-0 text-h4 mobile:text-h3 tablet:text-h2 text-text-primary">{{ title }}</h2>
                             </slot>
 
                             <button
                                 v-if="!hideCloseButton"
                                 type="button"
                                 @click="handleCloseRequest"
-                                class="p-2 -mr-2 rounded-default text-text-secondary hover:text-text-primary transition-colors focus-ring cursor-pointer"
+                                class="shrink-0 p-2 -mr-2 rounded-default text-text-secondary hover:text-text-primary transition-colors focus-ring cursor-pointer"
                                 aria-label="Close drawer"
                             >
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
