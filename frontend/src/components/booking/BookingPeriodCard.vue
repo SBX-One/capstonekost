@@ -34,11 +34,11 @@ watch(moveOutDate, newVal => {
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default p-6 sm:p-10 shadow-default">
+    <section class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
         <h2 class="text-h3 text-text-primary mb-2">Stay Period</h2>
         <p class="text-body-md text-text-secondary mb-8">Select your move-in and move-out dates to set your rental period</p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        <div class="grid grid-cols-1 mobile:grid-cols-2 gap-4 mb-4">
             <div class="space-y-4">
                 <label class="text-h4 text-text-primary block">Move-in Date</label>
                 <AppCalendarDropdown id="moveIn" placeholder="Select Move-in Date" v-model="moveInDate" :booked-dates="bookedDates" @blur="$emit('validate', 'moveIn', moveInDate)" />

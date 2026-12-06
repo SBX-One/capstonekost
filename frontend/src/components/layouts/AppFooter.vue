@@ -15,9 +15,9 @@ const currentYear = computed(() => new Date().getFullYear());
 </script>
 
 <template>
-    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 p-6 md:p-10 flex flex-col gap-8 overflow-hidden">
-        <div class="w-full flex flex-col gap-6 px-4 md:px-14">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-0 w-full pb-8">
+    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 p-4 mobile-sm:p-6 tablet:p-10 flex flex-col gap-8 overflow-hidden">
+        <div class="w-full flex flex-col gap-6 px-2 mobile-sm:px-4 tablet:px-14">
+            <div class="flex flex-col mobile:flex-row mobile:flex-wrap tablet:flex-nowrap justify-between items-start gap-10 mobile:gap-12 tablet:gap-0 w-full pb-8">
                 <nav aria-label="Footer Navigation">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h3>
                     <ul class="flex flex-col gap-1">
@@ -91,7 +91,7 @@ const currentYear = computed(() => new Date().getFullYear());
                         </span>
 
                         <div class="flex flex-col gap-3">
-                            <span class="text-body-md md:text-body-lg text-neutral-300 group-hover:text-neutral-50 transition-colors">
+                            <span class="text-body-md tablet:text-body-lg text-neutral-300 group-hover:text-neutral-50 transition-colors">
                                 Jl. Nusa Asri No. 8 <br />
                                 Denpasar, Bali, Indonesia
                             </span>
@@ -111,7 +111,7 @@ const currentYear = computed(() => new Date().getFullYear());
 
             <div class="w-full h-px bg-neutral-800"></div>
 
-            <div class="flex flex-col-reverse md:flex-row justify-between items-start md:items-center gap-6 text-body-sm text-neutral-300 font-medium">
+            <div class="flex flex-col-reverse tablet:flex-row justify-between items-start tablet:items-center gap-6 text-body-sm text-neutral-300 font-medium">
                 <p>&copy; {{ currentYear }} KOSANMU. All Rights Reserved</p>
             </div>
         </div>

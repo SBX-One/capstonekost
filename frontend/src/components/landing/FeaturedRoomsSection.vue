@@ -19,19 +19,19 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <section aria-labelledby="featured-rooms-heading" class="w-full px-6 md:px-12 py-8 md:py-1200 bg-bg-default flex flex-col gap-8 md:gap-14">
+    <section aria-labelledby="featured-rooms-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 py-8 tablet:py-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Our Rooms </span>
-        <div class="flex flex-col gap-8 md:gap-14">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end w-full">
-                <h2 id="featured-rooms-heading" class="text-h3 md:text-h2 text-text-primary tracking-tight">Choose Your Perfect Space</h2>
-                <div class="flex flex-col items-start lg:items-end">
-                    <p class="text-body-md md:text-body-lg max-w-md text-text-secondary text-left lg:text-right">
+        <div class="flex flex-col gap-8 tablet:gap-14">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">
+                <h2 id="featured-rooms-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">Choose Your Perfect Space</h2>
+                <div class="flex flex-col items-start laptop-sm:items-end">
+                    <p class="text-body-md tablet:text-body-lg max-w-md text-text-secondary text-left laptop-sm:text-right">
                         Explore our available rooms and choose the space that matches your needs, comfort, and everyday lifestyle.
                     </p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full" :aria-busy="isLocalFetching">
+            <div class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 laptop:grid-cols-4 gap-6 tablet:gap-8 desktop-lg:gap-8 w-full" :aria-busy="isLocalFetching">
                 <template v-if="isLocalFetching && localRooms.length === 0">
                     <RoomCardSkeleton v-for="index in 6" :key="`skeleton-${index}`" />
                 </template>

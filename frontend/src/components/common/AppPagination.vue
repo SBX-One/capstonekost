@@ -56,7 +56,7 @@ const changePage = page => {
 </script>
 
 <template>
-    <nav v-if="totalPages > 1" class="flex items-center justify-center gap-4 py-3 px-4 select-none" aria-label="Pagination">
+    <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2 mobile-sm:gap-4 py-3 px-2 mobile-sm:px-4 select-none" aria-label="Pagination">
         <button
             type="button"
             :disabled="currentPage === 1"

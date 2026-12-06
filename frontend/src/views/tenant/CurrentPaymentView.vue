@@ -176,19 +176,19 @@ onMounted(() => {
                         <div class="h-5 bg-neutral-200 rounded-default w-full"></div>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-neutral-200 rounded-default p-6 sm:p-8 flex flex-col items-center gap-3">
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
+                    <div class="bg-neutral-200 rounded-default p-6 mobile:p-8 flex flex-col items-center gap-3">
                         <div class="h-5 bg-neutral-300 rounded-default w-32"></div>
                         <div class="h-12 bg-neutral-300 rounded-default w-48"></div>
                     </div>
-                    <div class="bg-neutral-200 rounded-default p-6 sm:p-8 flex flex-col items-center gap-3">
+                    <div class="bg-neutral-200 rounded-default p-6 mobile:p-8 flex flex-col items-center gap-3">
                         <div class="h-5 bg-neutral-300 rounded-default w-36"></div>
                         <div class="h-12 bg-neutral-300 rounded-default w-64"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 desktop-lg:gap-8">
                 <div class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
                     <div class="h-7 bg-neutral-200 rounded-default w-48"></div>
                     <div class="space-y-4">
@@ -212,7 +212,7 @@ onMounted(() => {
         <div v-else-if="currentPayment" class="flex flex-col gap-12">
             <PaymentCountdownSection :remaining-time="formattedRemainingTime" :deadline-label="formattedDeadline" :is-approaching="isApproaching" :is-expired="isExpired" />
 
-            <section aria-label="Booking and payment summary" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <section aria-label="Booking and payment summary" class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 desktop-lg:gap-8">
                 <article class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
                     <h2 class="text-h3 text-text-primary tracking-tight">Booking Information</h2>
 
@@ -278,7 +278,7 @@ onMounted(() => {
             </section>
 
             <template v-if="isPlanConfirmed">
-                <section aria-label="Upcoming payment" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <section aria-label="Upcoming payment" class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 desktop-lg:gap-8">
                     <UpcomingPaymentCard :amount-due="upcomingAmountDueLabel" :due-date-label="currentPayment.upcomingPayment.dueDateLabel" />
                 </section>
 
@@ -291,7 +291,7 @@ onMounted(() => {
                     <p class="text-body-lg text-text-secondary">Choose one payment plan to continue with your rental payment</p>
                 </header>
 
-                <div role="radiogroup" aria-labelledby="plan-selection-heading" aria-required="true" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div role="radiogroup" aria-labelledby="plan-selection-heading" aria-required="true" class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
                     <PaymentPlanCard
                         title="Monthly Payment"
                         :amount="currentPayment.formattedMonthlyCost"
@@ -311,7 +311,7 @@ onMounted(() => {
                     />
                 </div>
 
-                <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <footer class="flex flex-col mobile-sm:flex-row mobile-sm:items-center justify-between gap-4">
                     <p class="text-label-btn-md text-text-secondary" aria-live="polite">
                         {{ planHelperText }}
                     </p>

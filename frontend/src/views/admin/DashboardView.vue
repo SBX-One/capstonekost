@@ -48,7 +48,7 @@ onMounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-16">
+        <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-16">
             <div class="flex flex-col gap-1">
                 <h1 class="text-h2 text-text-primary tracking-tight">Dashboard Overview</h1>
                 <p class="text-body-lg text-text-secondary">Monitor room occupancy, booking activity, and monthly payments at a glance</p>
@@ -90,7 +90,7 @@ onMounted(() => {
         </div>
 
         <template v-else-if="dashboardData">
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <section class="grid grid-cols-1 tablet:grid-cols-3 gap-4 mb-6">
                 <DashboardMetricCard label="TOTAL ROOMS" :value="metrics.total_rooms" description="Registered rooms" @click-action="goToPage('admin-rooms')" />
                 <DashboardMetricCard label="ACTIVE BOOKINGS" :value="metrics.active_bookings" description="Currently active" @click-action="goToPage('admin-bookings')" />
                 <DashboardMetricCard
@@ -101,7 +101,7 @@ onMounted(() => {
                 />
             </section>
 
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            <section class="grid grid-cols-1 tablet:grid-cols-2 gap-4 mb-6">
                 <RoomOccupancyChart :total-rooms="occupancy.total" :occupied="occupancy.occupied" :available="occupancy.available" />
                 <BookingStatusChart
                     :pending="bookingStatusOverview.pending"

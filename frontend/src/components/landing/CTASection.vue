@@ -5,20 +5,20 @@ defineEmits(['browse']);
 </script>
 
 <template>
-    <section aria-labelledby="cta-heading" class="w-full px-6 md:px-12 pb-8 md:pb-1200 bg-bg-default flex flex-col gap-8 md:gap-14">
+    <section aria-labelledby="cta-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 pb-8 tablet:pb-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Join KOSANMU </span>
-        <div class="flex flex-col gap-8 md:gap-14">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end w-full">
-                <h2 id="cta-heading" class="text-h3 md:text-h2 text-text-primary tracking-tight">
-                    Ready to make KOSANMU your <br class="hidden md:block" />
+        <div class="flex flex-col gap-8 tablet:gap-14">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">
+                <h2 id="cta-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">
+                    Ready to make KOSANMU your <br class="hidden tablet:block" />
                     next home?
                 </h2>
-                <div class="flex flex-col items-start lg:items-end">
-                    <p class="text-body-md md:text-body-lg max-w-sm text-text-secondary text-left lg:text-right">Join KOSANMU and discover a comfortable space that feels right for you.</p>
+                <div class="flex flex-col items-start laptop-sm:items-end">
+                    <p class="text-body-md tablet:text-body-lg max-w-sm text-text-secondary text-left laptop-sm:text-right">Join KOSANMU and discover a comfortable space that feels right for you.</p>
                 </div>
             </div>
 
-            <figure class="relative w-full h-90 md:h-120 lg:h-150 rounded-xl overflow-hidden group">
+            <figure class="relative w-full h-75 mobile-sm:h-90 tablet:h-120 laptop-sm:h-150 desktop:h-170 rounded-xl overflow-hidden group">
                 <img
                     src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"
                     alt="Cozy KOSANMU bedroom interior"

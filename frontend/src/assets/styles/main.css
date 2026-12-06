@@ -13,6 +13,20 @@ body {
 }
 
 @theme {
+    /* --- BREAKPOINTS --- */
+    --breakpoint-*: initial;
+    --breakpoint-mobile-sm: 480px;
+    --breakpoint-mobile: 640px;
+    --breakpoint-tablet: 768px;
+    --breakpoint-laptop-sm: 1024px;
+    --breakpoint-laptop: 1280px;
+    --breakpoint-desktop: 1440px;
+    --breakpoint-desktop-lg: 1600px;
+
+    /* --- CONTAINER BOUNDS --- */
+    --container-wide: 1360px;
+    --container-ultra: 1520px;
+
     /* --- FONT FAMILY --- */
     --font-sans: 'Manrope', sans-serif;
 
@@ -148,5 +162,5 @@ body {
 
 /* --- FOOTER & NAV LINK UTILITIES --- */
 @utility link-footer {
-    @apply text-body-md md:text-body-lg font-medium text-neutral-300 hover:text-neutral-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-sm w-fit inline-block;
+    @apply text-body-md tablet:text-body-lg font-medium text-neutral-300 hover:text-neutral-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-sm w-fit inline-block;
 }

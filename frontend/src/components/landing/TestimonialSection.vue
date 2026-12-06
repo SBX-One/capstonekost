@@ -47,12 +47,12 @@ const featuredTestimonial = ref({
 </script>
 
 <template>
-    <section aria-labelledby="testimonial-heading" class="w-full px-6 md:px-12 py-8 md:py-1200 bg-bg-default flex flex-col items-center gap-8 md:gap-14">
+    <section aria-labelledby="testimonial-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 py-8 tablet:py-1200 bg-bg-default flex flex-col items-center gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Testimonials </span>
-        <div class="flex flex-col gap-8 md:gap-14 w-full">
-            <h2 id="testimonial-heading" class="text-h3 md:text-h2 text-center text-text-primary tracking-tight">What Our Tenant Says</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 w-full items-stretch">
-                <article class="lg:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 lg:aspect-auto lg:h-full min-h-125 flex flex-col isolation-auto">
+        <div class="flex flex-col gap-8 tablet:gap-14 w-full">
+            <h2 id="testimonial-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight">What Our Tenant Says</h2>
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 tablet:gap-8 w-full items-stretch">
+                <article class="laptop-sm:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 laptop-sm:aspect-auto laptop-sm:h-full min-h-125 flex flex-col isolation-auto">
                     <img
                         :src="featuredTestimonial.image"
                         alt="Portrait of our tenant"
@@ -63,9 +63,9 @@ const featuredTestimonial = ref({
                     <div class="absolute inset-x-0 bottom-0 h-[65%] bg-linear-to-t from-black/95 via-black/50 to-transparent pointer-events-none transition-opacity duration-500 z-10"></div>
                     <div class="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-lg pointer-events-none smooth-blur-mask z-20"></div>
 
-                    <div class="relative z-30 p-5 md:p-6 mt-auto flex flex-col gap-4 text-text-inverse w-full justify-end h-full">
+                    <div class="relative z-30 p-5 tablet:p-6 mt-auto flex flex-col gap-4 text-text-inverse w-full justify-end h-full">
                         <div class="relative w-full flex items-end justify-between gap-4">
-                            <blockquote class="text-body-md md:text-body-lg font-medium leading-relaxed max-w-[75%] drop-shadow-default">
+                            <blockquote class="text-body-md tablet:text-body-lg font-medium leading-relaxed max-w-[75%] drop-shadow-default">
                                 {{ featuredTestimonial.quote }}
                             </blockquote>
 
@@ -86,11 +86,11 @@ const featuredTestimonial = ref({
                     </div>
                 </article>
 
-                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 h-full">
+                <div class="laptop-sm:col-span-2 grid grid-cols-1 mobile:grid-cols-2 gap-6 tablet:gap-8 h-full">
                     <article
                         v-for="testi in testimonials"
                         :key="testi.id"
-                        class="bg-neutral-100 rounded-xl py-6 md:py-8 px-6 md:px-10 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 h-full"
+                        class="bg-neutral-100 rounded-xl py-6 tablet:py-8 px-6 tablet:px-10 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 h-full"
                     >
                         <div class="text-action-disabled select-none pointer-events-none">
                             <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +101,7 @@ const featuredTestimonial = ref({
                             </svg>
                         </div>
 
-                        <blockquote class="text-h5 md:text-h4 text-text-primary leading-relaxed grow">
+                        <blockquote class="text-h5 tablet:text-h4 text-text-primary leading-relaxed grow">
                             {{ testi.quote }}
                         </blockquote>
 

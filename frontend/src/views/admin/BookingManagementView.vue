@@ -265,7 +265,7 @@ onMounted(async () => {
         </PageHeader>
 
         <div class="mb-6 flex items-center">
-            <div v-if="hasSelection" class="w-full flex flex-col md:flex-row items-center justify-between gap-4 px-6 py-3 bg-white border border-border-default rounded-default animate-fade-in">
+            <div v-if="hasSelection" class="w-full flex flex-col tablet:flex-row items-center justify-between gap-4 px-6 py-3 bg-white border border-border-default rounded-default animate-fade-in">
                 <div class="text-body-lg font-semibold text-text-primary">{{ selectedBookingIds.length }} Selected</div>
 
                 <div class="flex items-center gap-2">
@@ -303,7 +303,7 @@ onMounted(async () => {
             <AdminBookingTable :bookings="bookings" :is-loading="isFetching" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" />
         </div>
 
-        <div v-if="totalCount > 0" class="flex flex-col sm:flex-row items-center justify-between gap-200">
+        <div v-if="totalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-200">
             <p class="text-body-sm text-text-secondary pl-2">
                 Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                     class="font-semibold text-text-primary"

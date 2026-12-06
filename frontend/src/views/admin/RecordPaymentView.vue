@@ -120,7 +120,7 @@ onMounted(() => {
 
         <form @submit.prevent="submitForm" class="flex flex-col gap-8" novalidate>
             <div class="flex flex-col gap-16">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-10">
                     <div class="flex flex-col gap-3 w-full">
                         <label for="record-booking-select" class="text-body-lg text-text-primary flex items-center gap-1"> Select a Booking <span class="text-status-error">*</span></label>
                         <AppDropdown
@@ -179,7 +179,7 @@ onMounted(() => {
                     />
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-10">
                     <div class="flex flex-col gap-3 w-full">
                         <label for="record-payment-date" class="text-body-lg text-text-primary flex items-center gap-1"> Payment Date <span class="text-status-error">*</span></label>
                         <AppCalendarDropdown

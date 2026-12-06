@@ -144,9 +144,9 @@ const submitForm = async () => {
         </div>
 
         <form @submit.prevent="submitForm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-800">
-                <div class="lg:col-span-7 flex flex-col gap-500">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-400">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-800">
+                <div class="laptop-sm:col-span-7 flex flex-col gap-500">
+                    <div class="grid grid-cols-1 tablet:grid-cols-2 gap-400">
                         <BaseInput
                             v-model="form.name"
                             label="Room Name"
@@ -169,7 +169,7 @@ const submitForm = async () => {
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-400">
+                    <div class="grid grid-cols-1 tablet:grid-cols-2 gap-400">
                         <div class="flex flex-col gap-200 w-full">
                             <label class="text-body-lg text-text-primary">Floor</label>
                             <AppDropdown v-model="form.floor" :options="floors" placeholder="Select Floor" @update:modelValue="setFieldError('floor', '')" @blur="validateField('floor', form.floor)" />
@@ -264,7 +264,7 @@ const submitForm = async () => {
                     />
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col">
+                <div class="laptop-sm:col-span-5 flex flex-col">
                     <RoomImageUploader v-model="form.images" :error="errors.images" />
                 </div>
             </div>

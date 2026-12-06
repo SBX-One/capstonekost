@@ -38,15 +38,15 @@ const getSelectedTypeName = () => {
 </script>
 
 <template>
-    <section aria-labelledby="room-type-heading" class="w-full px-6 md:px-12 bg-bg-default flex flex-col items-center gap-8 md:gap-14">
+    <section aria-labelledby="room-type-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 bg-bg-default flex flex-col items-center gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Type Room </span>
-        <div class="flex flex-col gap-10 md:gap-16 w-full">
-            <h2 id="room-type-heading" class="text-h3 md:text-h2 text-center text-text-primary tracking-tight">Find the Room Type That Fits You</h2>
-            <div class="flex flex-col gap-8 md:gap-14">
+        <div class="flex flex-col gap-10 tablet:gap-16 w-full">
+            <h2 id="room-type-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight">Find the Room Type That Fits You</h2>
+            <div class="flex flex-col gap-8 tablet:gap-14">
                 <div class="flex justify-center w-full">
                     <OptionSwitcher v-model="selectedTypeId" :options="roomTypeOptions" aria-label="Filter rooms by type" />
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 w-full" :aria-busy="isLocalFetching">
+                <div class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 laptop:grid-cols-4 gap-6 tablet:gap-8 desktop-lg:gap-8 w-full" :aria-busy="isLocalFetching">
                     <template v-if="isLocalFetching">
                         <RoomCardSkeleton v-for="index in 6" :key="`type-skeleton-${index}`" />
                     </template>

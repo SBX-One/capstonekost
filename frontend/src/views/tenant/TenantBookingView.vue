@@ -205,7 +205,7 @@ onMounted(async () => {
                 <p class="text-body-lg text-text-secondary">You don't have any booking records matching your search.</p>
             </div>
 
-            <div v-if="totalCount > 0 && totalPages > 1" class="flex flex-col sm:flex-row items-center justify-between">
+            <div v-if="totalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between">
                 <p class="text-body-sm text-text-secondary pl-2">
                     Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                         class="font-semibold text-text-primary"

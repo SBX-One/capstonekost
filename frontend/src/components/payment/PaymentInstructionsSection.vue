@@ -22,7 +22,7 @@ defineProps({
             </p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
             <article class="bg-neutral-100 rounded-default p-6 flex flex-col gap-4">
                 <div class="flex items-center gap-2">
                     <svg class="w-6 h-6 text-text-primary shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

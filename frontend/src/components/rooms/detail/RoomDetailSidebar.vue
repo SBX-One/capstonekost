@@ -30,7 +30,7 @@ const handleBookRoom = () => {
     <div class="bg-neutral-200 rounded-default px-6 py-8 flex flex-col gap-10 shadow-default">
         <div class="flex flex-col gap-1 min-w-0">
             <span class="text-h5 text-text-secondary truncate">Monthly rent</span>
-            <span class="text-h2 sm:text-h1 font-bold text-text-primary leading-tight wrap-break-word">
+            <span class="text-h2 mobile:text-h1 font-bold text-text-primary leading-tight wrap-break-word">
                 {{ formatRupiah(price) }}
             </span>
         </div>

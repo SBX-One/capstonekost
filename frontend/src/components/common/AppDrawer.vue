@@ -13,7 +13,7 @@ const props = defineProps({
     },
     maxWidth: {
         type: String,
-        default: 'md:max-w-lg',
+        default: 'tablet:max-w-lg',
     },
     persistent: {
         type: Boolean,
@@ -25,15 +25,15 @@ const props = defineProps({
     },
     headerClass: {
         type: String,
-        default: 'px-6 sm:px-10 pt-8 sm:pt-10 pb-6',
+        default: 'px-6 mobile:px-10 pt-8 mobile:pt-10 pb-6',
     },
     bodyClass: {
         type: String,
-        default: 'px-6 sm:px-10 py-8 sm:py-10 flex flex-col gap-8 sm:gap-10',
+        default: 'px-5 mobile-sm:px-6 mobile:px-10 py-6 mobile-sm:py-8 mobile:py-10 flex flex-col gap-8 mobile:gap-10',
     },
     footerClass: {
         type: String,
-        default: 'px-6 sm:px-10 py-6 sm:py-8 flex flex-col gap-3',
+        default: 'px-5 mobile-sm:px-6 mobile:px-10 py-5 mobile-sm:py-6 mobile:py-8 flex flex-col mobile-sm:flex-row gap-3',
     },
 });
 

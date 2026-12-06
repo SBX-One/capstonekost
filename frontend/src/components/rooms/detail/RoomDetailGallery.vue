@@ -48,7 +48,7 @@ const handleImageError = event => {
 <template>
     <div
         v-if="sortedImages.length === 0"
-        class="w-full aspect-4/3 lg:h-173 bg-neutral-100 rounded-xl flex flex-col items-center justify-center text-text-secondary border-2 border-dashed border-border-default"
+        class="w-full aspect-4/3 laptop-sm:h-173 bg-neutral-100 rounded-xl flex flex-col items-center justify-center text-text-secondary border-2 border-dashed border-border-default"
         aria-live="polite"
     >
         <svg class="w-12 h-12 mb-2 text-neutral-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -62,10 +62,10 @@ const handleImageError = event => {
         <span class="text-body-lg font-medium">No Room Images Available</span>
     </div>
 
-    <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 w-full" aria-roledescription="carousel">
+    <div v-else class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-4 laptop-sm:gap-8 w-full" aria-roledescription="carousel">
         <div
-            class="relative w-full aspect-4/3 lg:aspect-auto lg:h-150 xl:h-173 rounded-lg overflow-hidden group bg-neutral-100 transition-all"
-            :class="sortedImages.length === 1 ? 'lg:col-span-12' : 'lg:col-span-9'"
+            class="relative w-full aspect-4/3 laptop-sm:aspect-auto laptop-sm:h-125 laptop:h-150 desktop:h-173 rounded-lg overflow-hidden group bg-neutral-100 transition-all"
+            :class="sortedImages.length === 1 ? 'laptop-sm:col-span-12' : 'laptop-sm:col-span-9'"
         >
             <img :src="sortedImages[activeIndex]" @error="handleImageError" alt="Room detail view" class="w-full h-full object-cover transition-opacity duration-300" />
 
@@ -73,7 +73,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="prevImage"
                 aria-label="Previous image"
-                class="absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute left-4 laptop-sm:left-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -87,7 +87,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="nextImage"
                 aria-label="Next image"
-                class="absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute right-4 laptop-sm:right-6 top-1/2 -translate-y-1/2 w-14.5 h-14.5 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -97,12 +97,12 @@ const handleImageError = event => {
                 </svg>
             </button>
 
-            <div class="absolute bottom-4 right-4 lg:hidden bg-neutral-900/60 text-white text-body-sm font-medium px-3 py-1 rounded-full backdrop-blur-sm">
+            <div class="absolute bottom-4 right-4 laptop-sm:hidden bg-neutral-900/60 text-white text-body-sm font-medium px-3 py-1 rounded-full backdrop-blur-sm">
                 {{ activeIndex + 1 }} / {{ sortedImages.length }}
             </div>
         </div>
 
-        <div v-if="sortedImages.length > 1" class="hidden lg:flex lg:col-span-3 flex-col gap-4 lg:h-150 xl:h-173">
+        <div v-if="sortedImages.length > 1" class="hidden laptop-sm:flex laptop-sm:col-span-3 flex-col gap-4 laptop-sm:h-125 laptop:h-150 desktop:h-173">
             <button
                 v-for="(img, index) in sortedImages"
                 :key="index"

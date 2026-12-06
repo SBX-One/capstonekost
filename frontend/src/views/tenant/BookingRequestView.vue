@@ -138,7 +138,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-bg-default px-6 md:px-12 py-8 md:py-1200" :aria-busy="isRoomFetching">
+    <div class="min-h-screen bg-bg-default px-5 mobile:px-6 tablet:px-12 laptop:px-16 py-8 tablet:py-1200 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16" :aria-busy="isRoomFetching">
         <PageHeader title="Book Your Room" subtitle="Fill in your details and select your preferred stay dates to submit your booking request.">
             <template #back>
                 <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer focus:outline-none">
@@ -153,17 +153,17 @@ const handleSubmit = async () => {
 
         <ErrorBanner v-if="submitError" title="Booking Failed" :message="submitError" />
 
-        <div v-if="isRoomFetching && !roomDetail" class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pulse" aria-busy="true" aria-label="Loading room details">
-            <div class="lg:col-span-8 flex flex-col gap-6">
-                <div class="bg-white border border-border-default rounded-default p-6 sm:p-10 shadow-default">
+        <div v-if="isRoomFetching && !roomDetail" class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-6 desktop-lg:gap-8 animate-pulse" aria-busy="true" aria-label="Loading room details">
+            <div class="laptop-sm:col-span-8 flex flex-col gap-6">
+                <div class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
                     <div class="h-8 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
-                    <div class="h-5 bg-neutral-200 rounded-default w-1/2 md:w-1/3 mb-8"></div>
+                    <div class="h-5 bg-neutral-200 rounded-default w-1/2 tablet:w-1/3 mb-8"></div>
                     <div class="space-y-6">
                         <div class="space-y-2">
                             <div class="h-5 bg-neutral-200 rounded-default w-1/4"></div>
                             <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 mobile-sm:grid-cols-2 gap-3">
                             <div v-for="i in 2" :key="'contact-input-' + i" class="space-y-2">
                                 <div class="h-5 bg-neutral-200 rounded-default w-1/3"></div>
                                 <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
@@ -172,10 +172,10 @@ const handleSubmit = async () => {
                     </div>
                 </div>
 
-                <div class="bg-white border border-border-default rounded-default p-6 sm:p-10 shadow-default">
+                <div class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
                     <div class="h-8 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
-                    <div class="h-5 bg-neutral-200 rounded-default w-2/3 md:w-1/2 mb-8"></div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="h-5 bg-neutral-200 rounded-default w-2/3 tablet:w-1/2 mb-8"></div>
+                    <div class="grid grid-cols-1 mobile:grid-cols-2 gap-4 mb-4">
                         <div v-for="i in 2" :key="'date-input-' + i" class="space-y-4">
                             <div class="h-6 bg-neutral-200 rounded-default w-1/3"></div>
                             <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
@@ -184,8 +184,8 @@ const handleSubmit = async () => {
                 </div>
             </div>
 
-            <div class="lg:col-span-4">
-                <div class="bg-white border border-border-default rounded-default px-6 sm:px-8 py-8 sm:py-10 shadow-default lg:sticky lg:top-24">
+            <div class="laptop-sm:col-span-4">
+                <div class="bg-white border border-border-default rounded-default px-6 mobile:px-8 py-8 mobile:py-10 shadow-default laptop-sm:sticky laptop-sm:top-24">
                     <div class="h-8 bg-neutral-200 rounded-default w-2/3 mb-2"></div>
                     <div class="h-5 bg-neutral-200 rounded-default w-5/6 mb-8"></div>
                     <div class="aspect-video w-full rounded-default bg-neutral-200 mb-6 border border-border-default"></div>
@@ -199,8 +199,8 @@ const handleSubmit = async () => {
             </div>
         </div>
 
-        <div v-else-if="roomDetail" class="grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
-            <div class="lg:col-span-8 flex flex-col gap-6">
+        <div v-else-if="roomDetail" class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-6 desktop-lg:gap-8 relative">
+            <div class="laptop-sm:col-span-8 flex flex-col gap-6">
                 <BookingContactCard v-model="form" :errors="errors" @clear="setFieldError" @validate="validateField" />
 
                 <BookingPeriodCard
@@ -214,7 +214,7 @@ const handleSubmit = async () => {
                 />
             </div>
 
-            <div class="lg:col-span-4 relative">
+            <div class="laptop-sm:col-span-4 relative">
                 <div class="sticky top-24">
                     <BookingSummaryCard
                         :room="roomDetail"

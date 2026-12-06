@@ -190,7 +190,7 @@ onUnmounted(() => {
         </PageHeader>
 
         <section aria-labelledby="payment-transactions-heading">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div class="flex flex-col mobile:flex-row mobile:items-center mobile:justify-between gap-4 mb-6">
                 <div class="flex flex-col gap-1">
                     <h2 id="payment-transactions-heading" class="text-h3 text-text-primary tracking-tight">Payment Transactions</h2>
                     <p class="text-body-md text-text-secondary">View all recorded payment transactions</p>
@@ -212,7 +212,7 @@ onUnmounted(() => {
                 <AdminPaymentTable :payments="formattedPayments" :is-loading="isFetching" @view="handleViewDetail" />
             </div>
 
-            <div v-if="safeTotalCount > 0" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div v-if="safeTotalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-4">
                 <p class="text-body-sm text-text-secondary pl-2">
                     Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                         class="font-semibold text-text-primary"

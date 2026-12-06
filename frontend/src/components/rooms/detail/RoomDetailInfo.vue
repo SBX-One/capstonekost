@@ -14,7 +14,7 @@ defineProps({
     <div v-if="room" class="flex flex-col gap-12 w-full">
         <section aria-labelledby="room-title" class="flex flex-col gap-4">
             <div class="flex items-center gap-6 flex-wrap">
-                <h1 id="room-title" class="text-h2 md:text-h1 font-bold text-text-primary leading-tight">
+                <h1 id="room-title" class="text-h2 tablet:text-h1 font-bold text-text-primary leading-tight">
                     {{ room.room_type?.name || 'Standard Room' }}
                 </h1>
                 <RoomStatusBadge :status="room.status" />
@@ -35,7 +35,7 @@ defineProps({
                 <div
                     v-for="facility in room.facilities"
                     :key="facility.id"
-                    class="flex flex-col justify-between px-3 py-4 gap-4 bg-transparent shrink-0 w-55 lg:w-65 transition-colors duration-300 ease-in-out hover:bg-neutral-100 cursor-default"
+                    class="flex flex-col justify-between px-3 py-4 gap-4 bg-transparent shrink-0 w-55 laptop-sm:w-65 transition-colors duration-300 ease-in-out hover:bg-neutral-100 cursor-default"
                 >
                     <span class="text-h5 text-text-secondary truncate" :title="facility.name">
                         {{ facility.name }}
@@ -56,7 +56,7 @@ defineProps({
                 <div
                     v-for="utility in room.utilities"
                     :key="utility.id"
-                    class="flex flex-col justify-between px-3 py-4 gap-4 bg-transparent shrink-0 w-55 lg:w-65 transition-colors duration-300 ease-in-out hover:bg-neutral-100 cursor-default"
+                    class="flex flex-col justify-between px-3 py-4 gap-4 bg-transparent shrink-0 w-55 laptop-sm:w-65 transition-colors duration-300 ease-in-out hover:bg-neutral-100 cursor-default"
                 >
                     <span class="text-h5 text-text-secondary truncate" :title="utility.name">
                         {{ utility.name }}

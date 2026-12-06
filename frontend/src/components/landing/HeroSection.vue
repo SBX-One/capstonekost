@@ -3,16 +3,16 @@ defineEmits(['browse']);
 </script>
 
 <template>
-    <section aria-labelledby="hero-heading" class="w-full px-6 md:px-12 py-8 md:py-1200 bg-bg-default flex flex-col gap-8 md:gap-14">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-end">
-            <h1 id="hero-heading" class="text-h2 md:text-h1 text-text-primary leading-tight tracking-tight max-w-2xl">
-                Comfort Starts with the<br class="hidden md:block" />
+    <section aria-labelledby="hero-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 py-8 tablet:py-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
+        <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end">
+            <h1 id="hero-heading" class="text-h2 tablet:text-h1 text-text-primary leading-tight tracking-tight max-w-2xl">
+                Comfort Starts with the<br class="hidden tablet:block" />
                 Right Room
             </h1>
 
-            <div class="flex flex-col items-start lg:items-end">
-                <div class="flex flex-col lg:justify-end gap-5">
-                    <p class="text-h5 md:text-h4 text-text-secondary max-w-md">Find a comfortable room that fits your needs and makes everyday living feel easier.</p>
+            <div class="flex flex-col items-start laptop-sm:items-end">
+                <div class="flex flex-col laptop-sm:justify-end gap-5">
+                    <p class="text-h5 tablet:text-h4 text-text-secondary max-w-md">Find a comfortable room that fits your needs and makes everyday living feel easier.</p>
                     <button
                         @click="$emit('browse')"
                         class="group flex items-center gap-3 text-h5 text-text-primary hover:text-action-primary-hover focus:outline-none rounded transition-colors cursor-pointer"
@@ -30,7 +30,7 @@ defineEmits(['browse']);
             </div>
         </div>
 
-        <div class="w-full h-75 md:h-[400px] lg:h-125 relative overflow-hidden rounded-xl">
+        <div class="w-full h-75 mobile:h-90 tablet:h-100 laptop-sm:h-125 desktop:h-150 relative overflow-hidden rounded-xl">
             <img
                 src="@/assets/images/landing/hero-building.webp"
                 alt="Kosanmu modern building facade under a clear blue sky"

@@ -14,7 +14,7 @@ defineEmits(['clear', 'validate']);
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default p-6 sm:p-10 shadow-default">
+    <section class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
         <h2 class="text-h3 text-text-primary mb-2">Contact Information</h2>
         <p class="text-body-md text-text-secondary mb-8">Enter the contact details for this booking.</p>
 
@@ -29,7 +29,7 @@ defineEmits(['clear', 'validate']);
                 @update:modelValue="$emit('clear', 'fullName')"
                 @blur="$emit('validate', 'fullName', form.fullName)"
             />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 mobile:grid-cols-2 gap-3">
                 <BaseInput
                     id="phoneNumber"
                     label="Phone Number"

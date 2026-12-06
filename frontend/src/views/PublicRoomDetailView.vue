@@ -87,7 +87,7 @@ const handleBookClick = payload => {
 </script>
 
 <template>
-    <div class="w-full px-6 md:px-12 py-8 md:py-1200" :aria-busy="isFetchingDetail">
+    <div class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 py-8 tablet:py-1200 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16" :aria-busy="isFetchingDetail">
         <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-6 w-fit cursor-pointer focus:outline-none">
             <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
@@ -96,19 +96,19 @@ const handleBookClick = payload => {
             <span class="text-body-lg font-medium">Back to Room</span>
         </button>
 
-        <div v-if="isFetchingDetail && !room" class="flex flex-col w-full gap-8 md:gap-14 animate-pulse">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 w-full">
-                <div class="lg:col-span-9 w-full aspect-4/3 lg:aspect-auto lg:h-150 xl:h-173 rounded-lg bg-neutral-200"></div>
-                <div class="hidden lg:flex lg:col-span-3 flex-col gap-4 lg:h-150 xl:h-173">
+        <div v-if="isFetchingDetail && !room" class="flex flex-col w-full gap-8 tablet:gap-14 animate-pulse">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-4 laptop-sm:gap-8 w-full">
+                <div class="laptop-sm:col-span-9 w-full aspect-4/3 laptop-sm:aspect-auto laptop-sm:h-125 laptop:h-150 desktop:h-173 rounded-lg bg-neutral-200"></div>
+                <div class="hidden laptop-sm:flex laptop-sm:col-span-3 flex-col gap-4 laptop-sm:h-125 laptop:h-150 desktop:h-173">
                     <div v-for="i in 4" :key="'thumb-' + i" class="w-full flex-1 rounded-lg bg-neutral-200"></div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-8 flex flex-col gap-12 w-full">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-12 items-start">
+                <div class="laptop-sm:col-span-8 flex flex-col gap-12 w-full">
                     <section class="flex flex-col gap-4">
                         <div class="flex items-center gap-6 flex-wrap">
-                            <div class="w-3/4 md:w-1/2 h-10 md:h-12 bg-neutral-200 rounded-lg"></div>
+                            <div class="w-3/4 tablet:w-1/2 h-10 tablet:h-12 bg-neutral-200 rounded-lg"></div>
                             <div class="w-24 h-8 bg-neutral-200 rounded-full"></div>
                         </div>
                         <div class="w-1/3 h-6 bg-neutral-200 rounded-default"></div>
@@ -122,7 +122,7 @@ const handleBookClick = payload => {
                     <section class="flex flex-col gap-3">
                         <div class="w-40 h-8 bg-neutral-200 rounded-default"></div>
                         <div class="flex overflow-hidden gap-0 w-fit max-w-full border border-neutral-200 rounded-default divide-x divide-neutral-200">
-                            <div v-for="i in 2" :key="'fac-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 lg:w-65 bg-neutral-50/50">
+                            <div v-for="i in 2" :key="'fac-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 laptop-sm:w-65 bg-neutral-50/50">
                                 <div class="w-2/3 h-5 bg-neutral-200 rounded-default"></div>
                                 <div class="flex items-start gap-3 w-full">
                                     <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
@@ -137,7 +137,7 @@ const handleBookClick = payload => {
                     <section class="flex flex-col gap-3">
                         <div class="w-32 h-8 bg-neutral-200 rounded-default"></div>
                         <div class="flex overflow-hidden gap-0 w-fit max-w-full border border-neutral-200 rounded-default divide-x divide-neutral-200">
-                            <div v-for="i in 2" :key="'util-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 lg:w-65 bg-neutral-50/50">
+                            <div v-for="i in 2" :key="'util-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 laptop-sm:w-65 bg-neutral-50/50">
                                 <div class="w-1/2 h-5 bg-neutral-200 rounded-default"></div>
                                 <div class="flex items-start gap-3 w-full">
                                     <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
@@ -150,11 +150,11 @@ const handleBookClick = payload => {
                     </section>
                 </div>
 
-                <aside class="lg:col-span-4 sticky top-24 w-full">
+                <aside class="laptop-sm:col-span-4 laptop-sm:sticky laptop-sm:top-24 w-full">
                     <div class="bg-neutral-200 rounded-default px-6 py-8 flex flex-col gap-10 shadow-default">
                         <div class="flex flex-col gap-1 min-w-0">
                             <div class="w-24 h-5 bg-neutral-300 rounded-default"></div>
-                            <div class="w-3/4 h-10 sm:h-12 bg-neutral-300 rounded-lg"></div>
+                            <div class="w-3/4 h-10 mobile:h-12 bg-neutral-300 rounded-lg"></div>
                         </div>
                         <div class="flex flex-col gap-3">
                             <div class="w-28 h-6 bg-neutral-300 rounded-default"></div>
@@ -173,13 +173,13 @@ const handleBookClick = payload => {
             </div>
         </div>
 
-        <div v-else-if="room" class="flex flex-col w-full gap-8 md:gap-14">
+        <div v-else-if="room" class="flex flex-col w-full gap-8 tablet:gap-14">
             <RoomDetailGallery :image-paths="room.image_paths" />
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-8 flex flex-col">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-12 items-start">
+                <div class="laptop-sm:col-span-8 flex flex-col">
                     <RoomDetailInfo :room="room" />
                 </div>
-                <aside class="lg:col-span-4 sticky top-24">
+                <aside class="laptop-sm:col-span-4 laptop-sm:sticky laptop-sm:top-24">
                     <RoomDetailSidebar :price="room.price" @ask="handleAskClick" @book="handleBookClick" />
                 </aside>
             </div>

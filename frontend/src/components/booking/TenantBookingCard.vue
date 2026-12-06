@@ -49,10 +49,10 @@ const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCas
 
 <template>
     <article
-        class="w-full bg-bg-default rounded-default flex flex-col md:flex-row transition-all"
-        :class="isDashboard ? 'bg-surface-default px-2 py-3 gap-8' : 'p-4 md:p-8 gap-6 border border-border-default'"
+        class="w-full bg-bg-default rounded-default flex flex-col tablet:flex-row transition-all"
+        :class="isDashboard ? 'bg-surface-default px-2 py-3 gap-8' : 'p-4 tablet:p-8 gap-6 border border-border-default'"
     >
-        <div class="shrink-0 bg-neutral-200 rounded-default overflow-hidden aspect-video md:aspect-4/3" :class="isDashboard ? 'w-full md:w-48' : 'w-full md:w-64'">
+        <div class="shrink-0 bg-neutral-200 rounded-default overflow-hidden aspect-video tablet:aspect-4/3" :class="isDashboard ? 'w-full tablet:w-48' : 'w-full tablet:w-64'">
             <img v-if="roomImage" :src="roomImage" :alt="`Image of ${roomTitle}`" class="w-full h-full object-cover" loading="lazy" @error="handleImageError" />
             <div v-else class="w-full h-full flex items-center justify-center text-text-disabled">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -76,8 +76,8 @@ const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCas
             </header>
 
             <div
-                class="w-full rounded-default grid gap-4 md:gap-6 min-w-0"
-                :class="isDashboard ? 'grid-cols-2 md:grid-cols-5 p-2 bg-bg-default' : 'bg-surface-default px-3 py-4 grid-cols-2 md:grid-cols-4'"
+                class="w-full rounded-default grid gap-4 tablet:gap-6 min-w-0"
+                :class="isDashboard ? 'grid-cols-2 mobile:grid-cols-3 tablet:grid-cols-5 p-2 bg-bg-default' : 'bg-surface-default px-3 py-4 grid-cols-2 tablet:grid-cols-4'"
             >
                 <div class="flex flex-col gap-2 min-w-0">
                     <span class="text-body-sm text-text-secondary truncate">Move-in</span>
@@ -105,18 +105,18 @@ const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCas
                 </div>
             </div>
 
-            <footer v-if="!isDashboard" class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mt-auto">
+            <footer v-if="!isDashboard" class="flex flex-col mobile-sm:flex-row justify-between items-start mobile-sm:items-end gap-4 mt-auto">
                 <div class="flex flex-col gap-2">
                     <span class="text-h5 text-text-secondary">Total</span>
                     <strong class="text-h3 text-text-primary tracking-tight">{{ totalRent }}</strong>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto mt-2 sm:mt-0">
-                    <BaseButton v-if="status === 'pending'" variant="destructive" size="sm" @click="$emit('cancel', booking.id)" class="flex-1 sm:flex-none"> Cancel Booking </BaseButton>
-                    <BaseButton v-if="status === 'approved'" variant="primary" size="sm" @click="$emit('pay-now', booking)" class="flex-1 sm:flex-none"> Pay Now </BaseButton>
-                    <BaseButton v-if="status === 'completed'" variant="primary" size="sm" @click="$emit('rebook', roomInfo.id)" class="flex-1 sm:flex-none"> Rebook this room </BaseButton>
-                    <BaseButton v-if="status !== 'pending'" variant="secondary" size="sm" @click="$emit('view-details', booking.id)" class="flex-1 sm:flex-none"> View Details </BaseButton>
-                    <BaseButton v-if="status === 'pending'" variant="primary" size="sm" @click="$emit('view-details', booking.id)" class="flex-1 sm:flex-none"> View Details </BaseButton>
+                <div class="flex flex-wrap items-center gap-3 w-full mobile-sm:w-auto mt-2 mobile-sm:mt-0">
+                    <BaseButton v-if="status === 'pending'" variant="destructive" size="sm" @click="$emit('cancel', booking.id)" class="flex-1 mobile-sm:flex-none"> Cancel Booking </BaseButton>
+                    <BaseButton v-if="status === 'approved'" variant="primary" size="sm" @click="$emit('pay-now', booking)" class="flex-1 mobile-sm:flex-none"> Pay Now </BaseButton>
+                    <BaseButton v-if="status === 'completed'" variant="primary" size="sm" @click="$emit('rebook', roomInfo.id)" class="flex-1 mobile-sm:flex-none"> Rebook this room </BaseButton>
+                    <BaseButton v-if="status !== 'pending'" variant="secondary" size="sm" @click="$emit('view-details', booking.id)" class="flex-1 mobile-sm:flex-none"> View Details </BaseButton>
+                    <BaseButton v-if="status === 'pending'" variant="primary" size="sm" @click="$emit('view-details', booking.id)" class="flex-1 mobile-sm:flex-none"> View Details </BaseButton>
                 </div>
             </footer>
         </div>

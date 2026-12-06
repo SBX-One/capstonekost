@@ -29,7 +29,7 @@ const timerColorClass = computed(() => {
 
 <template>
     <section aria-labelledby="countdown-heading" class="flex flex-col gap-6">
-        <div class="flex items-start sm:items-center gap-4">
+        <div class="flex items-start mobile:items-center gap-4">
             <svg class="w-10 h-10 text-text-primary shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M20.0003 8.33333C23.5365 8.33333 26.9279 9.73809 29.4284 12.2386C31.9289 14.7391 33.3337 18.1304 33.3337 21.6667C33.3337 25.2029 31.9289 28.5943 29.4284 31.0948C26.9279 33.5952 23.5365 35 20.0003 35C16.4641 35 13.0727 33.5952 10.5722 31.0948C8.07175 28.5943 6.66699 25.2029 6.66699 21.6667C6.66699 18.1304 8.07175 14.7391 10.5722 12.2386C13.0727 9.73809 16.4641 8.33333 20.0003 8.33333ZM20.0003 8.33333V5M16.667 5H20.0003M20.0003 5H23.3337M30.0003 11.6667L33.3337 8.33333M20.0003 21.6667V15"
@@ -46,17 +46,17 @@ const timerColorClass = computed(() => {
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-neutral-900 rounded-default p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
+        <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
+            <div class="bg-neutral-900 rounded-default p-6 mobile:p-8 flex flex-col items-center justify-center text-center gap-2">
                 <span class="text-body-lg text-text-inverse">Remaining Time</span>
-                <time class="text-h3 sm:text-h1 tabular-nums tracking-tight transition-colors" :class="timerColorClass" aria-live="off">
+                <time class="text-h3 mobile:text-h1 tabular-nums tracking-tight transition-colors" :class="timerColorClass" aria-live="off">
                     {{ remainingTime }}
                 </time>
             </div>
 
-            <div class="bg-neutral-900 rounded-default p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
+            <div class="bg-neutral-900 rounded-default p-6 mobile:p-8 flex flex-col items-center justify-center text-center gap-2">
                 <span class="text-body-lg text-text-inverse">Payment Deadline</span>
-                <strong class="text-h3 sm:text-h1 text-text-inverse tracking-tight">
+                <strong class="text-h3 mobile:text-h1 text-text-inverse tracking-tight">
                     {{ deadlineLabel }}
                 </strong>
             </div>

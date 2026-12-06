@@ -273,7 +273,7 @@ onUnmounted(() => {
                 <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filter="handleFilterSelect('all')" />
             </div>
 
-            <div v-if="safeTotalCount > 0" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div v-if="safeTotalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-4">
                 <p class="text-body-sm text-text-secondary pl-2">
                     Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                         class="font-semibold text-text-primary"

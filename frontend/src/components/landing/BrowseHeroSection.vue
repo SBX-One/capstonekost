@@ -8,7 +8,7 @@ const highlightImages = [
 
 <template>
     <section aria-labelledby="browse-hero-title" class="w-full">
-        <div class="relative w-full h-90 md:h-120.75 rounded-xl overflow-hidden flex flex-col justify-center px-6 md:px-8">
+        <div class="relative w-full h-90 tablet:h-120.75 rounded-xl overflow-hidden flex flex-col justify-center px-6 tablet:px-8">
             <img src="@/assets/images/landing/hero-building.webp" alt="" class="absolute inset-0 w-full h-full object-cover object-center" loading="eager" aria-hidden="true" />
             <div class="relative z-10 flex flex-col gap-3 max-w-2xl">
                 <h1 id="browse-hero-title" class="text-h1 text-text-inverse tracking-tight">
@@ -18,7 +18,7 @@ const highlightImages = [
                         <img v-for="(img, index) in highlightImages" :key="index" :src="img" alt="" class="w-10 h-10 rounded-full border-2 border-neutral-50 object-cover" />
                     </span>
 
-                    <br class="hidden sm:block" />
+                    <br class="hidden mobile:block" />
                     Space Starts Here
                 </h1>
 

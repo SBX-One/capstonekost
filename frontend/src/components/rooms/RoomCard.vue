@@ -75,7 +75,7 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full aspect-4/5 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 md:p-6"
+        class="group relative w-full aspect-4/5 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
@@ -87,7 +87,7 @@ const handleCardClick = () => {
         />
 
         <div
-            class="absolute inset-x-0 bottom-0 h-[65%] backdrop-blur-md md:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"
+            class="absolute inset-x-0 bottom-0 h-[65%] backdrop-blur-md tablet:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"
             aria-hidden="true"
         />
 
@@ -98,7 +98,7 @@ const handleCardClick = () => {
             <RoomStatusBadge :status="room.status" />
         </div>
 
-        <div class="relative z-10 flex flex-col gap-5 md:gap-6 text-text-inverse">
+        <div class="relative z-10 flex flex-col gap-5 tablet:gap-6 text-text-inverse">
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-h4 text-text-inverse font-semibold tracking-tight truncate drop-shadow-xs">

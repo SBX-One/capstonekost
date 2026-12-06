@@ -58,15 +58,15 @@ const clearSearch = () => {
 </script>
 
 <template>
-    <header class="sticky top-4 md:top-6 z-50 bg-neutral-100 rounded-xl w-full max-w-7xl mx-auto">
-        <nav aria-label="Main Navigation" class="py-2 px-4 md:px-8 flex items-center justify-between">
+    <header class="sticky top-4 tablet:top-6 z-50 bg-neutral-100 rounded-xl w-full max-w-7xl desktop:max-w-wide desktop-lg:max-w-ultra mx-auto">
+        <nav aria-label="Main Navigation" class="py-2 px-4 tablet:px-8 flex items-center justify-between">
             <div class="flex items-center shrink-0">
                 <router-link to="/" aria-label="Go to Kosanmu Homepage">
-                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" class="h-7 md:h-8 w-auto" />
+                    <img src="@/assets/images/branding/logo-kosanmu-dark.svg" alt="Kosanmu Logo" class="h-7 tablet:h-8 w-auto" />
                 </router-link>
             </div>
 
-            <div v-if="showSearch" class="hidden md:flex flex-1 max-w-xl mx-8">
+            <div v-if="showSearch" class="hidden tablet:flex flex-1 max-w-xl mx-8">
                 <form @submit.prevent="onSearchSubmit" role="search" class="relative w-full">
                     <label for="room-search" class="sr-only">Search for your room</label>
 

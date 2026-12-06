@@ -171,12 +171,12 @@ const handleClose = () => {
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-xl" @close="handleClose">
-        <div role="region" aria-labelledby="payment-detail-modal-title" :aria-busy="isLoading && !payment" class="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8 flex flex-col gap-6 sm:gap-8">
+        <div role="region" aria-labelledby="payment-detail-modal-title" :aria-busy="isLoading && !payment" class="flex-1 overflow-y-auto custom-scrollbar p-4 mobile-sm:p-6 mobile:p-8 flex flex-col gap-6 mobile:gap-8">
             <header class="flex items-center justify-between pr-10 shrink-0">
                 <h2 id="payment-detail-modal-title" class="text-h3 text-text-primary tracking-tight">Payment Details</h2>
             </header>
 
-            <div v-if="isLoading && !payment" role="status" aria-label="Loading payment details" class="flex flex-col gap-6 sm:gap-8 animate-pulse">
+            <div v-if="isLoading && !payment" role="status" aria-label="Loading payment details" class="flex flex-col gap-6 mobile:gap-8 animate-pulse">
                 <div v-if="isAdmin" aria-hidden="true" class="flex items-start justify-between gap-4 shrink-0">
                     <div class="flex flex-col gap-1">
                         <div class="h-6 w-28 bg-neutral-200 rounded-default"></div>
@@ -230,11 +230,11 @@ const handleClose = () => {
                 <section v-for="section in detailSections" :key="section.id" :aria-labelledby="section.id" class="flex flex-col gap-3">
                     <h3 :id="section.id" class="text-h4 leading-7 text-text-primary">{{ section.title }}</h3>
 
-                    <dl class="bg-surface-default rounded-default py-6 px-4 flex flex-col gap-4 m-0">
+                    <dl class="bg-surface-default rounded-default py-5 mobile-sm:py-6 px-3 mobile-sm:px-4 flex flex-col gap-4 m-0">
                         <div
                             v-for="row in section.rows"
                             :key="row.label"
-                            class="flex justify-between gap-4"
+                            class="flex flex-wrap mobile-sm:flex-nowrap justify-between gap-x-4 gap-y-1"
                             :class="[row.multiline ? 'items-start' : 'items-center', section.showDividers ? 'pb-4 border-b border-border-default last:pb-0 last:border-b-0' : '']"
                         >
                             <dt class="text-body-md text-text-secondary shrink-0">{{ row.label }}</dt>

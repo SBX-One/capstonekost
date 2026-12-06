@@ -29,14 +29,14 @@ defineEmits(['action']);
         class="relative w-full rounded-xl overflow-hidden min-h-81.25 flex items-center"
         :style="{ backgroundImage: `url(${heroImage})`, backgroundPosition: 'center right', backgroundSize: 'cover', backgroundRepeat: 'no-repeat' }"
     >
-        <div class="absolute inset-0 bg-[#5B9BD5]/80 md:hidden z-0"></div>
+        <div class="absolute inset-0 bg-[#5B9BD5]/80 tablet:hidden z-0"></div>
 
-        <div class="relative z-10 p-6 sm:p-10 flex flex-col gap-6 w-full max-w-xl">
+        <div class="relative z-10 p-5 mobile-sm:p-6 mobile:p-10 laptop:p-12 flex flex-col gap-6 w-full max-w-xl">
             <header class="flex flex-col gap-1">
                 <span class="text-body-sm uppercase font-semibold text-text-inverse tracking-widest">
                     <slot name="label">{{ label }}</slot>
                 </span>
-                <h1 class="text-h2 md:text-h1 font-bold text-text-inverse leading-tight text-balance">
+                <h1 class="text-h2 tablet:text-h1 font-bold text-text-inverse leading-tight text-balance">
                     {{ title }}
                 </h1>
             </header>

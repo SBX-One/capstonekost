@@ -50,7 +50,7 @@ const handleImageError = () => {
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default px-6 sm:px-8 py-8 sm:py-10 shadow-default lg:sticky lg:top-24">
+    <section class="bg-white border border-border-default rounded-default px-6 mobile:px-8 py-8 mobile:py-10 shadow-default laptop-sm:sticky laptop-sm:top-24">
         <h2 class="text-h3 text-text-primary mb-2">Booking Summary</h2>
         <p class="text-body-md text-text-secondary mb-8">Review your room and booking details</p>
 

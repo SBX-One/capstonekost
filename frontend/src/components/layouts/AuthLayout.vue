@@ -1,8 +1,8 @@
 <script setup></script>
 
 <template>
-    <main class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 bg-neutral-50">
-        <div class="relative hidden lg:flex flex-col justify-between px-600 pt-600 pb-700 bg-neutral-900 overflow-hidden">
+    <main class="min-h-screen w-full grid grid-cols-1 laptop-sm:grid-cols-2 bg-neutral-50">
+        <div class="relative hidden laptop-sm:flex flex-col justify-between px-600 pt-600 pb-700 bg-neutral-900 overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img src="@/assets/images/auth/auth-building-cover.webp" alt="Kosanmu Building" class="w-full h-full object-cover object-center" />
                 <div class="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-black/20"></div>
@@ -26,7 +26,7 @@
             </div>
         </div>
 
-        <div class="flex items-center justify-center p-600 lg:px-1000 overflow-y-auto">
+        <div class="flex items-center justify-center px-300 py-500 mobile-sm:p-500 tablet:p-600 laptop-sm:px-1000 overflow-y-auto">
             <div class="w-full max-w-135 flex flex-col gap-600">
                 <router-view />
             </div>

@@ -65,7 +65,7 @@ defineEmits(['view', 'reset-filter']);
 
                 <tbody v-else-if="issues.length === 0">
                     <tr>
-                        <td colspan="7" class="py-16 sm:py-20 px-6 sm:px-10 text-center">
+                        <td colspan="7" class="py-16 mobile:py-20 px-6 mobile:px-10 text-center">
                             <div class="flex flex-col items-center justify-center text-center gap-6">
                                 <svg class="w-28 h-28 shrink-0 text-text-secondary" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <path
@@ -77,7 +77,7 @@ defineEmits(['view', 'reset-filter']);
                                     />
                                 </svg>
 
-                                <div class="flex flex-col items-center gap-8 sm:gap-10 max-w-2xl">
+                                <div class="flex flex-col items-center gap-8 mobile:gap-10 max-w-2xl">
                                     <p class="text-h3 text-text-secondary">
                                         {{
                                             isFiltered

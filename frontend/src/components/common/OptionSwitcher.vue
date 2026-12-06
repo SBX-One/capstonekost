@@ -128,7 +128,7 @@ watch(
                 role="radio"
                 :aria-checked="getVal(option) === modelValue"
                 :tabindex="getVal(option) === modelValue ? 0 : -1"
-                class="relative z-10 px-5 md:px-6 py-2 md:py-3 rounded-full text-h5 font-medium transition-colors duration-300 focus:outline-none"
+                class="relative z-10 px-5 tablet:px-6 py-2 tablet:py-3 rounded-full text-h5 font-medium transition-colors duration-300 focus:outline-none"
                 :class="[getVal(option) === modelValue ? 'text-text-inverse font-semibold' : 'text-text-primary active:scale-95']"
                 @click="selectOption(option)"
             >

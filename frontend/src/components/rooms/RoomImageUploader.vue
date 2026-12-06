@@ -172,7 +172,7 @@ onBeforeUnmount(() => {
         <input type="file" ref="fileInput" class="hidden" accept="image/*" @change="handleFileSelect" />
 
         <div
-            class="w-full aspect-4/3 lg:aspect-16/10 bg-surface-default border-2 rounded-default flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 ease-in-out cursor-pointer group"
+            class="w-full aspect-4/3 laptop-sm:aspect-16/10 bg-surface-default border-2 rounded-default flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 ease-in-out cursor-pointer group"
             :class="
                 localError || error
                     ? 'border-solid border-status-error'
@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
             <template v-else>
                 <div class="flex flex-col items-center justify-center transition-transform duration-300 ease-in-out group-hover:scale-[1.02]">
                     <svg
-                        class="w-14 h-14 md:w-16 md:h-16 text-neutral-500 mb-3"
+                        class="w-14 h-14 tablet:w-16 tablet:h-16 text-neutral-500 mb-3"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
             {{ localError || error }}
         </p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full">
+        <div class="grid grid-cols-2 mobile-sm:grid-cols-3 tablet:grid-cols-4 gap-3 mobile:gap-4 w-full">
             <div
                 v-for="i in 4"
                 :key="i - 1"
@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
                 </template>
                 <template v-else>
                     <div class="flex flex-col items-center justify-center w-full h-full gap-1.5 p-2 transition-transform duration-300 group-hover:scale-110">
-                        <svg class="w-6 h-6 md:w-7 md:h-7 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <svg class="w-6 h-6 tablet:w-7 tablet:h-7 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
                         <span v-if="i === 1" class="text-body-sm font-bold text-neutral-400 uppercase tracking-wider">Main</span>

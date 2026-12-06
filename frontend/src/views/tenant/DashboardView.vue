@@ -53,15 +53,15 @@ onMounted(() => {
                 />
             </div>
 
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <section class="grid grid-cols-1 tablet:grid-cols-3 gap-6 mb-8">
                 <TenantMetricCard icon-name="door" :value="`${dashboardData.metrics?.active_room || 0} Room${dashboardData.metrics?.active_room > 1 ? 's' : ''}`" label="Active Room" />
                 <TenantMetricCard icon-name="clock" :value="`${dashboardData.metrics?.pending_room || 0} Room${dashboardData.metrics?.pending_room > 1 ? 's' : ''}`" label="Pending Room" />
                 <TenantMetricCard icon-name="invoice" :value="formatRupiah(dashboardData.metrics?.this_month_bill_amount)" label="This Month's Bill" />
             </section>
 
-            <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 flex flex-col gap-4">
-                    <header class="flex items-center justify-between pb-2 border-b border-border-default md:border-none md:pb-0">
+            <section class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 desktop-lg:gap-8">
+                <div class="laptop-sm:col-span-2 flex flex-col gap-4">
+                    <header class="flex items-center justify-between pb-2 border-b border-border-default tablet:border-none tablet:pb-0">
                         <h2 class="text-body-md text-text-primary tracking-tight">Booking History</h2>
                         <button @click="navigateTo('tenant-bookings')" class="text-label-btn-md text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1 cursor-pointer">
                             See All
@@ -80,7 +80,7 @@ onMounted(() => {
                         <template v-if="dashboardData.booking_history?.length > 0">
                             <TenantBookingCard v-for="booking in dashboardData.booking_history" :key="booking.id" :booking="booking" variant="dashboard" />
                         </template>
-                        <div v-else class="p-6 sm:p-10 h-full bg-surface-default rounded-default flex flex-col gap-6 items-center justify-center">
+                        <div v-else class="p-6 mobile:p-10 h-full bg-surface-default rounded-default flex flex-col gap-6 items-center justify-center">
                             <div class="w-20 h-20 rounded-full bg-bg-default flex items-center justify-center">
                                 <svg class="w-10 h-10 text-text-secondary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path
@@ -94,8 +94,8 @@ onMounted(() => {
                     </div>
                 </div>
 
-                <div class="lg:col-span-1 flex flex-col gap-4">
-                    <header class="flex items-center justify-between pb-2 border-b border-border-default md:border-none md:pb-0">
+                <div class="laptop-sm:col-span-1 flex flex-col gap-4">
+                    <header class="flex items-center justify-between pb-2 border-b border-border-default tablet:border-none tablet:pb-0">
                         <h2 class="text-body-md text-text-primary tracking-tight">Payment History</h2>
                         <button @click="navigateTo('tenant-payments')" class="text-label-btn-md text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1 cursor-pointer">
                             <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

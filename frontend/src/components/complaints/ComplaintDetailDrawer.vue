@@ -82,13 +82,13 @@ function closeImagePreview() {
     <AppDrawer
         :is-open="isOpen"
         title="Report Issues Detail"
-        max-width="md:max-w-xl"
+        max-width="tablet:max-w-xl"
         :persistent="isSubmitting"
-        header-class="px-6 sm:px-10 pt-8 sm:pt-10 pb-6 sm:pb-8"
-        body-class="px-6 sm:px-10 pt-4 sm:pt-6 pb-8 sm:pb-10 flex flex-col gap-8 sm:gap-10"
+        header-class="px-5 mobile-sm:px-6 mobile:px-10 pt-6 mobile-sm:pt-8 mobile:pt-10 pb-6 mobile:pb-8"
+        body-class="px-5 mobile-sm:px-6 mobile:px-10 pt-4 mobile:pt-6 pb-8 mobile:pb-10 flex flex-col gap-8 mobile:gap-10"
         @close="emit('close')"
     >
-        <div v-if="isLoading" class="flex flex-col gap-8 sm:gap-10 animate-pulse" aria-busy="true" aria-label="Loading issue details">
+        <div v-if="isLoading" class="flex flex-col gap-8 mobile:gap-10 animate-pulse" aria-busy="true" aria-label="Loading issue details">
             <div class="h-8 w-3/4 bg-neutral-200 rounded-default"></div>
             <div class="h-22 w-full bg-neutral-200 rounded-default"></div>
 
@@ -184,7 +184,7 @@ function closeImagePreview() {
 
             <section v-if="attachedPhotos.length > 0" class="flex flex-col gap-4 w-full shrink-0">
                 <h4 class="text-h5 font-semibold text-text-secondary">Attached Photos</h4>
-                <div class="w-full bg-neutral-100 rounded-default px-3 py-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div class="w-full bg-neutral-100 rounded-default px-3 py-4 grid grid-cols-2 mobile:grid-cols-3 gap-3">
                     <button
                         v-for="(photoUrl, idx) in attachedPhotos"
                         :key="`attached-photo-${idx}`"
@@ -207,7 +207,7 @@ function closeImagePreview() {
                         {{ adminResponse.description }}
                     </p>
 
-                    <div v-if="adminResponse.images.length > 0" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div v-if="adminResponse.images.length > 0" class="grid grid-cols-2 mobile:grid-cols-3 gap-3">
                         <button
                             v-for="(respImgUrl, idx) in adminResponse.images"
                             :key="`admin-response-photo-${idx}`"
@@ -238,7 +238,7 @@ function closeImagePreview() {
     </AppDrawer>
 
     <AppModal :is-open="Boolean(previewImageUrl)" max-width="max-w-3xl" @close="closeImagePreview">
-        <div class="p-4 sm:p-6 bg-bg-default flex items-center justify-center">
+        <div class="p-4 mobile:p-6 bg-bg-default flex items-center justify-center">
             <img v-if="previewImageUrl" :src="previewImageUrl" alt="Full size attachment preview" class="max-h-[80vh] w-auto object-contain rounded-default" />
         </div>
     </AppModal>

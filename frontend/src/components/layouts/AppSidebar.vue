@@ -66,11 +66,11 @@ const isItemActive = item => {
 </script>
 
 <template>
-    <div v-if="isOpen" class="fixed inset-0 z-40 bg-neutral-900/50 lg:hidden" aria-hidden="true" @click="emit('close')"></div>
+    <div v-if="isOpen" class="fixed inset-0 z-40 bg-neutral-900/50 laptop-sm:hidden" aria-hidden="true" @click="emit('close')"></div>
     <aside
         aria-label="Sidebar navigation"
-        class="bg-neutral-100 border-r border-border-default flex flex-col h-screen fixed inset-y-0 left-0 w-64 lg:sticky lg:top-0 lg:translate-x-0 transition-all duration-300 ease-in-out select-none z-50 lg:z-30"
-        :class="[isCollapsed ? 'lg:w-20' : 'lg:w-64', isOpen ? 'translate-x-0' : '-translate-x-full']"
+        class="bg-neutral-100 border-r border-border-default flex flex-col h-screen fixed inset-y-0 left-0 w-64 laptop-sm:sticky laptop-sm:top-0 laptop-sm:translate-x-0 transition-all duration-300 ease-in-out select-none z-50 laptop-sm:z-30"
+        :class="[isCollapsed ? 'laptop-sm:w-20' : 'laptop-sm:w-64', isOpen ? 'translate-x-0' : '-translate-x-full']"
     >
         <div class="h-1000 flex items-center shrink-0 mb-300 border-b border-border-default transition-all duration-300" :class="isCollapsed ? 'justify-center px-0' : 'justify-between px-500'">
             <div v-if="!isCollapsed" class="flex items-center gap-3 overflow-hidden">
@@ -80,7 +80,7 @@ const isItemActive = item => {
             <button
                 type="button"
                 @click="toggleCollapse"
-                class="hidden lg:flex p-2 rounded-xl text-neutral-800 hover:bg-neutral-200 transition-colors items-center justify-center shrink-0 cursor-pointer"
+                class="hidden laptop-sm:flex p-2 rounded-xl text-neutral-800 hover:bg-neutral-200 transition-colors items-center justify-center shrink-0 cursor-pointer"
                 :title="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
                 :aria-label="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
                 :aria-expanded="!isCollapsed"
@@ -92,7 +92,7 @@ const isItemActive = item => {
                 </svg>
             </button>
 
-            <button type="button" class="lg:hidden p-2 rounded-xl text-neutral-800 hover:bg-neutral-200 transition-colors cursor-pointer" aria-label="Close menu" @click="emit('close')">
+            <button type="button" class="laptop-sm:hidden p-2 rounded-xl text-neutral-800 hover:bg-neutral-200 transition-colors cursor-pointer" aria-label="Close menu" @click="emit('close')">
                 <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />

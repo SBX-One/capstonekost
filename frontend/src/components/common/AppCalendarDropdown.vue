@@ -317,7 +317,7 @@ onUnmounted(() => {
                 v-if="isOpen"
                 ref="dropdownRef"
                 :style="dropdownStyle"
-                class="fixed w-[calc(100vw-2rem)] sm:w-92.75 max-w-92.75 p-4 bg-bg-default border border-border-default rounded-default shadow-default z-9999 animate-fadeIn"
+                class="fixed w-[calc(100vw-2rem)] mobile:w-92.75 max-w-92.75 p-4 bg-bg-default border border-border-default rounded-default shadow-default z-9999 animate-fadeIn"
                 role="dialog"
                 aria-label="Calendar dropdown"
             >

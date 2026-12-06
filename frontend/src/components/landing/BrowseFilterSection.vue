@@ -50,8 +50,8 @@ const priceRangeModel = computed({
 
 <template>
     <section aria-label="Room Search Filters" class="w-full">
-        <form @submit.prevent="$emit('applyFilters')" class="w-full bg-neutral-100 rounded-xl px-6 md:px-8 py-6 md:py-5 flex flex-col gap-6" role="search">
-            <div role="group" aria-labelledby="basic-filters-label" class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+        <form @submit.prevent="$emit('applyFilters')" class="w-full bg-neutral-100 rounded-xl px-4 mobile-sm:px-6 tablet:px-8 py-5 mobile-sm:py-6 tablet:py-5 flex flex-col gap-6" role="search">
+            <div role="group" aria-labelledby="basic-filters-label" class="grid grid-cols-1 mobile-sm:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mobile-sm:gap-6 w-full">
                 <span id="basic-filters-label" class="sr-only">Basic Room Filters</span>
                 <div class="flex flex-col gap-4">
                     <label for="filter-room-type" class="text-h5 text-text-primary">Type Room</label>
@@ -69,13 +69,13 @@ const priceRangeModel = computed({
                 </div>
             </div>
 
-            <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 w-full">
+            <div class="flex flex-col laptop-sm:flex-row items-start laptop-sm:items-end justify-between gap-6 w-full">
                 <div role="group" aria-labelledby="fasilitas-label" class="flex flex-col gap-4 flex-1 overflow-hidden">
                     <span id="fasilitas-label" class="text-h5 text-text-primary">Fasilitas</span>
                     <FacilityChipGroup :options="facilityOptions" v-model="facilitiesFilter" />
                 </div>
 
-                <div class="flex items-center gap-3 shrink-0 w-full lg:w-auto justify-end mt-4 lg:mt-0">
+                <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center gap-3 shrink-0 w-full laptop-sm:w-auto mobile-sm:justify-end mt-4 laptop-sm:mt-0">
                     <button
                         v-if="hasActiveFilters"
                         type="button"

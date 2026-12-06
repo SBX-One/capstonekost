@@ -14,8 +14,8 @@ const status = defineModel('status', { type: String, default: '' });
 </script>
 
 <template>
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
-        <div class="relative w-full sm:max-w-md">
+    <div class="flex flex-col mobile:flex-row mobile:items-center justify-between gap-4 w-full">
+        <div class="relative w-full mobile:max-w-md">
             <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-secondary">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -32,7 +32,7 @@ const status = defineModel('status', { type: String, default: '' });
             />
         </div>
 
-        <div class="w-full sm:w-48 shrink-0">
+        <div class="w-full mobile:w-48 shrink-0">
             <AppDropdown id="statusFilter" v-model="status" :options="statusOptions" placeholder="All Statuses">
                 <template #selected="{ selectedLabel, modelValue }">
                     <span v-if="!modelValue">{{ selectedLabel }}</span>

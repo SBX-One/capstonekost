@@ -147,8 +147,8 @@ const submitForm = async () => {
         <ErrorBanner v-if="error" :message="error" retryable @retry="fetchActiveRooms(true)" />
 
         <form @submit.prevent="submitForm" novalidate>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
-                <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-8 laptop-sm:gap-14 desktop-lg:gap-16">
+                <div class="laptop-sm:col-span-7 flex flex-col gap-6">
                     <div class="flex flex-col gap-3 w-full">
                         <label for="issue-location-select" class="text-body-lg text-text-primary">Issues Location</label>
                         <AppDropdown
@@ -208,7 +208,7 @@ const submitForm = async () => {
                     </aside>
                 </div>
 
-                <section aria-labelledby="upload-photos-label" class="lg:col-span-5 flex flex-col gap-6">
+                <section aria-labelledby="upload-photos-label" class="laptop-sm:col-span-5 flex flex-col gap-6">
                     <h2 id="upload-photos-label" class="text-body-lg text-text-primary">Upload Photos</h2>
                     <RoomImageUploader v-model="form.images" :error="errors.images" />
                 </section>

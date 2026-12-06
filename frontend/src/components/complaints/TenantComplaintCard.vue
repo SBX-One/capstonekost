@@ -24,9 +24,9 @@ watch(
 
 <template>
     <article :aria-labelledby="`complaint-title-${complaint.id}`" class="bg-neutral-100 rounded-default p-4.5 flex flex-col gap-6">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-5">
-            <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5 flex-1 min-w-0">
-                <div class="w-full sm:w-56 md:w-60 aspect-16/10 rounded-default overflow-hidden shrink-0 bg-neutral-200 flex items-center justify-center">
+        <div class="flex flex-col mobile:flex-row mobile:items-start justify-between gap-4 mobile:gap-5">
+            <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-5 flex-1 min-w-0">
+                <div class="w-full mobile:w-56 tablet:w-60 aspect-16/10 rounded-default overflow-hidden shrink-0 bg-neutral-200 flex items-center justify-center">
                     <img
                         v-if="complaint.thumbnailUrl && !imageError"
                         :src="complaint.thumbnailUrl"
@@ -45,11 +45,11 @@ watch(
                 </div>
 
                 <div class="flex flex-col gap-3 flex-1 min-w-0">
-                    <div class="flex items-start justify-between gap-3 sm:block">
+                    <div class="flex items-start justify-between gap-3 mobile:block">
                         <h2 :id="`complaint-title-${complaint.id}`" class="text-h4 text-text-primary tracking-tight line-clamp-1">
                             {{ complaint.title }}
                         </h2>
-                        <div class="sm:hidden shrink-0">
+                        <div class="mobile:hidden shrink-0">
                             <ComplaintStatusBadge :status="complaint.status" />
                         </div>
                     </div>
@@ -74,7 +74,7 @@ watch(
                 </div>
             </div>
 
-            <div class="hidden sm:block shrink-0">
+            <div class="hidden mobile:block shrink-0">
                 <ComplaintStatusBadge :status="complaint.status" />
             </div>
         </div>

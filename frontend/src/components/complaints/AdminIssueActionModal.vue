@@ -229,7 +229,7 @@ async function handleSubmit() {
                 </section>
             </div>
 
-            <div class="flex flex-col-reverse sm:flex-row items-center gap-3 w-full">
+            <div class="flex flex-col-reverse mobile:flex-row items-center gap-3 w-full">
                 <BaseButton variant="secondary" size="sm" type="button" :block="true" :disabled="isMutating" @click="handleClose"> Cancel </BaseButton>
 
                 <BaseButton :variant="modeConfig.submitVariant" size="sm" type="submit" :block="true" :disabled="isMutating">

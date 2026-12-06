@@ -44,7 +44,7 @@ function handleClose() {
 
 <template>
     <AppModal :is-open="isOpen" maxWidth="max-w-xl" :persistent="isSubmitting" :hide-close-button="isSubmitting" @close="handleClose">
-        <div class="p-6 sm:p-8 pt-10 sm:pt-12 flex flex-col gap-6">
+        <div class="p-6 mobile:p-8 pt-10 mobile:pt-12 flex flex-col gap-6">
             <header class="flex flex-col gap-1">
                 <h2 class="text-h3 text-text-primary tracking-tight">Confirm Payment Plan</h2>
                 <p class="text-body-md text-text-secondary">Review your selected plan before continuing</p>
@@ -94,7 +94,7 @@ function handleClose() {
                 The initial payment must be recorded by the admin within 24 hours after booking approval. Payment is made directly to the admin, not through this application.
             </p>
 
-            <footer class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <footer class="grid grid-cols-1 mobile:grid-cols-2 gap-4">
                 <BaseButton variant="secondary" size="md" block :disabled="isSubmitting" @click="handleClose"> Cancel </BaseButton>
                 <BaseButton variant="primary" size="md" block :disabled="isSubmitting" aria-label="Confirm Plan" @click="$emit('confirm')">
                     <svg v-if="isSubmitting" class="animate-spin h-5 w-5 text-text-inverse" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">

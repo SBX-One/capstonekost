@@ -224,14 +224,14 @@ onUnmounted(() => {
 
         <div v-if="isFetching && formattedIssues.length === 0" class="flex flex-col gap-6 mb-8 animate-pulse" aria-busy="true" aria-label="Loading reports">
             <div v-for="i in 3" :key="'complaint-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-4.5 flex flex-col gap-6">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 sm:gap-5">
-                    <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-5 flex-1 min-w-0">
-                        <div class="w-full sm:w-56 md:w-60 aspect-16/10 bg-neutral-200 rounded-default shrink-0"></div>
+                <div class="flex flex-col mobile:flex-row mobile:items-start justify-between gap-4 mobile:gap-5">
+                    <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-5 flex-1 min-w-0">
+                        <div class="w-full mobile:w-56 tablet:w-60 aspect-16/10 bg-neutral-200 rounded-default shrink-0"></div>
 
                         <div class="flex flex-col gap-3 flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-3 sm:block">
+                            <div class="flex items-start justify-between gap-3 mobile:block">
                                 <div class="h-6 my-0.75 w-56 max-w-full bg-neutral-200 rounded-default"></div>
-                                <div class="sm:hidden h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
+                                <div class="mobile:hidden h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
                             </div>
 
                             <div class="flex flex-col">
@@ -246,7 +246,7 @@ onUnmounted(() => {
                         </div>
                     </div>
 
-                    <div class="hidden sm:block h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
+                    <div class="hidden mobile:block h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
                 </div>
 
                 <div class="pt-6 border-t border-border-default flex flex-wrap items-center justify-between gap-4">
@@ -261,7 +261,7 @@ onUnmounted(() => {
                 <TenantComplaintCard v-for="item in formattedIssues" :key="item.id" :complaint="item" @view-detail="handleViewDetail" />
             </section>
 
-            <div v-if="safeTotalCount > 0 && totalPages > 1" class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div v-if="safeTotalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between gap-4">
                 <p class="text-body-sm text-text-secondary pl-2">
                     Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of
                     <span class="font-semibold text-text-primary">{{ totalPages }}</span>
@@ -271,7 +271,7 @@ onUnmounted(() => {
             </div>
         </template>
 
-        <section v-else aria-label="Empty reports state" class="flex-1 py-16 sm:py-20 px-6 sm:px-10 flex flex-col items-center justify-center text-center gap-6">
+        <section v-else aria-label="Empty reports state" class="flex-1 py-16 mobile:py-20 px-6 mobile:px-10 flex flex-col items-center justify-center text-center gap-6">
             <svg class="w-28 h-28 shrink-0 text-text-secondary" viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path
                     d="M39.6 89.9997V71.5497L48.15 72.4497C50.6391 72.3114 52.9947 71.2794 54.7837 69.5432C56.5728 67.8071 57.6751 65.4836 57.888 62.9997V37.3497C57.9178 30.8668 55.3711 24.6375 50.8081 20.0323C46.245 15.427 40.0395 12.8231 33.5565 12.7932C27.0735 12.7634 20.8443 15.3101 16.239 19.8732C11.6338 24.4362 9.02984 30.6418 9 37.1247C9 49.7247 11.952 50.8677 13.5 57.5997C14.5408 61.6661 14.5856 65.9234 13.6305 70.0107L9 89.9997M89.1 80.0997C95.4262 73.7728 98.9813 65.1929 98.9838 56.2458C98.9863 47.2987 95.4361 38.7167 89.1135 32.3862M76.5 67.4997C77.9723 66.0277 79.1381 64.2785 79.9301 62.3531C80.7221 60.4277 81.1245 58.3644 81.114 56.2825C81.1035 54.2006 80.6804 52.1415 79.8692 50.2241C79.0579 48.3068 77.8745 46.5693 76.3875 45.1122"
@@ -282,7 +282,7 @@ onUnmounted(() => {
                 />
             </svg>
 
-            <div class="flex flex-col items-center gap-8 sm:gap-10 max-w-2xl">
+            <div class="flex flex-col items-center gap-8 mobile:gap-10 max-w-2xl">
                 <p class="text-h3 text-text-secondary">
                     {{
                         isFiltered

@@ -151,7 +151,7 @@ const handleSubmit = async () => {
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-md" :persistent="isSubmitting" :hideCloseButton="isSubmitting" @close="closeModal">
-        <form @submit.prevent="handleSubmit" class="flex flex-col p-6 sm:p-8 gap-6 w-full max-w-md bg-bg-default mx-auto" aria-labelledby="modal-add-facility-title">
+        <form @submit.prevent="handleSubmit" class="flex flex-col p-6 mobile:p-8 gap-6 w-full max-w-md bg-bg-default mx-auto" aria-labelledby="modal-add-facility-title">
             <h2 id="modal-add-facility-title" class="text-h4 text-text-primary pr-8">Add Facilities</h2>
 
             <div class="flex flex-col gap-4">
@@ -193,7 +193,7 @@ const handleSubmit = async () => {
                     v-if="filteredIcons.length > 0"
                     role="radiogroup"
                     aria-labelledby="icon-group-label"
-                    class="grid grid-cols-5 sm:grid-cols-7 gap-3 overflow-y-auto max-h-56 custom-scrollbar"
+                    class="grid grid-cols-5 mobile:grid-cols-7 gap-3 overflow-y-auto max-h-56 custom-scrollbar"
                     :class="{ 'opacity-60 pointer-events-none': isSubmitting }"
                 >
                     <button

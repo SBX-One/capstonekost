@@ -63,7 +63,7 @@ const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoo
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-lg" @close="handleClose">
-        <div class="flex flex-col p-6 sm:p-8 h-full">
+        <div class="flex flex-col p-6 mobile:p-8 h-full">
             <header class="flex flex-col items-center text-center gap-4 mb-8 mt-2 shrink-0">
                 <svg class="w-15 h-15 text-status-success" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -85,7 +85,7 @@ const { totalAmount, getPrimaryImage, singleBooking, displayRoomType, displayRoo
             <div v-if="!isBulk && selectedBookings.length > 0" class="flex-1 overflow-y-auto custom-scrollbar mb-8 flex flex-col gap-8 relative">
                 <section class="w-full bg-surface-default border border-border-default p-3 rounded-default flex flex-col gap-6 text-left shrink-0">
                     <div class="flex gap-3 items-center">
-                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
+                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 mobile:w-40 mobile:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
 
                         <div class="flex flex-col justify-center min-w-0 gap-1 w-full">
                             <span class="text-h4 text-text-primary truncate">{{ displayRoomType }}</span>

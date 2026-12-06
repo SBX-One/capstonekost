@@ -192,7 +192,7 @@ function handleSubmit() {
                         {{ dateSectionLabel }}
                     </legend>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 mobile:grid-cols-2 gap-4">
                         <div class="flex flex-col gap-3 w-full">
                             <label :for="`export-${startDateKey}`" class="text-body-lg text-text-primary">
                                 {{ startDateLabel }}
@@ -258,7 +258,7 @@ function handleSubmit() {
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 mobile:grid-cols-2 gap-3">
                     <BaseButton type="button" variant="secondary" size="md" block="true" :disabled="isExporting" @click="handleClose"> Cancel </BaseButton>
                     <BaseButton type="submit" variant="primary" size="md" block="true" :disabled="isExporting">
                         {{ isExporting ? submittingLabel : submitLabel }}

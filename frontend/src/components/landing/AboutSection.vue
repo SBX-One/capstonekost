@@ -1,20 +1,20 @@
 <script setup></script>
 
 <template>
-    <section aria-labelledby="about-heading" class="w-full px-6 md:px-12 bg-bg-default flex flex-col items-center gap-8 md:gap-14">
+    <section aria-labelledby="about-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 bg-bg-default flex flex-col items-center gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> About Us </span>
 
         <div class="flex flex-col items-center gap-16">
-            <div class="flex flex-col items-center text-center max-w-3xl gap-5 md:gap-6">
-                <h2 id="about-heading" class="text-h3 md:text-h2 text-text-primary tracking-tight">More Than Just a Place to Stay</h2>
-                <p class="text-body-md md:text-body-lg text-text-secondary">
+            <div class="flex flex-col items-center text-center max-w-3xl gap-5 tablet:gap-6">
+                <h2 id="about-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">More Than Just a Place to Stay</h2>
+                <p class="text-body-md tablet:text-body-lg text-text-secondary">
                     KOSANMU is a modern boarding house created to provide a comfortable, practical, and welcoming place to live. We offer different room options and essential facilities to support
                     everyday needs, making it easier for residents to find a space that feels right for them.
                 </p>
             </div>
 
-            <div class="grid grid-cols-3 items-center gap-4 md:gap-5 lg:gap-6 w-full max-w-xl md:max-w-2xl">
-                <div class="flex flex-col gap-3 md:gap-4 lg:gap-5">
+            <div class="grid grid-cols-3 items-center gap-4 tablet:gap-5 laptop-sm:gap-6 w-full max-w-xl tablet:max-w-2xl laptop:max-w-4xl">
+                <div class="flex flex-col gap-3 tablet:gap-4 laptop-sm:gap-5">
                     <div class="relative w-full aspect-square overflow-hidden rounded-xl">
                         <img
                             src="@/assets/images/landing/about/about-bedroom-corner-window.webp"
@@ -35,7 +35,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-3 md:gap-4 lg:gap-5">
+                <div class="flex flex-col gap-3 tablet:gap-4 laptop-sm:gap-5">
                     <div class="relative w-full aspect-10/11 overflow-hidden rounded-xl">
                         <img
                             src="@/assets/images/landing/about/about-bedroom-master-ac.webp"
@@ -56,7 +56,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-3 md:gap-4 lg:gap-5">
+                <div class="flex flex-col gap-3 tablet:gap-4 laptop-sm:gap-5">
                     <div class="relative w-full aspect-square overflow-hidden rounded-xl">
                         <img
                             src="@/assets/images/landing/about/about-bedroom-bright-lounge.webp"

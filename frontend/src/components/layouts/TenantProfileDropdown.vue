@@ -130,7 +130,7 @@ onUnmounted(() => {
                     <span v-else class="text-body-sm font-bold uppercase">{{ user?.name?.charAt(0) || 'T' }}</span>
                 </div>
 
-                <span class="text-h5 font-semibold text-text-primary max-w-25 truncate hidden md:block" :title="user?.name || 'Tenant'">
+                <span class="text-h5 font-semibold text-text-primary max-w-25 truncate hidden tablet:block" :title="user?.name || 'Tenant'">
                     {{ user?.name || 'Tenant' }}
                 </span>
             </div>
@@ -154,7 +154,7 @@ onUnmounted(() => {
                     id="tenant-dropdown-menu"
                     ref="dropdownRef"
                     :style="dropdownStyle"
-                    class="fixed min-w-53 w-max max-w-[calc(100vw-2rem)] sm:max-w-xs bg-white rounded-default border border-border-default p-3 flex flex-col gap-2 shadow-default z-9999 origin-top-right"
+                    class="fixed min-w-53 w-max max-w-[calc(100vw-2rem)] mobile:max-w-xs bg-white rounded-default border border-border-default p-3 flex flex-col gap-2 shadow-default z-9999 origin-top-right"
                     role="menu"
                     aria-orientation="vertical"
                 >

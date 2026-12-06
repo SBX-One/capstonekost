@@ -112,7 +112,7 @@ const handleConfirm = () => {
 
 <template>
     <AppModal :isOpen="isOpen" maxWidth="max-w-lg" :persistent="isSubmitting" :hideCloseButton="isSubmitting" @close="handleClose">
-        <div class="flex flex-col p-6 sm:p-8 h-full">
+        <div class="flex flex-col p-6 mobile:p-8 h-full">
             <header class="flex flex-col items-center text-center gap-4 mb-8 mt-2 shrink-0">
                 <div class="w-15 h-15 bg-red-50 text-action-destructive rounded-default flex items-center justify-center shrink-0" aria-hidden="true">
                     <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -154,7 +154,7 @@ const handleConfirm = () => {
                             <span class="bg-neutral-200 px-2 py-1 rounded-default text-label-badge">{{ selectedBookings.length }} Items</span>
                         </div>
                         <div class="flex items-center gap-2 w-full" aria-hidden="true">
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
+                            <div class="grid grid-cols-2 mobile:grid-cols-4 gap-2 flex-1">
                                 <img
                                     v-for="(item, index) in selectedBookings.slice(0, 4)"
                                     :key="item.booking_record?.id || index"
@@ -169,7 +169,7 @@ const handleConfirm = () => {
                     </div>
 
                     <div v-else class="flex gap-3 items-center">
-                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 sm:w-40 sm:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
+                        <img :src="getPrimaryImage(singleBooking)" class="w-24 h-24 mobile:w-40 mobile:h-25 object-cover rounded-default border border-border-default shrink-0" alt="Room thumbnail" @error="handleImageError" />
 
                         <div class="flex flex-col justify-center min-w-0 gap-1 w-full">
                             <span class="text-h4 text-text-primary truncate">{{ displayRoomType }}</span>

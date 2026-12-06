@@ -89,7 +89,7 @@ onUnmounted(() => {
             leave-from-class="opacity-100"
             leave-to-class="opacity-0"
         >
-            <div v-if="isOpen" class="fixed inset-0 z-100 flex items-center justify-center bg-neutral-900/50 backdrop-blur-[2px] p-4 sm:p-6" @click.self="handleBackdropClick">
+            <div v-if="isOpen" class="fixed inset-0 z-100 flex items-center justify-center bg-neutral-900/50 backdrop-blur-[2px] p-4 mobile:p-6" @click.self="handleBackdropClick">
                 <transition
                     appear
                     enter-active-class="transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
