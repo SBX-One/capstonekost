@@ -9,6 +9,7 @@ import {
     formatDateRange,
     formatPaymentPlan,
     formatDuration,
+    formatRoomTypeName,
 } from '@/utils/formatters';
 
 const PAYMENT_FILTER_TABS = [
@@ -225,7 +226,7 @@ export function useTenantPayment() {
             id,
             statusKey,
             isCancelled: statusKey === 'cancelled',
-            title: `${roomType.name || 'Room'} • ${roomNumber}`,
+            title: `${formatRoomTypeName(roomType.name, 'Room')} • ${roomNumber}`,
             ...ui,
             dateValue: dateValueMap[statusKey],
             paymentPlanLabel: formatPaymentPlan(rawPlan),
@@ -356,7 +357,7 @@ export function useTenantPayment() {
             formattedRemainingBalance: formatRupiah(statusKey === 'paid' ? 0 : totalLeftRaw),
             cancellationReason: cancellationReason || '-',
             cancellationDateLabel: formatDate(cancellationDateRaw),
-            roomLabel: `${roomType.name || 'Room'} ${roomNumber}`,
+            roomLabel: `${formatRoomTypeName(roomType.name, 'Room')} ${roomNumber}`,
             rentalPeriod,
             raw: item,
         };

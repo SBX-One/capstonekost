@@ -1,6 +1,7 @@
 <script setup>
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
+import { formatRoomTypeName } from '@/utils/formatters';
 
 defineProps({
     room: {
@@ -15,7 +16,7 @@ defineProps({
         <section aria-labelledby="room-title" class="flex flex-col gap-200 tablet:gap-300">
             <div class="flex items-center gap-200 mobile:gap-300 flex-wrap">
                 <h1 id="room-title" class="text-h2 tablet:text-h1 font-bold text-text-primary leading-tight wrap-break-word min-w-0">
-                    {{ room.room_type?.name || 'Standard Room' }}
+                    {{ formatRoomTypeName(room.room_type?.name) }}
                 </h1>
                 <RoomStatusBadge :status="room.status" />
             </div>

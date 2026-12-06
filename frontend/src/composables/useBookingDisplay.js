@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import { getImageUrl, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
+import { formatRupiah, formatDate, formatDuration, formatRoomTypeName } from '@/utils/formatters';
 
 export function useBookingDisplay(selectedBookings, isBulk) {
     const singleBooking = computed(() => (isBulk.value || !selectedBookings.value.length ? {} : selectedBookings.value[0]));
@@ -15,10 +15,9 @@ export function useBookingDisplay(selectedBookings, isBulk) {
         return getImageUrl(item.room?.images?.[0]?.image_path || item.booked_room?.image_paths?.[0]?.path) || ROOM_FALLBACK_IMAGE;
     };
 
-    const displayRoomType = computed(() => {
-        const type = singleBooking.value.room?.room_type?.name || singleBooking.value.booked_room?.room_type?.name || 'Room';
-        return type.toLowerCase().includes('room') ? type : `${type} Room`;
-    });
+    const displayRoomType = computed(() =>
+        formatRoomTypeName(singleBooking.value.room?.room_type?.name || singleBooking.value.booked_room?.room_type?.name, 'Room')
+    );
 
     const displayRoomName = computed(() => singleBooking.value.room?.name || singleBooking.value.booked_room?.name || '-');
     const displayFloor = computed(() => singleBooking.value.room?.floor || singleBooking.value.booked_room?.floor || '-');

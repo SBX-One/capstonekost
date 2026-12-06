@@ -6,6 +6,7 @@ import {
     formatDate,
     formatDateRange,
     formatPaymentPlan,
+    formatRoomTypeName,
 } from '@/utils/formatters';
 import {
     sanitizeRecordPaymentPayload,
@@ -58,7 +59,7 @@ function extractAdminPaymentContext(item) {
 
     const tenantName = contact.name ? String(contact.name).trim() : '-';
     const roomNumber = room.name || room.room_number || '-';
-    const roomTypeName = roomType.name ? String(roomType.name).trim() : '';
+    const roomTypeName = formatRoomTypeName(roomType.name, '');
     const roomDetailLabel = roomTypeName ? `${roomTypeName} ${roomNumber}` : roomNumber;
 
     const amountRaw = Number(payment.amount) || 0;

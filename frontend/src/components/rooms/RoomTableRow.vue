@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { formatRupiah } from '@/utils/formatters';
+import { formatRupiah, formatRoomTypeName } from '@/utils/formatters';
 import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import RoomActionButtons from '@/components/common/RoomActionButtons.vue';
@@ -33,10 +33,9 @@ const roomName = computed(() => {
 });
 
 const roomTypeName = computed(() => {
-    if (typeof props.room.room_type === 'object' && props.room.room_type !== null) {
-        return props.room.room_type.name || 'Standard Room';
-    }
-    return props.room.type_room || 'Standard Room';
+    const type = props.room.room_type;
+    const rawName = typeof type === 'object' && type !== null ? type.name : props.room.type_room;
+    return formatRoomTypeName(rawName);
 });
 
 const formattedFacilities = computed(() => {

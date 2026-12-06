@@ -30,6 +30,12 @@ export function formatRupiah(amount) {
         .replace(/\u00a0|\s+/g, '');
 }
 
+export function formatRoomTypeName(name, fallback = 'Standard Room') {
+    const trimmed = typeof name === 'string' || typeof name === 'number' ? String(name).trim() : '';
+    if (!trimmed) return fallback;
+    return /\broom\b/i.test(trimmed) ? trimmed : `${trimmed} Room`;
+}
+
 export function formatRupiahDigits(amount) {
     return formatRupiah(amount).replace(/^Rp\s?/, '').trim();
 }

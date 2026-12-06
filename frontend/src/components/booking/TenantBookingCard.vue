@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
+import { formatRupiah, formatDate, formatDuration, formatRoomTypeName } from '@/utils/formatters';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 
@@ -36,7 +36,7 @@ const handleImageError = event => {
     }
 };
 
-const roomTitle = computed(() => (roomInfo.value.room_type?.name ? roomInfo.value.room_type.name + ' Room' : 'Room'));
+const roomTitle = computed(() => formatRoomTypeName(roomInfo.value.room_type?.name, 'Room'));
 const roomSubtitle = computed(() => `Room ${roomInfo.value.name || '-'} • Floor ${roomInfo.value.floor || '-'}`);
 
 const moveIn = computed(() => formatDate(bookingInfo.value.move_in));

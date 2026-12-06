@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useAuthStore } from '@/stores/authStore';
-import { WHATSAPP_CONTACT_NUMBER, formatDate, formatRupiah } from '@/utils/formatters';
+import { WHATSAPP_CONTACT_NUMBER, formatDate, formatRoomTypeName, formatRupiah } from '@/utils/formatters';
 import { setPageMeta } from '@/utils/seo';
 
 const APP_NAME = import.meta.env.VITE_APP_NAME || 'Kost Management';
@@ -65,7 +65,7 @@ watch(
     room,
     value => {
         if (!value) return;
-        const roomType = value.room_type?.name || value.room_type || 'Room';
+        const roomType = formatRoomTypeName(value.room_type?.name ?? value.room_type, 'Room');
         const summary = value.description || value.overview || '';
         setPageMeta({
             title: `${roomType} ${value.name} — ${APP_NAME}`,

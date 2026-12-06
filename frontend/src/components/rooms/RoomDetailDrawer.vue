@@ -6,7 +6,7 @@ import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import DetailSectionCard from '@/components/common/DetailSectionCard.vue';
 import { normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
+import { formatRupiah, formatDate, formatDuration, formatRoomTypeName } from '@/utils/formatters';
 
 const props = defineProps({
     isOpen: {
@@ -69,16 +69,10 @@ const primaryImage = computed(() => {
     return normalizeImages(rawImages)[0]?.url || ROOM_FALLBACK_IMAGE;
 });
 
-const roomTypeName = computed(() => {
-    if (typeof roomData.value?.room_type === 'object' && roomData.value?.room_type !== null) {
-        return roomData.value.room_type.name || 'Standard';
-    }
-    return roomData.value?.type_room || 'Standard';
-});
-
 const roomTitle = computed(() => {
-    const baseName = roomTypeName.value.trim();
-    return baseName.toLowerCase().endsWith('room') ? baseName : `${baseName} Room`;
+    const type = roomData.value?.room_type;
+    const rawName = typeof type === 'object' && type !== null ? type.name : roomData.value?.type_room;
+    return formatRoomTypeName(rawName);
 });
 
 const roomSubtitle = computed(() => {

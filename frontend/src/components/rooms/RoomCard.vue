@@ -4,7 +4,7 @@ import { useMediaQuery } from '@vueuse/core';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah } from '@/utils/formatters';
+import { formatRupiah, formatRoomTypeName } from '@/utils/formatters';
 
 const props = defineProps({
     room: {
@@ -40,7 +40,7 @@ const handleImageError = event => {
 };
 
 const displayTitle = computed(() => {
-    return props.room.room_type?.name || props.room.name || 'Room';
+    return formatRoomTypeName(props.room.room_type?.name, props.room.name || 'Room');
 });
 
 const displayOverview = computed(() => {

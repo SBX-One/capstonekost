@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import { getImageUrl, normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah, formatDate, formatDuration, formatRupiahDigits } from '@/utils/formatters';
+import { formatRupiah, formatDate, formatDuration, formatRupiahDigits, formatRoomTypeName } from '@/utils/formatters';
 
 const props = defineProps({
     room: {
@@ -66,7 +66,7 @@ const handleImageError = () => {
         <div class="flex flex-col gap-8">
             <div class="flex flex-col mobile-sm:flex-row justify-between items-start gap-3">
                 <div class="flex flex-col gap-1 min-w-0">
-                    <h3 class="text-h4 text-text-primary wrap-break-word">{{ room.room_type?.name || 'Standard Room' }}</h3>
+                    <h3 class="text-h4 text-text-primary wrap-break-word">{{ formatRoomTypeName(room.room_type?.name) }}</h3>
                     <p class="text-body-sm text-text-secondary wrap-break-word">Room {{ room.name }} &bull; Floor {{ room.floor }}</p>
                 </div>
                 <div class="mobile-sm:text-right flex flex-col gap-1 min-w-0">

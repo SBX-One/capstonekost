@@ -6,7 +6,7 @@ import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import BookingStatusAlert from '@/components/booking/BookingStatusAlert.vue';
 import DetailSectionCard from '@/components/common/DetailSectionCard.vue';
 import { getImageUrl, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
-import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
+import { formatRupiah, formatDate, formatDuration, formatRoomTypeName } from '@/utils/formatters';
 
 const props = defineProps({
     isOpen: {
@@ -50,8 +50,7 @@ const handleImageError = event => {
 };
 
 const primaryImage = computed(() => getImageUrl(roomData.value?.images?.[0]?.image_path || roomData.value?.image_paths?.[0]?.path) || ROOM_FALLBACK_IMAGE);
-const roomType = computed(() => roomData.value?.room_type?.name || 'Room');
-const roomTitle = computed(() => `${roomType.value} Room`);
+const roomTitle = computed(() => formatRoomTypeName(roomData.value?.room_type?.name, 'Room'));
 const roomSubtitle = computed(() => `Room ${roomData.value?.name || '-'} • Floor ${roomData.value?.floor || '-'}`);
 const facilities = computed(() => roomData.value?.facilities || []);
 
