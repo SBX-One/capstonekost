@@ -1,6 +1,7 @@
 <script setup>
 import { ref, reactive, watch, nextTick, onMounted, computed } from 'vue';
-import { useRouter, onBeforeRouteLeave } from 'vue-router';
+import { useRouter } from 'vue-router';
+import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard';
 import isEqual from 'lodash/isEqual';
 
 import { useRoom } from '@/composables/useRoom';
@@ -101,14 +102,7 @@ watch(
     { deep: true }
 );
 
-onBeforeRouteLeave((to, from, next) => {
-    if (isFormDirty.value) {
-        const answer = window.confirm('You have unsaved changes. Are you sure you want to leave this page?');
-        next(answer ? undefined : false);
-    } else {
-        next();
-    }
-});
+useUnsavedChangesGuard(isFormDirty, { isSubmitting: isMutating });
 
 watch(
     () => form.images,

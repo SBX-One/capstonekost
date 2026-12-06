@@ -2,7 +2,8 @@
 import PageHeader from '@/components/common/PageHeader.vue';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
-import { useRouter, onBeforeRouteLeave } from 'vue-router';
+import { useRouter } from 'vue-router';
+import { useUnsavedChangesGuard } from '@/composables/useUnsavedChangesGuard';
 import { useTenantComplaint } from '@/composables/useTenantComplaint';
 import { useTenantComplaintValidation } from '@/composables/useTenantComplaintValidation';
 import { sanitizeCreateIssuePayload } from '@/utils/sanitizers';
@@ -70,19 +71,7 @@ watch(
     { deep: true }
 );
 
-onBeforeRouteLeave((to, from, next) => {
-    if (isMutating.value) {
-        next(false);
-        return;
-    }
-
-    if (isFormDirty.value) {
-        const answer = window.confirm('You have unsaved changes. Are you sure you want to leave this page?');
-        next(answer ? undefined : false);
-    } else {
-        next();
-    }
-});
+useUnsavedChangesGuard(isFormDirty, { blockWhile: isMutating });
 
 const handleLocationChange = optionKey => {
     setFieldError('location_name', '');
