@@ -19,7 +19,7 @@ const itemRefs = ref([]);
 const isAnimated = ref(false);
 
 const indicatorStyle = ref({
-    transform: 'translateX(0px)',
+    transform: 'translate3d(0px, 0, 0)',
     width: '0px',
     opacity: 0,
 });
@@ -28,20 +28,30 @@ const getVal = opt => (typeof opt === 'object' && opt !== null ? opt.value : opt
 const getLabel = opt => (typeof opt === 'object' && opt !== null ? opt.label : opt);
 const findCurrentIndex = () => props.options.findIndex(opt => getVal(opt) === modelValue.value);
 
-const updateIndicator = () => {
-    const idx = findCurrentIndex();
-    const targetEl = itemRefs.value[idx];
+let metrics = [];
 
-    if (!targetEl || idx === -1) {
-        indicatorStyle.value.opacity = 0;
+const measure = () => {
+    metrics = itemRefs.value.map(el => (el ? { left: el.offsetLeft, width: el.offsetWidth } : null));
+};
+
+const applyIndicator = () => {
+    const target = metrics[findCurrentIndex()];
+
+    if (!target) {
+        indicatorStyle.value = { ...indicatorStyle.value, opacity: 0 };
         return;
     }
 
     indicatorStyle.value = {
-        transform: `translateX(${targetEl.offsetLeft}px)`,
-        width: `${targetEl.offsetWidth}px`,
+        transform: `translate3d(${target.left}px, 0, 0)`,
+        width: `${target.width}px`,
         opacity: 1,
     };
+};
+
+const updateIndicator = () => {
+    measure();
+    applyIndicator();
 };
 
 const selectOption = opt => {
@@ -89,8 +99,9 @@ onMounted(() => {
         }
 
         if (containerRef.value && typeof ResizeObserver !== 'undefined') {
-            resizeObserver = new ResizeObserver(updateIndicator);
+            resizeObserver = new ResizeObserver(() => requestAnimationFrame(updateIndicator));
             resizeObserver.observe(containerRef.value);
+            itemRefs.value.forEach(el => el && resizeObserver.observe(el));
         }
     });
 });
@@ -99,7 +110,7 @@ onBeforeUnmount(() => {
     resizeObserver?.disconnect();
 });
 
-watch(modelValue, () => nextTick(updateIndicator));
+watch(modelValue, applyIndicator);
 watch(
     () => props.options,
     () => nextTick(updateIndicator),
@@ -112,7 +123,7 @@ watch(
         <div ref="containerRef" role="radiogroup" :aria-label="ariaLabel" class="relative inline-flex items-center p-1 bg-neutral-100 rounded-full select-none whitespace-nowrap" @keydown="onKeyDown">
             <div
                 class="absolute top-1 bottom-1 left-0 rounded-full bg-neutral-900 pointer-events-none shadow-default will-change-transform"
-                :class="isAnimated ? 'transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]' : 'transition-none'"
+                :class="isAnimated ? 'transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]' : 'transition-none'"
                 :style="indicatorStyle"
                 aria-hidden="true"
             />

@@ -79,7 +79,7 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
+        class="group relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
@@ -94,7 +94,7 @@ const handleCardClick = () => {
         />
 
         <div
-            class="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-md tablet:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-all duration-500"
+            class="absolute inset-x-0 bottom-0 h-[55%] backdrop-blur-md tablet:backdrop-blur-lg [-webkit-mask-image:linear-gradient(to_top,black_45%,transparent_100%)] mask-[linear-gradient(to_top,black_45%,transparent_100%)] pointer-events-none transition-opacity duration-500"
             aria-hidden="true"
         />
 

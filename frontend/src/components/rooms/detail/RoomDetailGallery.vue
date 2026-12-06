@@ -64,7 +64,7 @@ const handleImageError = event => {
 
     <div v-else class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-4 laptop-sm:gap-8 w-full" aria-roledescription="carousel">
         <div
-            class="relative w-full aspect-4/3 laptop-sm:aspect-auto laptop-sm:h-125 laptop:h-150 desktop:h-173 rounded-lg overflow-hidden group bg-neutral-100 transition-all"
+            class="relative w-full aspect-4/3 laptop-sm:aspect-auto laptop-sm:h-125 laptop:h-150 desktop:h-173 rounded-lg overflow-hidden group bg-neutral-100"
             :class="sortedImages.length === 1 ? 'laptop-sm:col-span-12' : 'laptop-sm:col-span-9'"
         >
             <img :src="sortedImages[activeIndex]" @error="handleImageError" alt="Room detail view" class="w-full h-full object-cover transition-opacity duration-300" />
@@ -73,7 +73,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="prevImage"
                 aria-label="Previous image"
-                class="absolute left-3 laptop-sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute left-3 laptop-sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-opacity cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -87,7 +87,7 @@ const handleImageError = event => {
                 v-if="sortedImages.length > 1"
                 @click="nextImage"
                 aria-label="Next image"
-                class="absolute right-3 laptop-sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-all cursor-pointer"
+                class="absolute right-3 laptop-sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 laptop-sm:w-14.5 laptop-sm:h-14.5 shrink-0 bg-neutral-900/60 hover:bg-neutral-900/90 focus:outline-none text-white rounded-full flex items-center justify-center backdrop-blur-sm laptop-sm:opacity-0 laptop-sm:group-hover:opacity-100 transition-opacity cursor-pointer"
             >
                 <svg class="w-6 h-6" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path

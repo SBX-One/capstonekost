@@ -96,7 +96,7 @@ const featuredTestimonial = ref({
                     <article
                         v-for="testi in testimonials"
                         :key="testi.id"
-                        class="bg-neutral-100 rounded-xl p-400 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 h-full"
+                        class="bg-neutral-100 rounded-xl p-400 flex flex-col gap-6 transition-transform duration-300 hover:-translate-y-1 h-full"
                     >
                         <div class="text-action-disabled select-none pointer-events-none">
                             <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
