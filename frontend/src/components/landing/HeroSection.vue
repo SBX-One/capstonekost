@@ -5,14 +5,11 @@ defineEmits(['browse']);
 <template>
     <section aria-labelledby="hero-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra pt-400 mobile:pt-500 tablet:pt-600 laptop-sm:pt-700 laptop:pt-800 desktop-lg:pt-900 pb-500 tablet:pb-700 laptop-sm:pb-800 laptop:pb-1000 desktop-lg:pb-1100 bg-bg-default flex flex-col gap-500 tablet:gap-700">
         <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end">
-            <h1 id="hero-heading" class="text-h2 tablet:text-h1 text-text-primary leading-tight tracking-tight max-w-2xl">
-                Comfort Starts with the<br class="hidden tablet:block" />
-                Right Room
-            </h1>
+            <h1 id="hero-heading" class="text-h2 tablet:text-h1 text-text-primary leading-tight tracking-tight text-balance max-w-2xl">Comfort Starts with the Right Room</h1>
 
             <div class="flex flex-col items-start laptop-sm:items-end">
                 <div class="flex flex-col laptop-sm:justify-end gap-5">
-                    <p class="text-h5 tablet:text-h4 text-text-secondary max-w-md">Find a comfortable room that fits your needs and makes everyday living feel easier.</p>
+                    <p class="text-body-lg tablet:text-h5 laptop-sm:text-h4 text-text-secondary text-pretty max-w-md">Find a comfortable room that fits your needs and makes everyday living feel easier.</p>
                     <button
                         @click="$emit('browse')"
                         class="group flex items-center gap-3 text-h5 text-text-primary hover:text-action-primary-hover focus:outline-none rounded transition-colors cursor-pointer"
@@ -30,7 +27,7 @@ defineEmits(['browse']);
             </div>
         </div>
 
-        <div class="w-full h-75 mobile:h-90 tablet:h-100 laptop-sm:h-125 desktop:h-150 relative overflow-hidden rounded-xl">
+        <div class="w-full h-75 mobile:h-90 tablet:h-104 laptop-sm:h-125 desktop:h-150 desktop-lg:h-160 relative overflow-hidden rounded-xl">
             <img
                 src="@/assets/images/landing/hero-building.webp"
                 alt="Kosanmu modern building facade under a clear blue sky"

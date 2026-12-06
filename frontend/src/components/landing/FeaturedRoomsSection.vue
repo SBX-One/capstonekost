@@ -23,9 +23,9 @@ onBeforeUnmount(() => {
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Our Rooms </span>
         <div class="flex flex-col gap-500 tablet:gap-800">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">
-                <h2 id="featured-rooms-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">Choose Your Perfect Space</h2>
+                <h2 id="featured-rooms-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight leading-snug text-balance">Choose Your Perfect Space</h2>
                 <div class="flex flex-col items-start laptop-sm:items-end">
-                    <p class="text-body-md tablet:text-body-lg max-w-md text-text-secondary text-left laptop-sm:text-right">
+                    <p class="text-body-md tablet:text-body-lg max-w-md text-text-secondary text-left text-pretty laptop-sm:text-right">
                         Explore our available rooms and choose the space that matches your needs, comfort, and everyday lifestyle.
                     </p>
                 </div>

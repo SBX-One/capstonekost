@@ -50,7 +50,7 @@ const featuredTestimonial = ref({
     <section aria-labelledby="testimonial-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col items-center gap-500 tablet:gap-800">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Testimonials </span>
         <div class="flex flex-col gap-500 tablet:gap-800 w-full">
-            <h2 id="testimonial-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight">What Our Tenant Says</h2>
+            <h2 id="testimonial-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight leading-snug text-balance">What Our Tenant Says</h2>
             <div class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-400 tablet:gap-500 w-full items-stretch">
                 <article class="laptop-sm:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 laptop-sm:aspect-auto laptop-sm:h-full min-h-125 flex flex-col isolation-auto">
                     <img
@@ -65,12 +65,12 @@ const featuredTestimonial = ref({
 
                     <div class="relative z-30 p-5 tablet:p-6 mt-auto flex flex-col gap-4 text-text-inverse w-full justify-end h-full">
                         <div class="relative w-full flex items-end justify-between gap-4">
-                            <blockquote class="text-body-md tablet:text-body-lg font-medium leading-relaxed max-w-[75%] drop-shadow-default">
+                            <blockquote class="text-body-md tablet:text-body-lg font-medium leading-relaxed min-w-0 flex-1 text-pretty drop-shadow-default">
                                 {{ featuredTestimonial.quote }}
                             </blockquote>
 
                             <div class="text-white/20 select-none pointer-events-none shrink-0">
-                                <svg class="w-15 h-15" viewBox="0 0 60 60" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <svg class="w-8 h-8 tablet:w-15 tablet:h-15" viewBox="0 0 60 60" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M14.9752 34.8246C16.0252 34.8246 17.0502 34.6496 18.0252 34.3996C17.8002 35.1496 17.6002 35.9246 17.2252 36.5996C16.9502 37.3746 16.5002 38.0496 16.0502 38.6996C15.6752 39.4246 15.0252 39.9246 14.5502 40.5496C14.0502 41.1496 13.3752 41.5496 12.8252 42.0496C12.3002 42.5746 11.6002 42.8496 11.0502 43.1996C10.4752 43.5246 9.9752 43.8996 9.4252 44.0746C8.9002 44.2996 8.4502 44.4746 8.0752 44.6246C7.3252 44.9246 6.9002 45.1246 6.9002 45.1246L8.1002 49.9746C8.1002 49.9746 8.6502 49.8496 9.60019 49.6246C10.0752 49.4996 10.6502 49.3746 11.3252 49.1996C12.0002 49.0746 12.7252 48.7246 13.5252 48.4246C14.3252 48.0746 15.2502 47.8246 16.1002 47.2496C16.9502 46.6996 17.9502 46.2496 18.8252 45.5246C19.6752 44.7746 20.7002 44.1246 21.4502 43.1746C22.2752 42.2746 23.1002 41.3496 23.7252 40.2746C24.4502 39.2496 24.9502 38.1246 25.4752 37.0246C25.9502 35.9246 26.3252 34.7746 26.6502 33.6746C27.2502 31.4746 27.5002 29.3746 27.6002 27.5746C27.6752 25.7746 27.6252 24.2746 27.5252 23.1996C27.4752 22.6996 27.4252 22.1996 27.3752 21.8496L27.3002 21.4246C26.8002 15.0246 21.5252 9.97461 14.9752 9.97461C8.1252 9.97461 2.5752 15.5246 2.5752 22.3746C2.5752 29.2246 8.1252 34.7746 14.9752 34.7746V34.8246ZM44.9002 34.8246C45.9502 34.8246 46.9752 34.6496 47.9502 34.3996C47.7252 35.1496 47.5252 35.9246 47.1502 36.5996C46.8752 37.3746 46.4252 38.0496 45.9752 38.6996C45.6002 39.4246 44.9502 39.9246 44.4752 40.5496C43.9752 41.1496 43.3002 41.5496 42.7502 42.0496C42.2252 42.5746 41.5252 42.8496 40.9752 43.1996C40.4002 43.5246 39.9002 43.8996 39.3502 44.0746C38.8252 44.2996 38.3752 44.4746 38.0002 44.6246C37.2502 44.9246 36.8252 45.1246 36.8252 45.1246L38.0252 49.9746C38.0252 49.9746 38.5752 49.8496 39.5252 49.6246C40.0002 49.4996 40.5752 49.3746 41.2502 49.1996C41.9252 49.0746 42.6502 48.7246 43.4502 48.4246C44.2502 48.0746 45.1752 47.8246 46.0252 47.2496C46.8752 46.6996 47.8752 46.2496 48.7502 45.5246C49.6002 44.7746 50.6252 44.1246 51.3752 43.1746C52.2002 42.2746 53.0252 41.3496 53.6502 40.2746C54.3752 39.2496 54.8752 38.1246 55.4002 37.0246C55.8752 35.9246 56.2502 34.7746 56.5752 33.6746C57.1752 31.4746 57.4252 29.3746 57.5252 27.5746C57.6002 25.7746 57.5502 24.2746 57.4502 23.1996C57.4002 22.6996 57.3502 22.1996 57.3002 21.8496L57.2252 21.4246C56.7252 15.0246 51.4502 9.97461 44.9002 9.97461C38.0502 9.97461 32.5002 15.5246 32.5002 22.3746C32.5002 29.2246 38.0502 34.7746 44.9002 34.7746V34.8246Z"
                                         fill="currentColor"
@@ -86,11 +86,11 @@ const featuredTestimonial = ref({
                     </div>
                 </article>
 
-                <div class="laptop-sm:col-span-2 grid grid-cols-1 mobile:grid-cols-2 gap-400 tablet:gap-500 h-full">
+                <div class="laptop-sm:col-span-2 grid grid-cols-1 tablet:grid-cols-2 gap-400 tablet:gap-500 h-full">
                     <article
                         v-for="testi in testimonials"
                         :key="testi.id"
-                        class="bg-neutral-100 rounded-xl py-6 tablet:py-8 px-6 tablet:px-10 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 h-full"
+                        class="bg-neutral-100 rounded-xl p-400 flex flex-col gap-6 transition-all duration-300 hover:-translate-y-1 h-full"
                     >
                         <div class="text-action-disabled select-none pointer-events-none">
                             <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +101,7 @@ const featuredTestimonial = ref({
                             </svg>
                         </div>
 
-                        <blockquote class="text-h5 tablet:text-h4 text-text-primary leading-relaxed grow">
+                        <blockquote class="text-body-lg font-semibold laptop-sm:text-h5 desktop:text-h4 text-text-primary text-left text-pretty leading-relaxed grow">
                             {{ testi.quote }}
                         </blockquote>
 

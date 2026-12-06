@@ -6,6 +6,10 @@ defineProps({
         type: Array,
         required: true,
     },
+    allowAdd: {
+        type: Boolean,
+        default: true,
+    },
 });
 
 const modelValue = defineModel({
@@ -46,6 +50,7 @@ const toggleFacility = id => {
             </button>
 
             <button
+                v-if="allowAdd"
                 type="button"
                 @click="emit('add-new')"
                 class="px-3 py-2 mobile-sm:px-4 min-h-10 rounded-full border border-dashed border-border-default bg-surface-default text-label-btn-md text-text-secondary hover:text-action-primary hover:border-action-primary hover:bg-neutral-50 transition-colors duration-200 flex items-center gap-2 cursor-pointer focus:outline-none"

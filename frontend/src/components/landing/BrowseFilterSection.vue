@@ -72,7 +72,7 @@ const priceRangeModel = computed({
             <div class="flex flex-col laptop-sm:flex-row items-start laptop-sm:items-end justify-between gap-6 w-full">
                 <div role="group" aria-labelledby="fasilitas-label" class="flex flex-col gap-4 flex-1 overflow-hidden">
                     <span id="fasilitas-label" class="text-h5 text-text-primary">Fasilitas</span>
-                    <FacilityChipGroup :options="facilityOptions" v-model="facilitiesFilter" />
+                    <FacilityChipGroup :options="facilityOptions" :allow-add="false" v-model="facilitiesFilter" />
                 </div>
 
                 <div class="flex flex-col-reverse mobile-sm:flex-row mobile-sm:items-center gap-2 mobile-sm:gap-3 shrink-0 w-full laptop-sm:w-auto mobile-sm:justify-end mt-4 laptop-sm:mt-0">

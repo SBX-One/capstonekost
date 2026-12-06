@@ -9,12 +9,9 @@ defineEmits(['browse']);
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Join KOSANMU </span>
         <div class="flex flex-col gap-500 tablet:gap-800">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">
-                <h2 id="cta-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">
-                    Ready to make KOSANMU your <br class="hidden tablet:block" />
-                    next home?
-                </h2>
+                <h2 id="cta-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight leading-snug text-balance">Ready to make KOSANMU your next home?</h2>
                 <div class="flex flex-col items-start laptop-sm:items-end">
-                    <p class="text-body-md tablet:text-body-lg max-w-sm text-text-secondary text-left laptop-sm:text-right">Join KOSANMU and discover a comfortable space that feels right for you.</p>
+                    <p class="text-body-md tablet:text-body-lg max-w-sm text-text-secondary text-left text-pretty laptop-sm:text-right">Join KOSANMU and discover a comfortable space that feels right for you.</p>
                 </div>
             </div>
 

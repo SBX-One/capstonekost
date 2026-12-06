@@ -206,8 +206,8 @@ onUnmounted(() => {
 
         <ErrorBanner v-if="error && !isDetailModalOpen" :message="error" retryable @retry="loadPayments()" />
 
-        <div v-if="isFetching && formattedPayments.length === 0" class="flex flex-col gap-6 mb-8 animate-pulse" aria-busy="true" aria-label="Loading payment overview">
-            <div v-for="i in 3" :key="'payment-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-6 flex flex-col gap-4">
+        <div v-if="isFetching && formattedPayments.length === 0" class="flex flex-col gap-300 mobile-sm:gap-400 mb-500 animate-pulse" aria-busy="true" aria-label="Loading payment overview">
+            <div v-for="i in 3" :key="'payment-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col gap-400">
                 <div class="flex items-start justify-between gap-4">
                     <div class="h-8 w-44 bg-neutral-200 rounded-default"></div>
                     <div class="h-6 w-20 bg-neutral-200 rounded-full shrink-0"></div>
@@ -260,7 +260,7 @@ onUnmounted(() => {
         </div>
 
         <template v-else-if="formattedPayments.length > 0">
-            <section aria-label="Payment records list" class="flex flex-col gap-6 mb-8 transition-opacity duration-150" :class="isFetching ? 'opacity-60 pointer-events-none' : 'opacity-100'">
+            <section aria-label="Payment records list" class="flex flex-col gap-300 mobile-sm:gap-400 mb-500 transition-opacity duration-150" :class="isFetching ? 'opacity-60 pointer-events-none' : 'opacity-100'">
                 <PaymentOverviewCard v-for="item in formattedPayments" :key="item.id" :payment="item" @view-detail="handleViewDetail" />
             </section>
 
