@@ -1,8 +1,0 @@
-{
-    "/api/admin/rooms": "/rooms",
-    "/api/admin/rooms/:id": "/rooms/:id",
-    "/api/tenant/rooms": "/rooms",
-    "/api/tenant/rooms/:id": "/rooms/:id",
-    "/tenant/rooms": "/rooms",
-    "/tenant/rooms/:id": "/rooms/:id"
-}

@@ -72,10 +72,18 @@ export default defineConfig(({ command, mode }) => {
             },
         },
         server: {
-            watch: {
-                ignored: ['**/db.json', '**/routes.json']
-            },
             allowedHosts: true
+        },
+        preview: {
+            host: true,
+            port: 4173,
+            allowedHosts: true,
+            headers: {
+                'X-Content-Type-Options': 'nosniff',
+                'X-Frame-Options': 'SAMEORIGIN',
+                'Referrer-Policy': 'strict-origin-when-cross-origin',
+                'Cross-Origin-Opener-Policy': 'same-origin',
+            },
         }
     }
 })

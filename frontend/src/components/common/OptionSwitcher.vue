@@ -86,27 +86,37 @@ const onKeyDown = e => {
 };
 
 let resizeObserver = null;
+let isUnmounted = false;
+let rafId = 0;
 
 onMounted(() => {
     nextTick(() => {
-        updateIndicator();
-        requestAnimationFrame(() => {
-            isAnimated.value = true;
+        rafId = requestAnimationFrame(() => {
+            if (isUnmounted) return;
+            updateIndicator();
+
+            rafId = requestAnimationFrame(() => {
+                isAnimated.value = true;
+            });
+
+            if (document.fonts?.ready) {
+                document.fonts.ready.then(() => {
+                    if (!isUnmounted) updateIndicator();
+                });
+            }
+
+            if (containerRef.value && typeof ResizeObserver !== 'undefined') {
+                resizeObserver = new ResizeObserver(() => requestAnimationFrame(updateIndicator));
+                resizeObserver.observe(containerRef.value);
+                itemRefs.value.forEach(el => el && resizeObserver.observe(el));
+            }
         });
-
-        if (document.fonts?.ready) {
-            document.fonts.ready.then(updateIndicator);
-        }
-
-        if (containerRef.value && typeof ResizeObserver !== 'undefined') {
-            resizeObserver = new ResizeObserver(() => requestAnimationFrame(updateIndicator));
-            resizeObserver.observe(containerRef.value);
-            itemRefs.value.forEach(el => el && resizeObserver.observe(el));
-        }
     });
 });
 
 onBeforeUnmount(() => {
+    isUnmounted = true;
+    cancelAnimationFrame(rafId);
     resizeObserver?.disconnect();
 });
 
