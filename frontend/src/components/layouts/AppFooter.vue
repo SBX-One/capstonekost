@@ -15,8 +15,8 @@ const currentYear = computed(() => new Date().getFullYear());
 </script>
 
 <template>
-    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 px-300 mobile:px-400 tablet:px-600 laptop:px-800 py-500 tablet:py-600 flex flex-col gap-8 overflow-hidden">
-        <div class="w-full mx-auto desktop:max-w-wide desktop-lg:max-w-ultra flex flex-col gap-6">
+    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 py-500 tablet:py-600 laptop:py-700 flex flex-col gap-500 overflow-hidden">
+        <div class="w-full mx-auto px-300 mobile:px-400 tablet:px-600 laptop:px-800 desktop:max-w-wide desktop-lg:max-w-ultra flex flex-col gap-400">
             <div class="grid grid-cols-1 mobile-sm:grid-cols-2 laptop-sm:grid-cols-3 items-start gap-x-400 gap-y-500 tablet:gap-x-600 w-full pb-8">
                 <nav aria-label="Footer Navigation">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h3>
@@ -116,7 +116,7 @@ const currentYear = computed(() => new Date().getFullYear());
             </div>
         </div>
 
-        <div class="w-full mx-auto desktop:max-w-wide desktop-lg:max-w-ultra flex justify-center items-end select-none pointer-events-none mt-auto">
+        <div class="w-full mx-auto px-300 mobile:px-400 tablet:px-600 laptop:px-800 desktop:max-w-wide desktop-lg:max-w-ultra flex justify-center items-end select-none pointer-events-none mt-auto">
             <img src="@/assets/images/branding/logo-kosanmu-footer.svg" alt="Kosanmu" loading="lazy" class="w-full h-auto block" />
         </div>
     </footer>

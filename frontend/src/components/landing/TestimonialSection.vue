@@ -47,11 +47,11 @@ const featuredTestimonial = ref({
 </script>
 
 <template>
-    <section aria-labelledby="testimonial-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-600 tablet:py-900 laptop:py-1200 bg-bg-default flex flex-col items-center gap-8 tablet:gap-14">
+    <section aria-labelledby="testimonial-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col items-center gap-500 tablet:gap-800">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Testimonials </span>
-        <div class="flex flex-col gap-8 tablet:gap-14 w-full">
+        <div class="flex flex-col gap-500 tablet:gap-800 w-full">
             <h2 id="testimonial-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight">What Our Tenant Says</h2>
-            <div class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 tablet:gap-8 w-full items-stretch">
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-400 tablet:gap-500 w-full items-stretch">
                 <article class="laptop-sm:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 laptop-sm:aspect-auto laptop-sm:h-full min-h-125 flex flex-col isolation-auto">
                     <img
                         :src="featuredTestimonial.image"
@@ -86,7 +86,7 @@ const featuredTestimonial = ref({
                     </div>
                 </article>
 
-                <div class="laptop-sm:col-span-2 grid grid-cols-1 mobile:grid-cols-2 gap-6 tablet:gap-8 h-full">
+                <div class="laptop-sm:col-span-2 grid grid-cols-1 mobile:grid-cols-2 gap-400 tablet:gap-500 h-full">
                     <article
                         v-for="testi in testimonials"
                         :key="testi.id"

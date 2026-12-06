@@ -1,10 +1,10 @@
 <script setup></script>
 
 <template>
-    <section aria-labelledby="about-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra bg-bg-default flex flex-col items-center gap-500 tablet:gap-700">
+    <section aria-labelledby="about-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col items-center gap-500 tablet:gap-700">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> About Us </span>
 
-        <div class="flex flex-col items-center gap-16">
+        <div class="flex flex-col items-center gap-500 tablet:gap-900">
             <div class="flex flex-col items-center text-center max-w-3xl gap-5 tablet:gap-6">
                 <h2 id="about-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">More Than Just a Place to Stay</h2>
                 <p class="text-body-md tablet:text-body-lg text-text-secondary">

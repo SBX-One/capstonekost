@@ -58,8 +58,9 @@ const clearSearch = () => {
 </script>
 
 <template>
-    <div class="sticky top-0 z-50 bg-bg-default px-300 mobile:px-400 tablet:px-600 laptop:px-800 pt-200 tablet:pt-300 pb-100">
-    <header class="bg-neutral-100 rounded-xl w-full desktop:max-w-wide desktop-lg:max-w-ultra mx-auto">
+    <div class="sticky top-0 z-50 bg-bg-default pt-200 tablet:pt-300 pb-100">
+    <div class="w-full mx-auto px-300 mobile:px-400 tablet:px-600 laptop:px-800 desktop:max-w-wide desktop-lg:max-w-ultra">
+    <header class="bg-neutral-100 rounded-xl w-full">
         <nav aria-label="Main Navigation" class="py-2 px-3 mobile-sm:px-4 tablet:px-8 flex items-center justify-between gap-2">
             <div class="flex items-center shrink-0">
                 <router-link to="/" aria-label="Go to Kosanmu Homepage">
@@ -118,5 +119,6 @@ const clearSearch = () => {
             </div>
         </nav>
     </header>
+    </div>
     </div>
 </template>

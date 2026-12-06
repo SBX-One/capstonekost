@@ -5,9 +5,9 @@ defineEmits(['browse']);
 </script>
 
 <template>
-    <section aria-labelledby="cta-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra pb-600 tablet:pb-900 laptop:pb-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
+    <section aria-labelledby="cta-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col gap-500 tablet:gap-800">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Join KOSANMU </span>
-        <div class="flex flex-col gap-8 tablet:gap-14">
+        <div class="flex flex-col gap-500 tablet:gap-800">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">
                 <h2 id="cta-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight">
                     Ready to make KOSANMU your <br class="hidden tablet:block" />
