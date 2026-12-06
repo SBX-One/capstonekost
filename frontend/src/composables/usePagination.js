@@ -1,5 +1,6 @@
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { scrollToTop, ensureScrolledToTop } from '@/utils/scroll';
 
 export function usePagination(defaultPerPage = 10, onPageChangeCallback) {
     const route = useRoute();
@@ -16,13 +17,26 @@ export function usePagination(defaultPerPage = 10, onPageChangeCallback) {
         return Number.isFinite(safePerPage) && safePerPage > 0 ? safePerPage : 1;
     });
 
+    async function handlePageChange(newPage) {
+        if (!onPageChangeCallback) return;
+
+        scrollToTop();
+
+        try {
+            await onPageChangeCallback(newPage);
+        } finally {
+            await nextTick();
+            ensureScrolledToTop();
+        }
+    }
+
     watch(
         () => route.query.page,
         newPageVal => {
             const parsed = parsePage(newPageVal);
             if (page.value === parsed) return;
             page.value = parsed;
-            if (onPageChangeCallback) onPageChangeCallback(parsed);
+            handlePageChange(parsed).catch(() => {});
         }
     );
 
@@ -42,7 +56,7 @@ export function usePagination(defaultPerPage = 10, onPageChangeCallback) {
 
         router.replace({ query: nextQuery }).catch(() => {});
 
-        if (onPageChangeCallback) onPageChangeCallback(targetPage);
+        handlePageChange(targetPage).catch(() => {});
     }
 
     function resetPage() {

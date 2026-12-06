@@ -15,17 +15,6 @@ import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useRoomFilter } from '@/composables/useRoomFilter';
 import { usePagination } from '@/composables/usePagination';
 
-function scrollAfterPagination() {
-    const scrollContainer = document.querySelector('main') || document.querySelector('.overflow-y-auto') || document.documentElement;
-    const filterElement = document.getElementById('browse-filter-section');
-
-    if (filterElement) {
-        filterElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-}
-
 const { rooms, isFetching, totalCount, error, fetchTenantRooms, navigateToDetail } = useTenantRoom();
 
 useAosRefresh(rooms);
@@ -34,10 +23,6 @@ const ITEMS_PER_PAGE = 9;
 
 const { currentPage, perPage, resetPage } = usePagination(ITEMS_PER_PAGE, async newPage => {
     await fetchData(newPage);
-
-    setTimeout(() => {
-        scrollAfterPagination();
-    }, 50);
 });
 
 const totalPages = computed(() => {

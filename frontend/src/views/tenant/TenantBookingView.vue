@@ -17,24 +17,13 @@ import ActionBookingModal from '@/components/booking/ActionBookingModal.vue';
 import BookingSuccessModal from '@/components/booking/BookingSuccessModal.vue';
 import BookingDetailDrawer from '@/components/booking/BookingDetailDrawer.vue';
 
-function scrollToTop() {
-    const scrollContainer = document.querySelector('main') || document.querySelector('.overflow-y-auto') || document.documentElement;
-    scrollContainer.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-    });
-}
-
 const route = useRoute();
 const router = useRouter();
 
 const { recentBooking, historyBookings, isFetching, isMutating, error, totalCount, fetchBookings, fetchBookingDetails, cancelBooking, clearError, navigateToRoomDetail } = useTenantBooking();
 
 const { currentPage, perPage, resetPage } = usePagination(5, newPage => {
-    loadBookings(newPage);
-    setTimeout(() => {
-        scrollToTop();
-    }, 50);
+    return loadBookings(newPage);
 });
 
 const { fetchRoomMeta } = useRoomMeta();

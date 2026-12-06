@@ -31,7 +31,6 @@ function parseFilterQuery(queryVal) {
 const activeFilter = ref(parseFilterQuery(route.query.filter));
 const tabButtonRefs = ref([]);
 let latestRequestId = 0;
-let scrollTimeoutId = null;
 
 const isDetailModalOpen = ref(false);
 const selectedPaymentId = ref(null);
@@ -41,23 +40,8 @@ const selectedPaymentDetail = computed(() => {
     return getPaymentDetailById(selectedPaymentId.value);
 });
 
-function scrollToTop() {
-    const scrollContainer = document.querySelector('main') || document.querySelector('.overflow-y-auto') || document.documentElement;
-
-    if (scrollContainer && typeof scrollContainer.scrollTo === 'function') {
-        scrollContainer.scrollTo({
-            top: 0,
-            behavior: 'smooth',
-        });
-    }
-}
-
 const { currentPage, perPage, setPage, resetPage } = usePagination(9, newPage => {
-    loadPayments(newPage);
-    if (scrollTimeoutId) clearTimeout(scrollTimeoutId);
-    scrollTimeoutId = setTimeout(() => {
-        scrollToTop();
-    }, 50);
+    return loadPayments(newPage);
 });
 
 const safeTotalCount = computed(() => {
@@ -173,9 +157,6 @@ onMounted(() => {
 
 onUnmounted(() => {
     latestRequestId++;
-    if (scrollTimeoutId) {
-        clearTimeout(scrollTimeoutId);
-    }
 });
 
 </script>

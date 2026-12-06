@@ -23,15 +23,6 @@ const ROOM_EXPORT_STATUS_FILTER_OPTIONS = Object.freeze([
     ...ROOM_EXPORT_STATUS_OPTIONS,
 ]);
 
-function scrollToTop() {
-    const scrollContainer = document.querySelector('main') || document.querySelector('.overflow-y-auto') || document.documentElement;
-
-    scrollContainer.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-    });
-}
-
 const router = useRouter();
 
 const {
@@ -55,10 +46,7 @@ const {
 const { roomTypes, floors, isMetaFetching, fetchRoomMeta } = useRoomMeta();
 
 const { currentPage, perPage, setPage, resetPage } = usePagination(10, newPage => {
-    loadRooms(newPage);
-    setTimeout(() => {
-        scrollToTop();
-    }, 50);
+    return loadRooms(newPage);
 });
 
 const { search, roomType, floor, minPrice, maxPrice, status, resetFilters, getCleanParams } = useRoomFilter(() => {

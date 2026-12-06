@@ -23,14 +23,6 @@ const BOOKING_EXPORT_STATUS_FILTER_OPTIONS = Object.freeze([
     ...BOOKING_EXPORT_STATUS_OPTIONS,
 ]);
 
-function scrollToTop() {
-    const scrollContainer = document.querySelector('main') || document.querySelector('.overflow-y-auto') || document.documentElement;
-    scrollContainer.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-    });
-}
-
 const {
     bookings,
     isFetching,
@@ -52,10 +44,7 @@ const { rooms, isFetching: isFetchingRooms, fetchRooms } = useRoom();
 const { bookingStatuses, fetchRoomMeta } = useRoomMeta();
 
 const { currentPage, perPage, resetPage } = usePagination(10, newPage => {
-    loadBookings(newPage);
-    setTimeout(() => {
-        scrollToTop();
-    }, 50);
+    return loadBookings(newPage);
 });
 
 const { search, status, getCleanParams } = useBookingFilter(() => {
