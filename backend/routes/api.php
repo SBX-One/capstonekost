@@ -83,14 +83,16 @@ Route::middleware('auth:api')->group(function () {
             // Room Facilities
             Route::post('/rooms/facilities/add', [FacilityController::class, 'add']);
 
+            // Bookings Approve / Reject
+            Route::post('/rooms/bookings/approve', [AdminBookingController::class, 'approve']);
+            Route::post('/rooms/bookings/reject', [AdminBookingController::class, 'reject']);
+
             // Bookings
             Route::prefix('bookings')->controller(AdminBookingController::class)
                 ->group(function () {
                     Route::get('/', 'index');
                     Route::get('/detail', 'show');
                     Route::get('/export', 'export');
-                    Route::post('/approve', 'approve');
-                    Route::post('/reject', 'reject');
                 });
 
             // Payments
