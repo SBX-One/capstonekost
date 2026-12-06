@@ -1,4 +1,6 @@
 <script setup>
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
 import { ref, computed, watch, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -135,46 +137,35 @@ onMounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetchingCurrent">
-        <div class="flex flex-col gap-6 mb-16">
-            <button type="button" @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer focus-visible:outline-none">
-                <svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M3.33398 10H16.6673" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
-                    <path d="M8.33398 5L3.33398 10L8.33398 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
-                </svg>
-                <span class="text-body-lg">Booking History</span>
-            </button>
-
-            <header class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Current Payment</h1>
-                <p class="text-body-lg text-text-secondary">Review and complete payment setup for this booking</p>
-            </header>
-        </div>
-
-        <div
-            v-if="error || actionError || validationErrorMessages.length > 0"
-            role="alert"
-            class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4 animate-fade-in"
-        >
-            <div class="flex flex-col gap-1">
-                <span v-if="actionError || error" class="text-body-md">{{ actionError || error }}</span>
-                <ul v-if="validationErrorMessages.length > 0" class="flex flex-col gap-0.5 list-disc list-inside">
-                    <li v-for="(message, index) in validationErrorMessages" :key="`${index}-${message}`" class="text-body-sm">
-                        {{ message }}
-                    </li>
-                </ul>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-                <button v-if="error" type="button" @click="loadCurrentPayment" class="text-label-btn-md cursor-pointer">Retry</button>
-                <button
-                    v-if="actionError || validationErrorMessages.length > 0"
-                    type="button"
-                    @click="actionError = ''; clearValidationErrors()"
-                    class="text-label-btn-md cursor-pointer"
-                >
-                    Dismiss
+        <PageHeader title="Current Payment" subtitle="Review and complete payment setup for this booking">
+            <template #back>
+                <button type="button" @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer focus-visible:outline-none">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3.33398 10H16.6673" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
+                        <path d="M8.33398 5L3.33398 10L8.33398 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
+                    </svg>
+                    <span class="text-body-lg">Booking History</span>
                 </button>
-            </div>
-        </div>
+            </template>
+        </PageHeader>
+
+        <ErrorBanner
+            v-if="error || actionError || validationErrorMessages.length > 0"
+            :message="actionError || error"
+            :retryable="Boolean(error)"
+            :dismissible="Boolean(actionError) || validationErrorMessages.length > 0"
+            @retry="loadCurrentPayment"
+            @dismiss="
+                actionError = '';
+                clearValidationErrors();
+            "
+        >
+            <ul v-if="validationErrorMessages.length > 0" class="flex flex-col gap-50 list-disc list-inside">
+                <li v-for="(message, index) in validationErrorMessages" :key="`${index}-${message}`" class="text-body-sm">
+                    {{ message }}
+                </li>
+            </ul>
+        </ErrorBanner>
 
         <div v-if="isFetchingCurrent && !currentPayment" class="flex flex-col gap-12 mb-8 animate-pulse" aria-busy="true" aria-label="Loading current payment details">
             <div class="flex flex-col gap-6">

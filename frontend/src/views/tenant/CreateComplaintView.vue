@@ -1,4 +1,5 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
 import { useRouter, onBeforeRouteLeave } from 'vue-router';
@@ -126,25 +127,22 @@ const submitForm = async () => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <header class="mb-16">
-            <button
-                type="button"
-                @click="goBack"
-                class="inline-flex items-center gap-2 text-body-md text-text-secondary hover:text-text-primary transition-colors mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-default"
-            >
-                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M4 12H20" stroke-width="1.7" stroke-linejoin="round" stroke="currentColor" />
-                    <path d="M10 6L4 12L10 18" stroke-width="1.7" stroke-linejoin="round" stroke="currentColor" />
-                </svg>
+        <PageHeader title="Report an Issue" subtitle="Let us know if something needs attention during your stay. We're here to help.">
+            <template #back>
+                <button
+                    type="button"
+                    @click="goBack"
+                    class="inline-flex items-center gap-2 text-body-md text-text-secondary hover:text-text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-default"
+                >
+                    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M4 12H20" stroke-width="1.7" stroke-linejoin="round" stroke="currentColor" />
+                        <path d="M10 6L4 12L10 18" stroke-width="1.7" stroke-linejoin="round" stroke="currentColor" />
+                    </svg>
 
-                <span>Back to Report Issues</span>
-            </button>
-
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Report an Issue</h1>
-                <p class="text-body-lg text-text-secondary">Let us know if something needs attention during your stay. We're here to help.</p>
-            </div>
-        </header>
+                    <span>Back to Report Issues</span>
+                </button>
+            </template>
+        </PageHeader>
 
         <ErrorBanner v-if="error" :message="error" retryable @retry="fetchActiveRooms(true)" />
 

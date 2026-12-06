@@ -1,4 +1,6 @@
 <script setup>
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
+import PageHeader from '@/components/common/PageHeader.vue';
 import { reactive, computed, watch, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -137,28 +139,19 @@ const handleSubmit = async () => {
 
 <template>
     <div class="min-h-screen bg-bg-default px-6 md:px-12 py-8 md:py-1200" :aria-busy="isRoomFetching">
-        <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors mb-6 w-fit cursor-pointer focus:outline-none">
-            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
-                <path d="M8.33301 5L3.33301 10L8.33301 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
-            </svg>
-            <span class="text-body-lg font-medium">Back to Room Detail</span>
-        </button>
+        <PageHeader title="Book Your Room" subtitle="Fill in your details and select your preferred stay dates to submit your booking request.">
+            <template #back>
+                <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer focus:outline-none">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.33301 10H16.6663" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
+                        <path d="M8.33301 5L3.33301 10L8.33301 15" stroke-width="1.5" stroke-linejoin="round" stroke="currentColor" />
+                    </svg>
+                    <span class="text-body-lg font-medium">Back to Room Detail</span>
+                </button>
+            </template>
+        </PageHeader>
 
-        <div class="flex flex-col gap-1 mb-8">
-            <h1 class="text-h2 text-text-primary tracking-tight">Book Your Room</h1>
-            <p class="text-body-lg text-text-secondary">Fill in your details and select your preferred stay dates to submit your booking request.</p>
-        </div>
-
-        <div v-if="submitError" class="mb-8 p-4 bg-status-error-bg border border-status-error rounded-default flex items-start gap-3 transition-all animate-fade-in" role="alert">
-            <svg class="w-5 h-5 text-status-error shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <div class="flex flex-col">
-                <h3 class="text-body-lg font-semibold text-status-error">Booking Failed</h3>
-                <p class="text-body-sm text-status-error mt-1">{{ submitError }}</p>
-            </div>
-        </div>
+        <ErrorBanner v-if="submitError" title="Booking Failed" :message="submitError" />
 
         <div v-if="isRoomFetching && !roomDetail" class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-pulse" aria-busy="true" aria-label="Loading room details">
             <div class="lg:col-span-8 flex flex-col gap-6">

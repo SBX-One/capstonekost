@@ -1,4 +1,5 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
 import { useRouter, onBeforeRouteLeave } from 'vue-router';
@@ -14,18 +15,8 @@ import AppSuccessModal from '@/components/common/AppSuccessModal.vue';
 
 const router = useRouter();
 
-const {
-    bookingDropdownOptions,
-    paymentMethodOptions,
-    isFetchingBookings,
-    isMutating,
-    error,
-    validationErrors,
-    getRecordableBookingById,
-    fetchRecordableBookings,
-    submitPaymentRecord,
-    clearError,
-} = useAdminPayment();
+const { bookingDropdownOptions, paymentMethodOptions, isFetchingBookings, isMutating, error, validationErrors, getRecordableBookingById, fetchRecordableBookings, submitPaymentRecord, clearError } =
+    useAdminPayment();
 
 const form = reactive({
     bookings_id: '',
@@ -110,23 +101,20 @@ onMounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <header class="flex items-start gap-4 mb-16">
-            <button
-                type="button"
-                @click="router.push({ name: 'admin-payments' })"
-                aria-label="Back to Payment Management"
-                class="mt-1.5 w-8 h-8 flex items-center justify-center rounded-full text-text-primary hover:bg-neutral-100 transition-colors cursor-pointer shrink-0 focus:outline-none"
-            >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-            </button>
-
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Recorded Payments</h1>
-                <p class="text-body-lg text-text-secondary">Record a tenant's payment transaction</p>
-            </div>
-        </header>
+        <PageHeader title="Recorded Payments" subtitle="Record a tenant's payment transaction">
+            <template #back>
+                <button
+                    type="button"
+                    @click="router.push({ name: 'admin-payments' })"
+                    aria-label="Back to Payment Management"
+                    class="w-8 h-8 flex items-center justify-center rounded-full text-text-primary hover:bg-neutral-100 transition-colors cursor-pointer shrink-0 focus:outline-none"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </button>
+            </template>
+        </PageHeader>
 
         <ErrorBanner v-if="error" :message="error" dismissible @dismiss="clearError" />
 
