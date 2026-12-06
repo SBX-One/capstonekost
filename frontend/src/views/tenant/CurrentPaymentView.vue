@@ -181,38 +181,38 @@ onMounted(() => {
                 <div class="flex items-center gap-4">
                     <div class="w-10 h-10 rounded-full bg-neutral-200 shrink-0"></div>
                     <div class="space-y-2 w-full max-w-md">
-                        <div class="h-7 bg-neutral-200 rounded-md w-60"></div>
-                        <div class="h-5 bg-neutral-200 rounded-md w-full"></div>
+                        <div class="h-7 bg-neutral-200 rounded-default w-60"></div>
+                        <div class="h-5 bg-neutral-200 rounded-default w-full"></div>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-neutral-200 rounded-default p-8 flex flex-col items-center gap-3">
-                        <div class="h-5 bg-neutral-300 rounded-md w-32"></div>
-                        <div class="h-12 bg-neutral-300 rounded-md w-48"></div>
+                        <div class="h-5 bg-neutral-300 rounded-default w-32"></div>
+                        <div class="h-12 bg-neutral-300 rounded-default w-48"></div>
                     </div>
                     <div class="bg-neutral-200 rounded-default p-8 flex flex-col items-center gap-3">
-                        <div class="h-5 bg-neutral-300 rounded-md w-36"></div>
-                        <div class="h-12 bg-neutral-300 rounded-md w-64"></div>
+                        <div class="h-5 bg-neutral-300 rounded-default w-36"></div>
+                        <div class="h-12 bg-neutral-300 rounded-default w-64"></div>
                     </div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
-                    <div class="h-7 bg-neutral-200 rounded-md w-48"></div>
+                    <div class="h-7 bg-neutral-200 rounded-default w-48"></div>
                     <div class="space-y-4">
-                        <div v-for="i in 4" :key="'info-skel-' + i" class="h-6 bg-neutral-200 rounded-md w-full"></div>
+                        <div v-for="i in 4" :key="'info-skel-' + i" class="h-6 bg-neutral-200 rounded-default w-full"></div>
                     </div>
                 </div>
                 <div class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
-                    <div class="h-7 bg-neutral-200 rounded-md w-44"></div>
+                    <div class="h-7 bg-neutral-200 rounded-default w-44"></div>
                     <div class="flex flex-col items-center gap-2 py-4">
-                        <div class="h-10 bg-neutral-200 rounded-md w-52"></div>
-                        <div class="h-5 bg-neutral-200 rounded-md w-32"></div>
+                        <div class="h-10 bg-neutral-200 rounded-default w-52"></div>
+                        <div class="h-5 bg-neutral-200 rounded-default w-32"></div>
                     </div>
                     <div class="space-y-4">
-                        <div class="h-6 bg-neutral-200 rounded-md w-full"></div>
-                        <div class="h-6 bg-neutral-200 rounded-md w-full"></div>
+                        <div class="h-6 bg-neutral-200 rounded-default w-full"></div>
+                        <div class="h-6 bg-neutral-200 rounded-default w-full"></div>
                     </div>
                 </div>
             </div>

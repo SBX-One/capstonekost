@@ -88,14 +88,14 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
 
             <div class="flex items-center gap-3 pl-4 border-l border-border-default select-none">
                 <div
-                    class="w-10 h-10 rounded-full border border-border-default bg-action-primary text-text-inverse font-bold text-xs shadow-default flex items-center justify-center overflow-hidden shrink-0"
+                    class="w-10 h-10 rounded-full border border-border-default bg-action-primary text-text-inverse font-bold text-body-sm shadow-default flex items-center justify-center overflow-hidden shrink-0"
                 >
                     <img v-if="userAvatar" :src="userAvatar" :alt="userName" class="w-full h-full object-cover" />
                     <span v-else class="leading-none text-center">{{ userInitials }}</span>
                 </div>
                 <div class="hidden lg:block text-left leading-tight">
                     <p class="text-body-sm font-bold text-text-primary">{{ userName }}</p>
-                    <p class="text-[11px] text-text-secondary">{{ userRoleDisplay }}</p>
+                    <p class="text-body-sm text-text-secondary">{{ userRoleDisplay }}</p>
                 </div>
             </div>
         </div>

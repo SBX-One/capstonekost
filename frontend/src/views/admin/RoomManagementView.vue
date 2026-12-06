@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useRoom } from '@/composables/useRoom';
@@ -249,54 +251,46 @@ onMounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-16">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Room List</h1>
-                <p class="text-body-lg text-text-secondary">Manage your Room.</p>
-            </div>
+        <PageHeader title="Room List" subtitle="Manage your Room.">
+            <template #actions>
+                    <BaseButton v-if="selectedRoomIds.length > 0" variant="destructive" size="md" @click="handleDeleteClick(null)">
+                        <template #icon-left>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                />
+                            </svg>
+                        </template>
+                        Delete Selected ({{ selectedRoomIds.length }})
+                    </BaseButton>
 
-            <div class="flex items-center gap-2">
-                <BaseButton v-if="selectedRoomIds.length > 0" variant="destructive" size="md" @click="handleDeleteClick(null)">
-                    <template #icon-left>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                            />
-                        </svg>
-                    </template>
-                    Delete Selected ({{ selectedRoomIds.length }})
-                </BaseButton>
+                    <BaseButton variant="secondary" size="md" @click="handleOpenExportModal">
+                        <template #icon-left>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                        </template>
+                        Export Data
+                    </BaseButton>
 
-                <BaseButton variant="secondary" size="md" @click="handleOpenExportModal">
-                    <template #icon-left>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                    </template>
-                    Export Data
-                </BaseButton>
-
-                <BaseButton variant="primary" size="md" @click="navigateToCreate">
-                    <template #icon-left>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-                        </svg>
-                    </template>
-                    Add Room
-                </BaseButton>
-            </div>
-        </div>
+                    <BaseButton variant="primary" size="md" @click="navigateToCreate">
+                        <template #icon-left>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </template>
+                        Add Room
+                    </BaseButton>
+            </template>
+        </PageHeader>
 
         <div class="mb-6">
             <RoomFilterBar v-model:room-type="roomType" v-model:floor="floor" v-model:min-price="minPrice" v-model:max-price="maxPrice" v-model:status="status" @reset="resetFilters" />
         </div>
 
-        <div v-if="error && !isExportModalOpen && !isDrawerOpen" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between">
-            <span class="text-body-md">{{ error }}</span>
-            <button @click="loadRooms()" class="text-sm font-semibold cursor-pointer">Retry</button>
-        </div>
+        <ErrorBanner v-if="error && !isExportModalOpen && !isDrawerOpen" :message="error" retryable @retry="loadRooms()" />
 
         <div class="overflow-hidden mb-8">
             <RoomTable :rooms="rooms" :is-fetching="isFetching" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" />

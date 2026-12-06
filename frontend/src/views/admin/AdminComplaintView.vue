@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAdminComplaint } from '@/composables/useAdminComplaint';
@@ -244,12 +246,7 @@ onUnmounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
-        <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-16">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Reported Issues</h1>
-                <p class="text-body-lg text-text-secondary">Monitor reported issues and ensure every concern is properly addressed.</p>
-            </div>
-        </header>
+        <PageHeader title="Reported Issues" subtitle="Monitor reported issues and ensure every concern is properly addressed." />
 
         <section aria-label="Reported issues management">
             <div role="tablist" aria-label="Filter complaint status" class="flex flex-wrap items-center gap-2 mb-6">
@@ -270,14 +267,7 @@ onUnmounted(() => {
                 </button>
             </div>
 
-            <div
-                v-if="error && !isDetailDrawerOpen && !isActionModalOpen"
-                role="alert"
-                class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4 animate-fade-in"
-            >
-                <span class="text-body-md">{{ error }}</span>
-                <button type="button" @click="loadIssues()" class="text-label-btn-md cursor-pointer shrink-0 focus-visible:outline-none">Retry</button>
-            </div>
+        <ErrorBanner v-if="error && !isDetailDrawerOpen && !isActionModalOpen" :message="error" retryable @retry="loadIssues()" />
 
             <div class="mb-8">
                 <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filter="handleFilterSelect('all')" />

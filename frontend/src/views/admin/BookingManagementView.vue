@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed } from 'vue';
 import { useAdminBooking } from '@/composables/useAdminBooking';
 import { useExportBookingValidation, BOOKING_EXPORT_STATUS_OPTIONS } from '@/composables/useExportBookingValidation';
@@ -239,6 +241,8 @@ function closeSuccessModal() {
     selectedDetailsCache.value = [];
 }
 
+const bannerMessage = computed(() => (error.value && !isExportModalOpen.value ? error.value : '') || localUiError.value);
+
 onMounted(async () => {
     await fetchRoomMeta();
     loadBookings(currentPage.value);
@@ -247,13 +251,8 @@ onMounted(async () => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-16">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Booking List</h1>
-                <p class="text-body-lg text-text-secondary">Manage tenant bookings, review requests, and track booking statuses.</p>
-            </div>
-
-            <div class="flex items-center gap-2">
+        <PageHeader title="Booking List" subtitle="Manage tenant bookings, review requests, and track booking statuses.">
+            <template #actions>
                 <BaseButton variant="secondary" size="md" @click="handleOpenExportModal">
                     <template #icon-left>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -262,8 +261,8 @@ onMounted(async () => {
                     </template>
                     Export Data
                 </BaseButton>
-            </div>
-        </div>
+            </template>
+        </PageHeader>
 
         <div class="mb-6 flex items-center">
             <div v-if="hasSelection" class="w-full flex flex-col md:flex-row items-center justify-between gap-4 px-6 py-3 bg-white border border-border-default rounded-default animate-fade-in">
@@ -298,11 +297,7 @@ onMounted(async () => {
             <AdminBookingFilterBar v-else v-model:search="search" v-model:status="status" :status-options="bookingStatuses" class="animate-fade-in w-full" />
         </div>
 
-        <div v-if="(error && !isExportModalOpen) || localUiError" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between">
-            <span class="text-body-md">{{ error || localUiError }}</span>
-            <button v-if="error" @click="loadBookings()" class="text-sm font-semibold cursor-pointer">Retry</button>
-            <button v-if="localUiError" @click="localUiError = ''" class="text-sm font-semibold cursor-pointer">Dismiss</button>
-        </div>
+        <ErrorBanner v-if="bannerMessage" :message="bannerMessage" :retryable="Boolean(error)" :dismissible="Boolean(localUiError)" @retry="loadBookings()" @dismiss="localUiError = ''" />
 
         <div class="mb-8">
             <AdminBookingTable :bookings="bookings" :is-loading="isFetching" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" />

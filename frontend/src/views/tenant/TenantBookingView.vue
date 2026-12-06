@@ -1,4 +1,5 @@
 <script setup>
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTenantBooking } from '@/composables/useTenantBooking';
@@ -157,6 +158,8 @@ function closeSuccessModal() {
     selectedDetailsCache.value = [];
 }
 
+const bannerMessage = computed(() => error.value || localUiError.value);
+
 onMounted(async () => {
     await Promise.all([fetchRoomMeta(), loadBookings(currentPage.value)]);
 });
@@ -168,13 +171,7 @@ onMounted(async () => {
             <TenantBookingHero @action="navigateToBrowseRooms" />
         </div>
 
-        <div v-if="error || localUiError" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between animate-fade-in">
-            <span class="text-body-md">{{ error || localUiError }}</span>
-            <div class="flex gap-4">
-                <button v-if="error" @click="loadBookings()" class="text-sm font-semibold cursor-pointer">Retry</button>
-                <button v-if="localUiError" @click="localUiError = ''" class="text-sm font-semibold cursor-pointer">Dismiss</button>
-            </div>
-        </div>
+        <ErrorBanner v-if="bannerMessage" :message="bannerMessage" :retryable="Boolean(error)" :dismissible="Boolean(localUiError)" @retry="loadBookings()" @dismiss="localUiError = ''" />
 
         <div v-if="isFetching && !recentBooking && historyBookings.length === 0" class="flex justify-center py-20">
             <svg class="animate-spin h-8 w-8 text-neutral-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

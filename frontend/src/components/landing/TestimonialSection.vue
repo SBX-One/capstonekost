@@ -65,7 +65,7 @@ const featuredTestimonial = ref({
 
                     <div class="relative z-30 p-5 md:p-6 mt-auto flex flex-col gap-4 text-text-inverse w-full justify-end h-full">
                         <div class="relative w-full flex items-end justify-between gap-4">
-                            <blockquote class="text-body-md md:text-body-lg font-medium leading-relaxed max-w-[75%] drop-shadow-sm">
+                            <blockquote class="text-body-md md:text-body-lg font-medium leading-relaxed max-w-[75%] drop-shadow-default">
                                 {{ featuredTestimonial.quote }}
                             </blockquote>
 

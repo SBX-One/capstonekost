@@ -1,6 +1,5 @@
 <script setup>
 import { ref, nextTick, onMounted, onUnmounted } from 'vue';
-import { useRouter } from 'vue-router';
 import AppIcon from '@/components/common/AppIcon.vue';
 
 defineProps({
@@ -10,9 +9,8 @@ defineProps({
     },
 });
 
-const emit = defineEmits(['logout']);
+const emit = defineEmits(['logout', 'navigate']);
 
-const router = useRouter();
 const isOpen = ref(false);
 const activeIndex = ref(-1);
 
@@ -62,7 +60,7 @@ const selectOption = item => {
         emit('logout');
     } else if (item.route) {
         closeDropdown();
-        router.push({ name: item.route });
+        emit('navigate', item.route);
     }
 };
 
@@ -129,7 +127,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 rounded-full bg-neutral-900 text-white flex items-center justify-center overflow-hidden shrink-0">
                     <img v-if="user?.avatar" :src="user.avatar" alt="Avatar" class="w-full h-full object-cover" />
-                    <span v-else class="text-xs font-bold uppercase">{{ user?.name?.charAt(0) || 'T' }}</span>
+                    <span v-else class="text-body-sm font-bold uppercase">{{ user?.name?.charAt(0) || 'T' }}</span>
                 </div>
 
                 <span class="text-h5 font-semibold text-text-primary max-w-25 truncate hidden md:block" :title="user?.name || 'Tenant'">

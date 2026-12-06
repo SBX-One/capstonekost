@@ -1,13 +1,12 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
-import { useRouter } from 'vue-router';
 import { useIsolatedTenantRooms } from '@/composables/useIsolatedTenantRooms';
 import OptionSwitcher from '@/components/common/OptionSwitcher.vue';
 import RoomCard from '@/components/rooms/RoomCard.vue';
 import RoomCardSkeleton from '@/components/rooms/RoomCardSkeleton.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 
-const router = useRouter();
+const emit = defineEmits(['browse', 'view-room']);
 const { localRooms, isLocalFetching, fetchIsolatedRooms, abortIsolatedFetch } = useIsolatedTenantRooms();
 
 const roomTypeOptions = [
@@ -30,16 +29,7 @@ onBeforeUnmount(() => {
     abortIsolatedFetch();
 });
 
-const navigateToAllRooms = () => {
-    router.push({
-        name: 'public-rooms',
-        query: { room_type: selectedTypeId.value },
-    });
-};
-
-const navigateToRoomDetail = roomId => {
-    router.push({ name: 'tenant-room-detail', params: { id: roomId } });
-};
+const handleBrowse = () => emit('browse', { room_type: selectedTypeId.value });
 
 const getSelectedTypeName = () => {
     const opt = roomTypeOptions.find(o => o.value === selectedTypeId.value);
@@ -62,7 +52,7 @@ const getSelectedTypeName = () => {
                     </template>
 
                     <template v-else-if="localRooms.length > 0">
-                        <RoomCard v-for="room in localRooms" :key="room.id" :room="room" @view="navigateToRoomDetail" />
+                        <RoomCard v-for="room in localRooms" :key="room.id" :room="room" @view="emit('view-room', $event)" />
                     </template>
 
                     <div v-else class="col-span-full py-16 text-center text-text-secondary flex flex-col items-center justify-center gap-2">
@@ -72,7 +62,7 @@ const getSelectedTypeName = () => {
                 </div>
 
                 <div class="flex justify-center w-full">
-                    <BaseButton variant="primary" size="md" class="shadow-sm hover:shadow-md transition-all select-none" @click="navigateToAllRooms"> See all Rooms </BaseButton>
+                    <BaseButton variant="primary" size="md" class="shadow-default transition-all select-none" @click="handleBrowse"> See all Rooms </BaseButton>
                 </div>
             </div>
         </div>

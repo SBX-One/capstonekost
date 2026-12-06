@@ -26,7 +26,7 @@ const issueImage = computed(() => {
             <img
                 :src="issueImage"
                 :alt="issue.title || 'Issue attachment'"
-                class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-sm"
+                class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-default"
                 @error="$event.target.src = neutralFallbackImage"
             />
         </td>

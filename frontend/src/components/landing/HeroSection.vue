@@ -1,11 +1,5 @@
 <script setup>
-import { useRouter } from 'vue-router';
-
-const router = useRouter();
-
-const navigateToRooms = () => {
-    router.push({ name: 'public-rooms' });
-};
+defineEmits(['browse']);
 </script>
 
 <template>
@@ -20,7 +14,7 @@ const navigateToRooms = () => {
                 <div class="flex flex-col lg:justify-end gap-5">
                     <p class="text-h5 md:text-h4 text-text-secondary max-w-md">Find a comfortable room that fits your needs and makes everyday living feel easier.</p>
                     <button
-                        @click="navigateToRooms"
+                        @click="$emit('browse')"
                         class="group flex items-center gap-3 text-h5 text-text-primary hover:text-action-primary-hover focus:outline-none rounded transition-colors cursor-pointer"
                         aria-label="Explore all available rooms"
                     >

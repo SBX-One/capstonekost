@@ -69,7 +69,7 @@ const currentYear = computed(() => new Date().getFullYear());
                         href="https://maps.google.com/?q=Denpasar+Bali+Indonesia"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-start gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-sm w-fit"
+                        class="flex items-start gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-default w-fit"
                     >
                         <span class="text-neutral-300 group-hover:text-neutral-50 transition-colors mt-1">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -1,5 +1,10 @@
 <script setup>
 import LoginForm from '@/components/auth/LoginForm.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const handleLoginSuccess = role => router.push(role === 'admin' ? '/admin/dashboard' : '/tenant/dashboard');
 </script>
 
 <template>
@@ -8,5 +13,5 @@ import LoginForm from '@/components/auth/LoginForm.vue';
         <p class="text-body-lg text-text-secondary">Please enter your details to sign in</p>
     </div>
 
-    <LoginForm />
+    <LoginForm @success="handleLoginSuccess" />
 </template>

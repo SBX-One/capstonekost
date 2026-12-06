@@ -295,10 +295,10 @@ const handleSubmit = async () => {
     background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--color-border-default, #c5c5ce);
+    background-color: var(--color-border-default);
     border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-neutral-500, #9b9ba6);
+    background-color: var(--color-neutral-500);
 }
 </style>

@@ -215,7 +215,7 @@ const handleConfirm = () => {
                     <label class="text-h5 text-text-primary"> Select Reason<span class="text-status-error" aria-hidden="true">*</span> </label>
                     <AppDropdown v-model="formData.reasonDropdown" :options="reasonOptions" placeholder="Choose a valid reason..." size="md" />
                     <span v-if="errors.reasonDropdown" class="text-body-sm text-status-error -mt-1" role="alert">{{ errors.reasonDropdown }}</span>
-                    <span v-if="isBulk && !errors.reasonDropdown" class="text-xs text-text-secondary mt-1">This reason applies to all {{ selectedBookings.length }} items.</span>
+                    <span v-if="isBulk && !errors.reasonDropdown" class="text-body-sm text-text-secondary mt-1">This reason applies to all {{ selectedBookings.length }} items.</span>
 
                     <transition
                         enter-active-class="transition-all duration-300 ease-out"
@@ -263,10 +263,10 @@ const handleConfirm = () => {
     background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--color-neutral-300, #dcdce2);
+    background: var(--color-neutral-300);
     border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--color-neutral-500, #9b9ba6);
+    background: var(--color-neutral-500);
 }
 </style>

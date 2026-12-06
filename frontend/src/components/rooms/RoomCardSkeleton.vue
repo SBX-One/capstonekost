@@ -12,7 +12,7 @@
         <div class="relative z-10 flex flex-col gap-5 md:gap-6">
             <div class="flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="h-6 w-36 rounded-md bg-neutral-700/90" />
+                    <div class="h-6 w-36 rounded-default bg-neutral-700/90" />
                     <div class="h-6 w-28 rounded-xl bg-neutral-700/60 border border-white/15" />
                 </div>
 

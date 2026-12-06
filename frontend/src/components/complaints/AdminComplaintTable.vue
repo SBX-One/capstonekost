@@ -43,16 +43,16 @@ defineEmits(['view', 'reset-filter']);
                             <div class="w-37.5 h-25 bg-neutral-200 rounded-default shrink-0"></div>
                         </td>
                         <td class="py-4 px-4 align-middle max-w-44">
-                            <div class="h-5 my-0.5 w-28 max-w-full bg-neutral-200 rounded-md"></div>
+                            <div class="h-5 my-0.5 w-28 max-w-full bg-neutral-200 rounded-default"></div>
                         </td>
                         <td class="py-4 px-4 align-middle whitespace-nowrap">
-                            <div class="h-5 my-0.5 w-32 bg-neutral-200 rounded-md"></div>
+                            <div class="h-5 my-0.5 w-32 bg-neutral-200 rounded-default"></div>
                         </td>
                         <td class="py-4 px-4 align-middle max-w-52">
-                            <div class="h-5 my-0.5 w-44 max-w-full bg-neutral-200 rounded-md"></div>
+                            <div class="h-5 my-0.5 w-44 max-w-full bg-neutral-200 rounded-default"></div>
                         </td>
                         <td class="py-4 px-4 align-middle whitespace-nowrap">
-                            <div class="h-5 my-0.5 w-28 bg-neutral-200 rounded-md"></div>
+                            <div class="h-5 my-0.5 w-28 bg-neutral-200 rounded-default"></div>
                         </td>
                         <td class="py-4 px-4 align-middle whitespace-nowrap">
                             <div class="h-8 w-20 bg-neutral-200 rounded-xl"></div>

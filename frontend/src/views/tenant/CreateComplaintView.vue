@@ -1,4 +1,5 @@
 <script setup>
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
 import { useRouter, onBeforeRouteLeave } from 'vue-router';
 import { useTenantComplaint } from '@/composables/useTenantComplaint';
@@ -129,7 +130,7 @@ const submitForm = async () => {
             <button
                 type="button"
                 @click="goBack"
-                class="inline-flex items-center gap-2 text-body-md text-text-secondary hover:text-text-primary transition-colors mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm"
+                class="inline-flex items-center gap-2 text-body-md text-text-secondary hover:text-text-primary transition-colors mb-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-default"
             >
                 <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M4 12H20" stroke-width="1.7" stroke-linejoin="round" stroke="currentColor" />
@@ -145,10 +146,7 @@ const submitForm = async () => {
             </div>
         </header>
 
-        <div v-if="error" role="alert" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4">
-            <span class="text-body-md">{{ error }}</span>
-            <button v-if="activeRoomOptions.length === 0" type="button" @click="fetchActiveRooms(true)" class="text-label-btn-md shrink-0 cursor-pointer focus-visible:outline-none">Retry</button>
-        </div>
+        <ErrorBanner v-if="error" :message="error" retryable @retry="fetchActiveRooms(true)" />
 
         <form @submit.prevent="submitForm" novalidate>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">

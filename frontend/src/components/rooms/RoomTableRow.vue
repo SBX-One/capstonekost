@@ -68,7 +68,7 @@ const formattedFacilities = computed(() => {
                 <img
                     :src="roomImage"
                     :alt="roomName"
-                    class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-sm"
+                    class="w-37.5 h-25 object-cover rounded-default shrink-0 border border-border-default shadow-default"
                     @error="handleImageError"
                 />
                 <span class="text-body-md text-text-primary font-medium max-w-[200px] truncate" :title="roomName">

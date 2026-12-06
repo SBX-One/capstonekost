@@ -89,39 +89,39 @@ function closeImagePreview() {
         @close="emit('close')"
     >
         <div v-if="isLoading" class="flex flex-col gap-8 sm:gap-10 animate-pulse" aria-busy="true" aria-label="Loading issue details">
-            <div class="h-8 w-3/4 bg-neutral-200 rounded-md"></div>
+            <div class="h-8 w-3/4 bg-neutral-200 rounded-default"></div>
             <div class="h-22 w-full bg-neutral-200 rounded-default"></div>
 
             <div class="flex flex-col gap-4">
-                <div class="h-5 w-36 bg-neutral-200 rounded-md"></div>
+                <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
                 <div class="bg-neutral-100 rounded-default px-3 py-4 flex flex-col gap-4">
                     <div class="flex justify-between">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-5 w-24 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-5 w-24 bg-neutral-200 rounded-default"></div>
                     </div>
                     <div class="flex justify-between">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-5 w-32 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-5 w-32 bg-neutral-200 rounded-default"></div>
                     </div>
                 </div>
             </div>
 
             <div class="flex flex-col gap-4">
-                <div class="h-5 w-40 bg-neutral-200 rounded-md"></div>
+                <div class="h-5 w-40 bg-neutral-200 rounded-default"></div>
                 <div class="bg-neutral-100 rounded-default px-3 py-4 flex flex-col gap-2">
-                    <div class="h-5 w-full bg-neutral-200 rounded-md"></div>
-                    <div class="h-5 w-4/5 bg-neutral-200 rounded-md"></div>
+                    <div class="h-5 w-full bg-neutral-200 rounded-default"></div>
+                    <div class="h-5 w-4/5 bg-neutral-200 rounded-default"></div>
                 </div>
             </div>
 
             <div class="flex flex-col gap-4">
-                <div class="h-5 w-32 bg-neutral-200 rounded-md"></div>
+                <div class="h-5 w-32 bg-neutral-200 rounded-default"></div>
                 <div class="bg-neutral-100 rounded-default p-3 flex flex-col gap-4">
                     <div v-for="step in 3" :key="step" class="flex items-start gap-3">
                         <div class="w-6 h-6 rounded-full bg-neutral-200 shrink-0"></div>
                         <div class="flex flex-col gap-2 flex-1">
-                            <div class="h-5 w-36 bg-neutral-200 rounded-md"></div>
-                            <div class="h-4 w-full bg-neutral-200 rounded-md"></div>
+                            <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
+                            <div class="h-4 w-full bg-neutral-200 rounded-default"></div>
                         </div>
                     </div>
                 </div>

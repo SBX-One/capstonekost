@@ -75,7 +75,7 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full aspect-4/5 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between p-5 md:p-6"
+        class="group relative w-full aspect-4/5 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 md:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img

@@ -4,7 +4,7 @@ import AppDrawer from '@/components/common/AppDrawer.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
 import BookingStatusAlert from '@/components/booking/BookingStatusAlert.vue';
-import BookingDetailSection from '@/components/booking/BookingDetailSection.vue';
+import DetailSectionCard from '@/components/common/DetailSectionCard.vue';
 import { getImageUrl, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
 
@@ -99,11 +99,11 @@ const showFooter = computed(() => {
 
         <BookingStatusAlert :status="status" :role="role" />
 
-        <BookingDetailSection v-if="(status === 'cancelled' || status === 'rejected') && cancelReason" title="Cancellation Reason">
+        <DetailSectionCard v-if="(status === 'cancelled' || status === 'rejected') && cancelReason" title="Cancellation Reason">
             <p class="text-body-md text-text-primary">{{ cancelReason }}</p>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection title="Rental Dates and Period">
+        <DetailSectionCard title="Rental Dates and Period">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Move-in</span>
                 <span class="text-text-primary">{{ moveIn }}</span>
@@ -116,9 +116,9 @@ const showFooter = computed(() => {
                 <span class="text-text-secondary">Rental Duration</span>
                 <span class="text-text-primary">{{ duration }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection title="Contact Details">
+        <DetailSectionCard title="Contact Details">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Full Name</span>
                 <span class="text-text-primary text-right max-w-[60%] truncate">{{ contactData.name || '-' }}</span>
@@ -131,9 +131,9 @@ const showFooter = computed(() => {
                 <span class="text-text-secondary">Email Address</span>
                 <span class="text-text-primary text-right max-w-[60%] truncate">{{ contactData.email || '-' }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection title="Rental Summary">
+        <DetailSectionCard title="Rental Summary">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Monthly Rent</span>
                 <span class="text-text-primary">{{ formatCurrency(roomData.price) }}</span>
@@ -146,9 +146,9 @@ const showFooter = computed(() => {
                 <span class="text-h5 text-text-primary">Total</span>
                 <span class="text-h4 text-text-primary">{{ formatCurrency(recordData.total) }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection v-if="paymentData && (status === 'active' || isCompleted)" title="Payment Overview">
+        <DetailSectionCard v-if="paymentData && (status === 'active' || isCompleted)" title="Payment Overview">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Latest Payment</span>
                 <span class="text-text-primary">{{ formatDate(paymentData.latest_payment) }}</span>
@@ -165,7 +165,7 @@ const showFooter = computed(() => {
                 <span class="text-h5 text-text-primary">Price</span>
                 <span class="text-h4 text-text-primary">{{ formatCurrency(paymentData.amount) }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
         <template v-if="showFooter" #footer>
             <template v-if="isAdmin && status === 'pending'">

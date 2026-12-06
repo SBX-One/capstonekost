@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTenantComplaint } from '@/composables/useTenantComplaint';
@@ -186,19 +188,19 @@ onUnmounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
-        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-16">
-            <h1 class="text-h2 text-text-primary tracking-tight">My Reports</h1>
-
-            <BaseButton variant="primary" size="md" @click="handleCreateReport">
-                <span>Report an Issue</span>
-                <template #icon-right>
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M10 4.16699V15.8337" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </template>
-            </BaseButton>
-        </header>
+        <PageHeader title="My Reports">
+            <template #actions>
+                <BaseButton variant="primary" size="md" @click="handleCreateReport">
+                    <span>Report an Issue</span>
+                    <template #icon-right>
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M10 4.16699V15.8337" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M4.16699 10H15.8337" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </template>
+                </BaseButton>
+            </template>
+        </PageHeader>
 
         <div role="tablist" aria-label="Filter complaint status" class="flex flex-wrap items-center gap-2 mb-6">
             <button
@@ -218,14 +220,7 @@ onUnmounted(() => {
             </button>
         </div>
 
-        <div
-            v-if="error && !isDetailDrawerOpen"
-            role="alert"
-            class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4 animate-fade-in"
-        >
-            <span class="text-body-md">{{ error }}</span>
-            <button type="button" @click="loadIssues()" class="text-label-btn-md cursor-pointer shrink-0 focus-visible:outline-none">Retry</button>
-        </div>
+        <ErrorBanner v-if="error && !isDetailDrawerOpen" :message="error" retryable @retry="loadIssues()" />
 
         <div v-if="isFetching && formattedIssues.length === 0" class="flex flex-col gap-6 mb-8 animate-pulse" aria-busy="true" aria-label="Loading reports">
             <div v-for="i in 3" :key="'complaint-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-4.5 flex flex-col gap-6">
@@ -235,18 +230,18 @@ onUnmounted(() => {
 
                         <div class="flex flex-col gap-3 flex-1 min-w-0">
                             <div class="flex items-start justify-between gap-3 sm:block">
-                                <div class="h-6 my-0.75 w-56 max-w-full bg-neutral-200 rounded-md"></div>
+                                <div class="h-6 my-0.75 w-56 max-w-full bg-neutral-200 rounded-default"></div>
                                 <div class="sm:hidden h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
                             </div>
 
                             <div class="flex flex-col">
-                                <div class="h-5 my-0.5 w-full max-w-xl bg-neutral-200 rounded-md"></div>
-                                <div class="h-5 my-0.5 w-3/4 max-w-md bg-neutral-200 rounded-md"></div>
+                                <div class="h-5 my-0.5 w-full max-w-xl bg-neutral-200 rounded-default"></div>
+                                <div class="h-5 my-0.5 w-3/4 max-w-md bg-neutral-200 rounded-default"></div>
                             </div>
 
                             <div class="flex items-center gap-1.5">
                                 <div class="w-4 h-4 bg-neutral-200 rounded-full shrink-0"></div>
-                                <div class="h-5 my-0.5 w-32 bg-neutral-200 rounded-md"></div>
+                                <div class="h-5 my-0.5 w-32 bg-neutral-200 rounded-default"></div>
                             </div>
                         </div>
                     </div>
@@ -255,7 +250,7 @@ onUnmounted(() => {
                 </div>
 
                 <div class="pt-6 border-t border-border-default flex flex-wrap items-center justify-between gap-4">
-                    <div class="h-6 w-48 bg-neutral-200 rounded-md"></div>
+                    <div class="h-6 w-48 bg-neutral-200 rounded-default"></div>
                     <div class="h-10.5 w-25 bg-neutral-200 rounded-xl"></div>
                 </div>
             </div>

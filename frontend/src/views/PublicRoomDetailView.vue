@@ -111,38 +111,38 @@ const handleBookClick = payload => {
                             <div class="w-3/4 md:w-1/2 h-10 md:h-12 bg-neutral-200 rounded-lg"></div>
                             <div class="w-24 h-8 bg-neutral-200 rounded-full"></div>
                         </div>
-                        <div class="w-1/3 h-6 bg-neutral-200 rounded-md"></div>
+                        <div class="w-1/3 h-6 bg-neutral-200 rounded-default"></div>
                     </section>
                     <section class="flex flex-col gap-3">
-                        <div class="w-32 h-8 bg-neutral-200 rounded-md"></div>
+                        <div class="w-32 h-8 bg-neutral-200 rounded-default"></div>
                         <div class="flex flex-col gap-2">
-                            <div v-for="i in 3" :key="'desc-' + i" class="h-4 bg-neutral-200 rounded-sm" :class="i === 3 ? 'w-5/6' : 'w-full'"></div>
+                            <div v-for="i in 3" :key="'desc-' + i" class="h-4 bg-neutral-200 rounded-default" :class="i === 3 ? 'w-5/6' : 'w-full'"></div>
                         </div>
                     </section>
                     <section class="flex flex-col gap-3">
-                        <div class="w-40 h-8 bg-neutral-200 rounded-md"></div>
+                        <div class="w-40 h-8 bg-neutral-200 rounded-default"></div>
                         <div class="flex overflow-hidden gap-0 w-fit max-w-full border border-neutral-200 rounded-default divide-x divide-neutral-200">
                             <div v-for="i in 2" :key="'fac-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 lg:w-65 bg-neutral-50/50">
-                                <div class="w-2/3 h-5 bg-neutral-200 rounded-sm"></div>
+                                <div class="w-2/3 h-5 bg-neutral-200 rounded-default"></div>
                                 <div class="flex items-start gap-3 w-full">
                                     <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
                                     <div class="w-full flex flex-col gap-1">
-                                        <div class="w-full h-4 bg-neutral-200 rounded-sm"></div>
-                                        <div class="w-3/4 h-4 bg-neutral-200 rounded-sm"></div>
+                                        <div class="w-full h-4 bg-neutral-200 rounded-default"></div>
+                                        <div class="w-3/4 h-4 bg-neutral-200 rounded-default"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </section>
                     <section class="flex flex-col gap-3">
-                        <div class="w-32 h-8 bg-neutral-200 rounded-md"></div>
+                        <div class="w-32 h-8 bg-neutral-200 rounded-default"></div>
                         <div class="flex overflow-hidden gap-0 w-fit max-w-full border border-neutral-200 rounded-default divide-x divide-neutral-200">
                             <div v-for="i in 2" :key="'util-' + i" class="flex flex-col justify-between px-3 py-4 gap-4 shrink-0 w-55 lg:w-65 bg-neutral-50/50">
-                                <div class="w-1/2 h-5 bg-neutral-200 rounded-sm"></div>
+                                <div class="w-1/2 h-5 bg-neutral-200 rounded-default"></div>
                                 <div class="flex items-start gap-3 w-full">
                                     <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
                                     <div class="flex flex-col gap-1 w-full">
-                                        <div class="w-full h-4 bg-neutral-200 rounded-sm"></div>
+                                        <div class="w-full h-4 bg-neutral-200 rounded-default"></div>
                                     </div>
                                 </div>
                             </div>
@@ -151,13 +151,13 @@ const handleBookClick = payload => {
                 </div>
 
                 <aside class="lg:col-span-4 sticky top-24 w-full">
-                    <div class="bg-neutral-200 rounded-default px-6 py-8 flex flex-col gap-10 shadow-sm">
+                    <div class="bg-neutral-200 rounded-default px-6 py-8 flex flex-col gap-10 shadow-default">
                         <div class="flex flex-col gap-1 min-w-0">
-                            <div class="w-24 h-5 bg-neutral-300 rounded-sm"></div>
+                            <div class="w-24 h-5 bg-neutral-300 rounded-default"></div>
                             <div class="w-3/4 h-10 sm:h-12 bg-neutral-300 rounded-lg"></div>
                         </div>
                         <div class="flex flex-col gap-3">
-                            <div class="w-28 h-6 bg-neutral-300 rounded-sm"></div>
+                            <div class="w-28 h-6 bg-neutral-300 rounded-default"></div>
                             <div class="w-full h-13.5 bg-neutral-300 rounded-xl"></div>
                         </div>
                         <div class="flex flex-col gap-4">
@@ -165,7 +165,7 @@ const handleBookClick = payload => {
                             <div class="w-full h-14 bg-neutral-300 rounded-default"></div>
                             <div class="flex items-center justify-center gap-3 p-3 mt-1">
                                 <div class="w-6 h-6 bg-neutral-300 rounded-full shrink-0"></div>
-                                <div class="w-40 h-4 bg-neutral-300 rounded-sm"></div>
+                                <div class="w-40 h-4 bg-neutral-300 rounded-default"></div>
                             </div>
                         </div>
                     </div>

@@ -1,13 +1,12 @@
 <script setup>
 import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
 import { useLoginValidation } from '@/composables/useLoginValidation';
 import { sanitizeAuthPayload } from '@/utils/sanitizers';
 import BaseInput from '@/components/common/BaseInput.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 
-const router = useRouter();
+const emit = defineEmits(['success']);
 const authStore = useAuthStore();
 
 const form = reactive({
@@ -36,11 +35,7 @@ const handleLogin = async () => {
     try {
         await authStore.login(payload);
 
-        if (authStore.userRole === 'admin') {
-            router.push('/admin/dashboard');
-        } else {
-            router.push('/tenant/dashboard');
-        }
+        emit('success', authStore.userRole);
     } catch (err) {
         if (err.response?.status === 401) {
             errorMessage.value = err.response?.data?.message || 'Invalid credentials.';
@@ -64,8 +59,8 @@ const handleLogin = async () => {
         <div class="flex flex-col gap-500">
             <div v-if="errorMessage" class="flex items-center gap-2 p-3 bg-status-error/10 border border-status-error rounded-default text-body-sm text-status-error">
                 <svg class="shrink-0 w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke-width="2" stroke="#DC2626" />
-                    <path d="M12 7V13M12 16.5V17" stroke-width="2" stroke-linecap="round" stroke="#DC2626" />
+                    <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke-width="2" stroke="currentColor" />
+                    <path d="M12 7V13M12 16.5V17" stroke-width="2" stroke-linecap="round" stroke="currentColor" />
                 </svg>
                 <span>{{ errorMessage }}</span>
             </div>

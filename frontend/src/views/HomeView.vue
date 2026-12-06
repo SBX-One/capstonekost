@@ -5,13 +5,19 @@ import RoomTypeSection from '@/components/landing/RoomTypeSection.vue';
 import FeaturedRoomsSection from '@/components/landing/FeaturedRoomsSection.vue';
 import TestimonialSection from '@/components/landing/TestimonialSection.vue';
 import CTASection from '@/components/landing/CTASection.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const goToRooms = (query = {}) => router.push({ name: 'public-rooms', query });
+const goToRoomDetail = id => router.push({ name: 'tenant-room-detail', params: { id } });
 </script>
 
 <template>
-    <HeroSection />
+    <HeroSection @browse="goToRooms()" />
     <AboutSection />
-    <RoomTypeSection />
-    <FeaturedRoomsSection />
+    <RoomTypeSection @browse="goToRooms" @view-room="goToRoomDetail" />
+    <FeaturedRoomsSection @browse="goToRooms()" @view-room="goToRoomDetail" />
     <TestimonialSection />
-    <CTASection />
+    <CTASection @browse="goToRooms()" />
 </template>

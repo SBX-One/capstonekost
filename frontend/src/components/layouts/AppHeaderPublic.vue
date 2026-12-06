@@ -113,7 +113,7 @@ const clearSearch = () => {
                     </router-link>
                 </template>
 
-                <TenantProfileDropdown v-else :user="user" @logout="authStore.logout()" />
+                <TenantProfileDropdown v-else :user="user" @logout="authStore.logout()" @navigate="name => router.push({ name })" />
             </div>
         </nav>
     </header>

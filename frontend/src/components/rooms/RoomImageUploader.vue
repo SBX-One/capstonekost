@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
                         <svg class="w-6 h-6 md:w-7 md:h-7 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
-                        <span v-if="i === 1" class="text-[10px] md:text-xs font-bold text-neutral-400 uppercase tracking-wider">Main</span>
+                        <span v-if="i === 1" class="text-body-sm font-bold text-neutral-400 uppercase tracking-wider">Main</span>
                     </div>
                 </template>
             </div>

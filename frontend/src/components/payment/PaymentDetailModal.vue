@@ -179,14 +179,14 @@ const handleClose = () => {
             <div v-if="isLoading && !payment" role="status" aria-label="Loading payment details" class="flex flex-col gap-6 sm:gap-8 animate-pulse">
                 <div v-if="isAdmin" aria-hidden="true" class="flex items-start justify-between gap-4 shrink-0">
                     <div class="flex flex-col gap-1">
-                        <div class="h-6 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-8 w-36 bg-neutral-200 rounded-md"></div>
+                        <div class="h-6 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-8 w-36 bg-neutral-200 rounded-default"></div>
                     </div>
                     <div class="h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
                 </div>
 
                 <div v-for="section in skeletonSections" :key="section.key" aria-hidden="true" class="flex flex-col gap-3 shrink-0">
-                    <div class="h-7 bg-neutral-200 rounded-md" :class="section.titleWidth"></div>
+                    <div class="h-7 bg-neutral-200 rounded-default" :class="section.titleWidth"></div>
 
                     <div class="bg-surface-default rounded-default py-6 px-4 flex flex-col gap-4">
                         <div
@@ -195,8 +195,8 @@ const handleClose = () => {
                             class="flex items-center justify-between gap-4"
                             :class="section.showDividers ? 'pb-4 border-b border-border-default last:pb-0 last:border-b-0' : ''"
                         >
-                            <div class="h-6 bg-neutral-200 rounded-md" :class="row.labelWidth"></div>
-                            <div :class="['bg-neutral-200', row.isBadge ? 'h-8 rounded-xl shrink-0' : 'h-6 rounded-md', row.valueWidth]"></div>
+                            <div class="h-6 bg-neutral-200 rounded-default" :class="row.labelWidth"></div>
+                            <div :class="['bg-neutral-200', row.isBadge ? 'h-8 rounded-xl shrink-0' : 'h-6 rounded-default', row.valueWidth]"></div>
                         </div>
                     </div>
                 </div>
@@ -264,10 +264,10 @@ const handleClose = () => {
     background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: var(--color-neutral-300, #dcdce2);
+    background: var(--color-neutral-300);
     border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--color-neutral-500, #9b9ba6);
+    background: var(--color-neutral-500);
 }
 </style>

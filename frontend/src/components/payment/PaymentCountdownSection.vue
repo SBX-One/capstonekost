@@ -49,14 +49,14 @@ const timerColorClass = computed(() => {
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-neutral-900 rounded-default p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
                 <span class="text-body-lg text-text-inverse">Remaining Time</span>
-                <time class="text-3xl sm:text-h1 tabular-nums tracking-tight transition-colors" :class="timerColorClass" aria-live="off">
+                <time class="text-h3 sm:text-h1 tabular-nums tracking-tight transition-colors" :class="timerColorClass" aria-live="off">
                     {{ remainingTime }}
                 </time>
             </div>
 
             <div class="bg-neutral-900 rounded-default p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
                 <span class="text-body-lg text-text-inverse">Payment Deadline</span>
-                <strong class="text-3xl sm:text-h1 text-text-inverse tracking-tight">
+                <strong class="text-h3 sm:text-h1 text-text-inverse tracking-tight">
                     {{ deadlineLabel }}
                 </strong>
             </div>

@@ -1,4 +1,5 @@
 <script setup>
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, reactive, watch, nextTick, computed, onMounted } from 'vue';
 import { useRouter, onBeforeRouteLeave } from 'vue-router';
 import { useAdminPayment } from '@/composables/useAdminPayment';
@@ -127,10 +128,7 @@ onMounted(() => {
             </div>
         </header>
 
-        <div v-if="error" role="alert" class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4">
-            <span class="text-body-md">{{ error }}</span>
-            <button type="button" @click="clearError" aria-label="Dismiss error" class="text-body-sm font-semibold cursor-pointer shrink-0 focus:outline-none">Dismiss</button>
-        </div>
+        <ErrorBanner v-if="error" :message="error" dismissible @dismiss="clearError" />
 
         <form @submit.prevent="submitForm" class="flex flex-col gap-8" novalidate>
             <div class="flex flex-col gap-16">

@@ -80,7 +80,7 @@ const isItemActive = item => {
 
         <div class="flex-1 space-y-6 overflow-y-auto overflow-x-hidden transition-all duration-300" :class="isCollapsed ? 'px-2' : 'pr-4'">
             <div>
-                <p v-if="!isCollapsed" class="px-600 mb-100 text-xs font-semibold text-text-disabled tracking-wider uppercase">MENU</p>
+                <p v-if="!isCollapsed" class="px-600 mb-100 text-body-sm font-semibold text-text-disabled tracking-wider uppercase">MENU</p>
                 <nav aria-label="Main menu" class="space-y-1">
                     <AdminSidebarItem
                         v-for="item in menuItems"
@@ -95,7 +95,7 @@ const isItemActive = item => {
             </div>
 
             <div>
-                <p v-if="!isCollapsed" class="px-600 mb-100 text-xs font-semibold text-text-disabled tracking-wider uppercase">GENERAL</p>
+                <p v-if="!isCollapsed" class="px-600 mb-100 text-body-sm font-semibold text-text-disabled tracking-wider uppercase">GENERAL</p>
                 <nav aria-label="General menu" class="space-y-1">
                     <AdminSidebarItem
                         v-for="item in generalItems"

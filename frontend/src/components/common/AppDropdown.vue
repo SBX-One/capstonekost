@@ -284,10 +284,10 @@ onUnmounted(() => {
     background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #e5e5e5;
+    background-color: var(--color-neutral-300);
     border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #d4d4d4;
+    background-color: var(--color-neutral-400);
 }
 </style>

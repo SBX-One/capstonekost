@@ -1,5 +1,8 @@
 <script setup>
 import RegisterForm from '@/components/auth/RegisterForm.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 </script>
 
 <template>
@@ -8,5 +11,5 @@ import RegisterForm from '@/components/auth/RegisterForm.vue';
         <p class="text-body-lg text-text-secondary">Find a room that feels like home</p>
     </div>
 
-    <RegisterForm />
+    <RegisterForm @success="router.push('/login')" />
 </template>

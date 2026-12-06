@@ -4,7 +4,7 @@ import AppDrawer from '@/components/common/AppDrawer.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import RoomStatusBadge from '@/components/common/RoomStatusBadge.vue';
 import FacilityIcon from '@/components/common/FacilityIcon.vue';
-import BookingDetailSection from '@/components/booking/BookingDetailSection.vue';
+import DetailSectionCard from '@/components/common/DetailSectionCard.vue';
 import { normalizeImages, ROOM_FALLBACK_IMAGE } from '@/utils/imageUtils';
 import { formatRupiah, formatDate, formatDuration } from '@/utils/formatters';
 
@@ -103,7 +103,7 @@ function handleImageError(event) {
             <div class="relative w-full aspect-video rounded-default overflow-hidden border border-border-default bg-neutral-100">
                 <img :key="primaryImage" :src="primaryImage" :alt="roomTitle" class="w-full h-full object-cover" @error="handleImageError" />
                 <div v-if="roomStatus" class="absolute top-3 right-3">
-                    <RoomStatusBadge :status="roomStatus" class="shadow-sm" />
+                    <RoomStatusBadge :status="roomStatus" class="shadow-default" />
                 </div>
             </div>
 
@@ -123,7 +123,7 @@ function handleImageError(event) {
             </div>
         </section>
 
-        <BookingDetailSection title="Room Information">
+        <DetailSectionCard title="Room Information">
             <div class="flex justify-between items-center text-body-md">
                 <span class="text-text-secondary">Room type</span>
                 <span class="text-text-primary">{{ roomTitle }}</span>
@@ -136,7 +136,7 @@ function handleImageError(event) {
                 <span class="text-text-secondary">Currently Status</span>
                 <span class="text-text-primary capitalize">{{ roomStatus || '-' }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
         <template v-if="isOccupied">
             <div v-if="isLoading && !tenantInfo" class="flex flex-col gap-6 animate-pulse">
@@ -151,7 +151,7 @@ function handleImageError(event) {
             </div>
 
             <template v-else>
-                <BookingDetailSection v-if="tenantInfo" title="Tenant Information">
+                <DetailSectionCard v-if="tenantInfo" title="Tenant Information">
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Name</span>
                         <span class="text-text-primary text-right max-w-[60%] truncate">{{ tenantInfo.name || '-' }}</span>
@@ -172,9 +172,9 @@ function handleImageError(event) {
                         <span class="text-text-secondary">Move-out date</span>
                         <span class="text-text-primary">{{ moveOut }}</span>
                     </div>
-                </BookingDetailSection>
+                </DetailSectionCard>
 
-                <BookingDetailSection v-if="rentalPayment" title="Rental and Payment">
+                <DetailSectionCard v-if="rentalPayment" title="Rental and Payment">
                     <div class="flex justify-between items-center text-body-md">
                         <span class="text-text-secondary">Monthly Rent</span>
                         <span class="text-text-primary">{{ monthlyRent }}</span>
@@ -191,24 +191,24 @@ function handleImageError(event) {
                         <span class="text-text-secondary">Next payment due</span>
                         <span class="text-text-primary">{{ nextPaymentDue }}</span>
                     </div>
-                </BookingDetailSection>
+                </DetailSectionCard>
             </template>
         </template>
 
-        <BookingDetailSection v-if="utilities.length" title="Utilities">
+        <DetailSectionCard v-if="utilities.length" title="Utilities">
             <div v-for="util in utilities" :key="util.id || util.name" class="flex justify-between items-center gap-4 text-body-md">
                 <span class="text-text-secondary shrink-0">{{ util.name }}</span>
                 <span class="text-text-primary text-right">{{ util.information || '-' }}</span>
             </div>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection title="Description Room">
+        <DetailSectionCard title="Description Room">
             <p class="text-body-md text-text-primary leading-relaxed">{{ roomData.description || '-' }}</p>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
-        <BookingDetailSection title="Rules Room">
+        <DetailSectionCard title="Rules Room">
             <p class="text-body-md text-text-primary leading-relaxed">{{ roomData.rules || '-' }}</p>
-        </BookingDetailSection>
+        </DetailSectionCard>
 
         <template #footer>
             <BaseButton v-if="isOccupied" variant="primary" block size="md" @click="emit('view-complaints', roomData)">View Detail Complaints</BaseButton>

@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAdminPayment } from '@/composables/useAdminPayment';
@@ -181,16 +183,11 @@ onUnmounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
-        <header class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-16">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Payment Management</h1>
-                <p class="text-body-lg text-text-secondary">Manage and track tenant payment transactions</p>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0">
+        <PageHeader title="Payment Management" subtitle="Manage and track tenant payment transactions">
+            <template #actions>
                 <BaseButton variant="secondary" size="md" @click="handleOpenExportModal"> Export Data </BaseButton>
-            </div>
-        </header>
+            </template>
+        </PageHeader>
 
         <section aria-labelledby="payment-transactions-heading">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
@@ -209,14 +206,7 @@ onUnmounted(() => {
                 </BaseButton>
             </div>
 
-            <div
-                v-if="error && !isDetailModalOpen && !isExportModalOpen"
-                role="alert"
-                class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4"
-            >
-                <span class="text-body-md">{{ error }}</span>
-                <button type="button" @click="loadPayments()" class="text-sm font-semibold cursor-pointer shrink-0 focus:outline-none">Retry</button>
-            </div>
+        <ErrorBanner v-if="error && !isDetailModalOpen && !isExportModalOpen" :message="error" retryable @retry="loadPayments()" />
 
             <div class="mb-8">
                 <AdminPaymentTable :payments="formattedPayments" :is-loading="isFetching" @view="handleViewDetail" />

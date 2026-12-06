@@ -97,7 +97,7 @@ const handleImageError = event => {
                 </svg>
             </button>
 
-            <div class="absolute bottom-4 right-4 lg:hidden bg-neutral-900/60 text-white text-xs font-medium px-3 py-1 rounded-full backdrop-blur-sm">
+            <div class="absolute bottom-4 right-4 lg:hidden bg-neutral-900/60 text-white text-body-sm font-medium px-3 py-1 rounded-full backdrop-blur-sm">
                 {{ activeIndex + 1 }} / {{ sortedImages.length }}
             </div>
         </div>

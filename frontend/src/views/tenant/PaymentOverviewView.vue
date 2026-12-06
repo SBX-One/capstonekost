@@ -1,4 +1,6 @@
 <script setup>
+import PageHeader from '@/components/common/PageHeader.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTenantPayment } from '@/composables/useTenantPayment';
@@ -176,16 +178,13 @@ onUnmounted(() => {
 
 <template>
     <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
-        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-16">
-            <div class="flex flex-col gap-1">
-                <h1 class="text-h2 text-text-primary tracking-tight">Payment Overview</h1>
-                <p class="text-body-lg text-text-secondary">Your bookings and their individual payment summaries.</p>
-            </div>
-
-            <span class="text-body-lg text-text-secondary shrink-0 sm:pt-1" aria-live="polite">
-                {{ bookingCountLabel }}
-            </span>
-        </header>
+        <PageHeader title="Payment Overview" subtitle="Your bookings and their individual payment summaries.">
+            <template #actions>
+                <span class="text-body-lg text-text-secondary shrink-0 sm:pt-1" aria-live="polite">
+                    {{ bookingCountLabel }}
+                </span>
+            </template>
+        </PageHeader>
 
         <div role="tablist" aria-label="Filter payment status" class="flex flex-wrap items-center gap-2 mb-6">
             <button
@@ -205,19 +204,12 @@ onUnmounted(() => {
             </button>
         </div>
 
-        <div
-            v-if="error && !isDetailModalOpen"
-            role="alert"
-            class="mb-6 p-4 rounded-default bg-status-error-bg border border-status-error text-status-error flex items-center justify-between gap-4 animate-fade-in"
-        >
-            <span class="text-body-md">{{ error }}</span>
-            <button type="button" @click="loadPayments()" class="text-label-btn-md cursor-pointer shrink-0 focus-visible:outline-none">Retry</button>
-        </div>
+        <ErrorBanner v-if="error && !isDetailModalOpen" :message="error" retryable @retry="loadPayments()" />
 
         <div v-if="isFetching && formattedPayments.length === 0" class="flex flex-col gap-6 mb-8 animate-pulse" aria-busy="true" aria-label="Loading payment overview">
             <div v-for="i in 3" :key="'payment-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-6 flex flex-col gap-4">
                 <div class="flex items-start justify-between gap-4">
-                    <div class="h-8 w-44 bg-neutral-200 rounded-md"></div>
+                    <div class="h-8 w-44 bg-neutral-200 rounded-default"></div>
                     <div class="h-6 w-20 bg-neutral-200 rounded-full shrink-0"></div>
                 </div>
 
@@ -225,13 +217,13 @@ onUnmounted(() => {
 
                 <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-12">
                     <div class="flex flex-col gap-1 min-w-0">
-                        <div class="h-5 w-36 bg-neutral-200 rounded-md"></div>
-                        <div class="h-10 w-52 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
+                        <div class="h-10 w-52 bg-neutral-200 rounded-default"></div>
                     </div>
 
                     <div class="flex flex-col gap-1 min-w-0">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-8 w-36 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-8 w-36 bg-neutral-200 rounded-default"></div>
                     </div>
                 </div>
 
@@ -239,18 +231,18 @@ onUnmounted(() => {
 
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-7 w-44 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-7 w-44 bg-neutral-200 rounded-default"></div>
                     </div>
 
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-md"></div>
-                        <div class="h-7 w-28 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
+                        <div class="h-7 w-28 bg-neutral-200 rounded-default"></div>
                     </div>
 
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-24 bg-neutral-200 rounded-md"></div>
-                        <div class="h-7 w-24 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-24 bg-neutral-200 rounded-default"></div>
+                        <div class="h-7 w-24 bg-neutral-200 rounded-default"></div>
                     </div>
                 </div>
 
@@ -258,8 +250,8 @@ onUnmounted(() => {
 
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-36 bg-neutral-200 rounded-md"></div>
-                        <div class="h-8 w-32 bg-neutral-200 rounded-md"></div>
+                        <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
+                        <div class="h-8 w-32 bg-neutral-200 rounded-default"></div>
                     </div>
 
                     <div class="h-9 w-24 bg-neutral-200 rounded-xl"></div>

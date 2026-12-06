@@ -1,12 +1,7 @@
 <script setup>
-import { useRouter } from 'vue-router';
 import BaseButton from '@/components/common/BaseButton.vue';
 
-const router = useRouter();
-
-const navigateToKatalog = () => {
-    router.push({ name: 'public-rooms' });
-};
+defineEmits(['browse']);
 </script>
 
 <template>
@@ -32,7 +27,7 @@ const navigateToKatalog = () => {
                 />
                 <div class="absolute inset-0 bg-black/15 transition-colors duration-500 group-hover:bg-black/25 pointer-events-none"></div>
                 <div class="absolute inset-0 flex items-center justify-center z-10">
-                    <BaseButton variant="primary" size="lg" class="shadow-xl hover:scale-105 hover:shadow-2xl transition-all! duration-300!" @click="navigateToKatalog"> Get Started </BaseButton>
+                    <BaseButton variant="primary" size="lg" class="shadow-default hover:scale-105 transition-all! duration-300!" @click="$emit('browse')"> Get Started </BaseButton>
                 </div>
             </figure>
         </div>
