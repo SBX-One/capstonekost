@@ -140,7 +140,7 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isRoomFetching">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isRoomFetching">
         <PageHeader title="Book Your Room" subtitle="Fill in your details and select your preferred stay dates to submit your booking request.">
             <template #back>
                 <button @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer rounded-default focus-ring">

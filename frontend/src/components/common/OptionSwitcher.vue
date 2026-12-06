@@ -133,7 +133,7 @@ watch(
         <div ref="containerRef" role="radiogroup" :aria-label="ariaLabel" class="relative inline-flex items-center p-1 bg-neutral-100 rounded-full select-none whitespace-nowrap" @keydown="onKeyDown">
             <div
                 class="absolute top-1 bottom-1 left-0 rounded-full bg-neutral-900 pointer-events-none shadow-default will-change-transform"
-                :class="isAnimated ? 'transition-[transform,opacity] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]' : 'transition-none'"
+                :class="isAnimated ? 'transition-[translate,scale,transform,opacity] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]' : 'transition-none'"
                 :style="indicatorStyle"
                 aria-hidden="true"
             />
@@ -150,7 +150,7 @@ watch(
                 :aria-checked="getVal(option) === modelValue"
                 :tabindex="getVal(option) === modelValue ? 0 : -1"
                 class="relative z-10 px-5 tablet:px-6 py-2 tablet:py-3 rounded-full text-h5 font-medium transition-colors duration-300 focus:outline-none"
-                :class="[getVal(option) === modelValue ? 'text-text-inverse font-semibold' : 'text-text-primary active:scale-95']"
+                :class="[getVal(option) === modelValue ? 'text-text-inverse font-semibold' : 'text-text-primary active:scale-[0.97]']"
                 @click="selectOption(option)"
             >
                 {{ getLabel(option) }}

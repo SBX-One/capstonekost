@@ -81,7 +81,7 @@ export const useTenantPaymentStore = defineStore('tenantPayment', () => {
             };
 
             const cleanParams = Object.fromEntries(
-                Object.entries(rawParams).filter(([_, value]) => value !== '' && value !== undefined && value !== null)
+                Object.entries(rawParams).filter(([, value]) => value !== '' && value !== undefined && value !== null)
             );
 
             const response = await apiClient.get('/tenant/payments', {

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'aos/dist/aos.css';
 
 body {
     font-family: var(--font-sans);
@@ -168,3 +169,10 @@ body {
 @utility link-footer {
     @apply text-body-md tablet:text-body-lg font-medium text-neutral-300 hover:text-neutral-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-50 rounded-sm w-fit inline-block;
 }
+
+/* --- AOS: subtle 16px reveal offset instead of default 100px --- */
+[data-aos='fade-up'] { transform: translate3d(0, 16px, 0); }
+[data-aos='fade-down'] { transform: translate3d(0, -16px, 0); }
+[data-aos='fade-left'] { transform: translate3d(16px, 0, 0); }
+[data-aos='fade-right'] { transform: translate3d(-16px, 0, 0); }
+[data-aos^='fade'].aos-animate { transform: translate3d(0, 0, 0); }

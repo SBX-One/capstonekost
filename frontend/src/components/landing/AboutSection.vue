@@ -5,7 +5,7 @@
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> About Us </span>
 
         <div class="flex flex-col items-center gap-500 tablet:gap-900 w-full">
-            <div class="flex flex-col items-start laptop-sm:items-center text-left laptop-sm:text-center max-w-prose laptop-sm:max-w-3xl w-full gap-5 tablet:gap-6 self-start laptop-sm:self-center">
+            <div data-aos="fade-up" class="flex flex-col items-start laptop-sm:items-center text-left laptop-sm:text-center max-w-prose laptop-sm:max-w-3xl w-full gap-5 tablet:gap-6 self-start laptop-sm:self-center">
                 <h2 id="about-heading" class="text-h3 tablet:text-h2 text-text-primary tracking-tight leading-snug text-balance">More Than Just a Place to Stay</h2>
                 <p class="text-body-md tablet:text-body-lg text-text-secondary text-pretty">
                     KOSANMU is a modern boarding house created to provide a comfortable, practical, and welcoming place to live. We offer different room options and essential facilities to support
@@ -13,7 +13,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-3 items-center gap-4 tablet:gap-5 laptop-sm:gap-6 w-full max-w-xl tablet:max-w-2xl laptop:max-w-4xl">
+            <div data-aos="fade-up" data-aos-delay="75" class="grid grid-cols-3 items-center gap-4 tablet:gap-5 laptop-sm:gap-6 w-full max-w-xl tablet:max-w-2xl laptop:max-w-4xl">
                 <div class="flex flex-col gap-3 tablet:gap-4 laptop-sm:gap-5">
                     <div class="relative w-full aspect-square overflow-hidden rounded-xl">
                         <img

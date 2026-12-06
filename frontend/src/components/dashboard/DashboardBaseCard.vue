@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <section class="bg-surface-default rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col w-full min-w-0 h-full">
+    <section class="transition-[border-color,box-shadow] duration-300 ease-smooth border border-border-default hover:shadow-default bg-surface-default rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col w-full min-w-0 h-full">
         <header class="flex flex-col mobile:flex-row mobile:items-center mobile:justify-between gap-300 mb-300 mobile-sm:mb-400">
             <div class="flex flex-col min-w-0">
                 <h3 class="text-h5 mobile-sm:text-h4 text-text-primary wrap-break-word">{{ title }}</h3>

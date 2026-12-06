@@ -41,7 +41,7 @@ const status = computed(() => props.booking.booking_records?.status || 'pending'
 </script>
 
 <template>
-    <tr class="border-b border-border-default last:border-none transition-colors" :class="isDashboard ? '' : 'hover:bg-neutral-50/80'">
+    <tr class="border-b border-border-default last:border-none transition-colors duration-200 ease-smooth" :class="isDashboard ? '' : 'hover:bg-neutral-50/80'">
         <td v-if="!isDashboard" class="py-4 px-4 align-middle w-10">
             <input
                 type="checkbox"

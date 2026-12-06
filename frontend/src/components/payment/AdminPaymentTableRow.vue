@@ -11,7 +11,7 @@ defineEmits(['view']);
 </script>
 
 <template>
-    <tr class="border-b border-border-default last:border-none hover:bg-neutral-50/80 transition-colors">
+    <tr class="border-b border-border-default last:border-none hover:bg-neutral-50/80 transition-colors duration-200 ease-smooth">
         <td class="py-4 px-4 align-middle text-body-md text-text-primary font-medium max-w-52 truncate" :title="payment.tenantName">
             {{ payment.tenantName }}
         </td>

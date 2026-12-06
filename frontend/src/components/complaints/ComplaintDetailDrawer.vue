@@ -193,7 +193,7 @@ function closeImagePreview() {
                         :aria-label="`Preview attached photo ${idx + 1}`"
                         class="group relative w-full aspect-16/10 rounded-default overflow-hidden bg-neutral-200 focus-visible:outline-none cursor-pointer"
                     >
-                        <img :src="photoUrl" :alt="`${issue.title} attachment ${idx + 1}`" loading="lazy" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" />
+                        <img :src="photoUrl" :alt="`${issue.title} attachment ${idx + 1}`" loading="lazy" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]" />
                     </button>
                 </div>
             </section>
@@ -220,7 +220,7 @@ function closeImagePreview() {
                                 :src="respImgUrl"
                                 :alt="`Admin response evidence ${idx + 1}`"
                                 loading="lazy"
-                                class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+                                class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
                             />
                         </button>
                     </div>

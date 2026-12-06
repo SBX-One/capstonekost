@@ -123,7 +123,7 @@ const variantClasses = computed(() => {
                 :required="required"
                 :rows="rows"
                 @blur="$emit('blur', $event)"
-                class="w-full text-body-md rounded-default border transition-colors duration-200 focus:outline-none resize-y min-h-20 max-h-80"
+                class="w-full text-body-md rounded-default border transition-[border-color,box-shadow,background-color] duration-200 ease-smooth focus:outline-none resize-y min-h-20 max-h-80"
                 :class="[sizeClasses, variantClasses, { 'pr-1000': showIconRight || $slots['icon-right'] }]"
             ></textarea>
 
@@ -136,7 +136,7 @@ const variantClasses = computed(() => {
                 :disabled="disabled"
                 :required="required"
                 @blur="$emit('blur', $event)"
-                class="w-full text-body-md rounded-default border transition-colors duration-200 focus:outline-none"
+                class="w-full text-body-md rounded-default border transition-[border-color,box-shadow,background-color] duration-200 ease-smooth focus:outline-none"
                 :class="[sizeClasses, variantClasses, { 'pr-1000': showIconRight || $slots['icon-right'] }, { 'pl-10.5': $slots['icon-left'] || $slots['prefix'] }]"
             />
 

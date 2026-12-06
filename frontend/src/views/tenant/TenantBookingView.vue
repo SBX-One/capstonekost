@@ -170,7 +170,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <div class="mb-500 tablet:mb-900">
             <TenantBookingHero @action="navigateToBrowseRooms" />
         </div>
@@ -185,12 +185,12 @@ onMounted(async () => {
         </div>
 
         <template v-else>
-            <section v-if="recentBooking" class="mb-14">
+            <section v-if="recentBooking" v-reveal class="mb-14">
                 <h2 class="text-h2 text-text-primary mb-6">Recent Booking</h2>
                 <TenantBookingCard :booking="recentBooking" @view-details="handleView" @cancel="handleCancelInitiation($event, false)" @rebook="handleRebook" @pay-now="handlePayNow" />
             </section>
 
-            <section v-if="historyBookings.length > 0" class="mb-8">
+            <section v-if="historyBookings.length > 0" v-reveal="{ delay: 75 }" class="mb-8">
                 <h2 class="text-h2 text-text-primary mb-6">Booking History</h2>
                 <div class="flex flex-col gap-6">
                     <TenantBookingCard

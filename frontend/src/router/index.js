@@ -1,3 +1,5 @@
+import { nextTick } from 'vue';
+import AOS from 'aos';
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
 import { setPageMeta } from '@/utils/seo';
@@ -202,16 +204,10 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior(to, from, savedPosition) {
-        if (to.hash) {
-            return {
-                el: to.hash,
-                behavior: 'smooth',
-            };
-        }
-        if (savedPosition) {
-            return savedPosition;
-        }
-        return { top: 0, behavior: 'smooth' };
+        if (savedPosition) return savedPosition;
+        if (to.hash) return { el: to.hash, behavior: 'smooth' };
+        if (to.path === from.path) return false;
+        return { top: 0, left: 0, behavior: 'instant' };
     },
 });
 
@@ -243,7 +239,13 @@ router.beforeEach(to => {
     return true;
 });
 
-router.afterEach(to => {
+router.afterEach((to, from) => {
+    nextTick(() => {
+        if (!to.hash && to.path !== from.path) {
+            document.querySelector('main')?.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+        setTimeout(() => AOS.refresh(), 100);
+    });
     const matched = [...to.matched].reverse();
     const pickMeta = key => matched.find(record => record.meta?.[key])?.meta?.[key];
     const pageTitle = pickMeta('title');

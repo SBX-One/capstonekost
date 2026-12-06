@@ -23,7 +23,7 @@ watch(
 </script>
 
 <template>
-    <article :aria-labelledby="`complaint-title-${complaint.id}`" class="bg-neutral-100 rounded-default p-4 mobile-sm:p-5 tablet:p-6 flex flex-col gap-4 mobile-sm:gap-6">
+    <article :aria-labelledby="`complaint-title-${complaint.id}`" class="transition-[border-color,box-shadow] duration-300 ease-smooth border border-border-default hover:shadow-default bg-neutral-100 rounded-default p-4 mobile-sm:p-5 tablet:p-6 flex flex-col gap-4 mobile-sm:gap-6">
         <div class="flex flex-col mobile:flex-row mobile:items-start justify-between gap-4 mobile:gap-5">
             <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-5 flex-1 min-w-0">
                 <div class="w-full mobile:w-56 tablet:w-60 aspect-16/10 rounded-default overflow-hidden shrink-0 bg-neutral-200 flex items-center justify-center">

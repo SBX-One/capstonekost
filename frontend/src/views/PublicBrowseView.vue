@@ -10,6 +10,7 @@ import EmptyState from '@/components/common/EmptyState.vue';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { SearchX, BedDouble } from 'lucide-vue-next';
 
+import { useAosRefresh } from '@/composables/useAosRefresh';
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useRoomFilter } from '@/composables/useRoomFilter';
 import { usePagination } from '@/composables/usePagination';
@@ -26,6 +27,8 @@ function scrollAfterPagination() {
 }
 
 const { rooms, isFetching, totalCount, error, fetchTenantRooms, navigateToDetail } = useTenantRoom();
+
+useAosRefresh(rooms);
 
 const ITEMS_PER_PAGE = 9;
 
@@ -118,7 +121,9 @@ onMounted(() => {
                 </template>
 
                 <template v-else-if="rooms.length > 0">
-                    <RoomCard v-for="room in rooms" :key="room.id" :room="room" @view="navigateToDetail" />
+                    <div v-for="(room, i) in rooms" :key="room.id" data-aos="fade-up" :data-aos-delay="(i % 3) * 75">
+                        <RoomCard :room="room" @view="navigateToDetail" />
+                    </div>
                 </template>
 
                 <template v-else-if="!error">

@@ -104,7 +104,7 @@ watch(
 onBeforeRouteLeave((to, from, next) => {
     if (isFormDirty.value) {
         const answer = window.confirm('You have unsaved changes. Are you sure you want to leave this page?');
-        answer ? next() : next(false);
+        next(answer ? undefined : false);
     } else {
         next();
     }
@@ -199,7 +199,7 @@ const submitForm = async () => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <div class="flex flex-col gap-1 mb-500 tablet:mb-900">
             <h1 class="text-h2 text-text-primary tracking-tight">Edit Room</h1>
             <p class="text-body-lg text-text-secondary">Update room details, facilities, pricing, and photos.</p>

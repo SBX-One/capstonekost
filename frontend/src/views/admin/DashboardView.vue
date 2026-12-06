@@ -48,7 +48,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-500 tablet:mb-900">
             <div class="flex flex-col gap-1">
                 <h1 class="text-h2 text-text-primary tracking-tight">Dashboard Overview</h1>
@@ -116,7 +116,7 @@ onMounted(() => {
         <ErrorBanner v-else-if="error" title="Couldn't load dashboard data" :message="error" retryable @retry="fetchDashboardData" />
 
         <template v-else-if="dashboardData">
-            <section class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mb-6">
+            <section v-reveal class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mb-6">
                 <DashboardMetricCard label="TOTAL ROOMS" :value="metrics.total_rooms" description="Registered rooms" @click-action="goToPage('admin-rooms')" />
                 <DashboardMetricCard label="ACTIVE BOOKINGS" :value="metrics.active_bookings" description="Currently active" @click-action="goToPage('admin-bookings')" />
                 <DashboardMetricCard
@@ -127,7 +127,7 @@ onMounted(() => {
                 />
             </section>
 
-            <section class="grid grid-cols-1 tablet:grid-cols-2 gap-4 mb-6">
+            <section v-reveal="{ delay: 75 }" class="grid grid-cols-1 tablet:grid-cols-2 gap-4 mb-6">
                 <RoomOccupancyChart :total-rooms="occupancy.total" :occupied="occupancy.occupied" :available="occupancy.available" />
                 <BookingStatusChart
                     :pending="bookingStatusOverview.pending"
@@ -139,7 +139,7 @@ onMounted(() => {
                 />
             </section>
 
-            <section>
+            <section v-reveal="{ delay: 150 }">
                 <DashboardBaseCard title="Recent Bookings" subtitle="Latest bookings requests and their current status">
                     <template #action>
                         <button

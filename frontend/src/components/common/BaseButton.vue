@@ -63,7 +63,7 @@ const variantClasses = computed(() => {
     <button
         :type="type"
         :disabled="disabled || variant === 'disabled'"
-        class="inline-flex items-center justify-center gap-100 max-w-full min-w-0 text-center rounded-xl font-semibold transition-colors duration-200 focus:outline-none [&>svg]:shrink-0"
+        class="inline-flex items-center justify-center gap-100 max-w-full min-w-0 text-center rounded-xl font-semibold transition-[color,background-color,border-color,translate,scale,transform] duration-150 ease-smooth transform-gpu enabled:active:scale-[0.97] motion-reduce:transform-none focus:outline-none [&>svg]:shrink-0"
         :class="[sizeClasses, variantClasses, block ? 'w-full' : 'w-fit', disabled || variant === 'disabled' ? 'cursor-not-allowed' : 'cursor-pointer']"
     >
         <slot name="icon-left" />

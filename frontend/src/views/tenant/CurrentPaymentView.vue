@@ -136,7 +136,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetchingCurrent">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isFetchingCurrent">
         <PageHeader title="Current Payment" subtitle="Review and complete payment setup for this booking">
             <template #back>
                 <button type="button" @click="handleBack" class="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors w-fit cursor-pointer rounded-default focus-ring">

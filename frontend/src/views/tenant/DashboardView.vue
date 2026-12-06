@@ -24,7 +24,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <div class="mb-8">
             <TenantHero
                 label="OVERVIEW"
@@ -81,13 +81,13 @@ onMounted(() => {
 
         <template v-else-if="dashboardData">
 
-            <section class="grid grid-cols-1 tablet:grid-cols-3 gap-6 mb-8">
+            <section v-reveal class="grid grid-cols-1 tablet:grid-cols-3 gap-6 mb-8">
                 <TenantMetricCard icon-name="door" :value="`${dashboardData.metrics?.active_room || 0} Room${dashboardData.metrics?.active_room > 1 ? 's' : ''}`" label="Active Room" />
                 <TenantMetricCard icon-name="clock" :value="`${dashboardData.metrics?.pending_room || 0} Room${dashboardData.metrics?.pending_room > 1 ? 's' : ''}`" label="Pending Room" />
                 <TenantMetricCard icon-name="invoice" :value="formatRupiah(dashboardData.metrics?.this_month_bill_amount)" label="This Month's Bill" />
             </section>
 
-            <section class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 desktop-lg:gap-8">
+            <section v-reveal="{ delay: 75 }" class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 desktop-lg:gap-8">
                 <div class="laptop-sm:col-span-2 flex flex-col gap-4">
                     <header class="flex items-center justify-between pb-2 border-b border-border-default tablet:border-none tablet:pb-0">
                         <h2 class="text-body-md text-text-primary tracking-tight">Booking History</h2>

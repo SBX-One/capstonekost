@@ -13,7 +13,7 @@ defineEmits(['view-detail']);
 </script>
 
 <template>
-    <article class="w-full min-w-0 bg-neutral-100 rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col gap-400">
+    <article class="transition-[border-color,box-shadow] duration-300 ease-smooth border border-border-default hover:shadow-default w-full min-w-0 bg-neutral-100 rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col gap-400">
         <header class="flex flex-col mobile-sm:flex-row mobile-sm:items-center mobile-sm:justify-between gap-200">
             <h2 class="text-h4 text-text-primary tracking-tight wrap-break-word min-w-0">
                 {{ payment.title }}

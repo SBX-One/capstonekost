@@ -248,7 +248,7 @@ onBeforeUnmount(() => {
                     <div class="absolute inset-0 transition-colors duration-300" :class="activePreviewIndex === i - 1 ? 'bg-transparent' : 'bg-black/20 hover:bg-black/10'"></div>
                 </template>
                 <template v-else>
-                    <div class="flex flex-col items-center justify-center w-full h-full gap-1.5 p-2 transition-transform duration-300 group-hover:scale-110">
+                    <div class="flex flex-col items-center justify-center w-full h-full gap-1.5 p-2 transition-transform duration-300 group-hover:scale-105">
                         <svg class="w-6 h-6 tablet:w-7 tablet:h-7 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>

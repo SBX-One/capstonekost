@@ -290,7 +290,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isFetching">
         <PageHeader title="Reported Issues" subtitle="Monitor reported issues and ensure every concern is properly addressed." />
 
         <section aria-label="Reported issues management">
@@ -315,7 +315,7 @@ onUnmounted(() => {
         <ErrorBanner v-if="error && !isDetailDrawerOpen && !isActionModalOpen" :message="error" retryable @retry="loadIssues()" />
         <ErrorBanner v-else-if="deepLinkError && !isDetailDrawerOpen" :message="deepLinkError" />
 
-            <div class="mb-8">
+            <div v-reveal class="mb-8">
                 <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filters="handleFilterSelect('all')" />
             </div>
 

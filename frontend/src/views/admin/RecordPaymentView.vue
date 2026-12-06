@@ -100,7 +100,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <PageHeader title="Recorded Payments" subtitle="Record a tenant's payment transaction">
             <template #back>
                 <button

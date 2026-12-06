@@ -79,13 +79,13 @@ const handleCardClick = () => {
 <template>
     <article
         @click="handleCardClick"
-        class="group relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-transform duration-500 ease-out hover:-translate-y-1.5 hover:shadow-default flex flex-col justify-between p-5 tablet:p-6"
+        class="group relative w-full h-87.5 mobile-sm:h-92.5 tablet:h-97.5 laptop:h-[400px] desktop:h-105 rounded-xl overflow-hidden shadow-default cursor-pointer select-none transition-[translate,scale,transform,box-shadow] duration-250 ease-smooth transform-gpu hover:-translate-y-1 hover:shadow-default active:scale-[0.98] motion-reduce:transform-none flex flex-col justify-between p-5 tablet:p-6"
         :aria-label="`Room card: ${displayTitle}, Room ${room.name}`"
     >
         <img
             :src="primaryImage || ROOM_FALLBACK_IMAGE"
             :alt="`Interior of ${displayTitle} - Room ${room.name}`"
-            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 will-change-transform"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-smooth transform-gpu group-hover:scale-[1.03]"
             loading="lazy"
             decoding="async"
             width="400"

@@ -53,7 +53,7 @@ const formattedFacilities = computed(() => {
 </script>
 
 <template>
-    <tr class="hover:bg-neutral-50/80 transition-colors border-b border-border-default last:border-none">
+    <tr class="hover:bg-neutral-50/80 transition-colors duration-200 ease-smooth border-b border-border-default last:border-none">
         <td class="py-4 px-4 align-middle w-10">
             <input
                 type="checkbox"

@@ -177,10 +177,11 @@ onUnmounted(() => {
         clearTimeout(scrollTimeoutId);
     }
 });
+
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isFetching">
         <PageHeader title="Payment Overview" subtitle="Your bookings and their individual payment summaries.">
             <template #actions>
                 <span class="text-body-lg text-text-secondary shrink-0 mobile:pt-1" aria-live="polite">
@@ -215,7 +216,9 @@ onUnmounted(() => {
 
         <template v-else-if="formattedPayments.length > 0">
             <section aria-label="Payment records list" class="flex flex-col gap-300 mobile-sm:gap-400 mb-500 transition-opacity duration-150" :class="isFetching ? 'opacity-60 pointer-events-none' : 'opacity-100'">
-                <PaymentOverviewCard v-for="item in formattedPayments" :key="item.id" :payment="item" @view-detail="handleViewDetail" />
+                <div v-for="(item, i) in formattedPayments" :key="item.id" v-reveal="{ delay: (i % 3) * 75 }">
+                    <PaymentOverviewCard :payment="item" @view-detail="handleViewDetail" />
+                </div>
             </section>
 
             <div v-if="safeTotalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between gap-4">

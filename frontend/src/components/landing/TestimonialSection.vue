@@ -56,14 +56,14 @@ const featuredTestimonial = ref({
     <section aria-labelledby="testimonial-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col items-center gap-500 tablet:gap-800">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Testimonials </span>
         <div class="flex flex-col gap-500 tablet:gap-800 w-full">
-            <h2 id="testimonial-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight leading-snug text-balance">What Our Tenant Says</h2>
-            <div class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-400 tablet:gap-500 w-full items-stretch">
+            <h2 id="testimonial-heading" data-aos="fade-up" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight leading-snug text-balance">What Our Tenant Says</h2>
+            <div data-aos="fade-up" data-aos-delay="75" class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-400 tablet:gap-500 w-full items-stretch">
                 <article class="laptop-sm:col-span-1 relative rounded-xl overflow-hidden group w-full aspect-3/4 laptop-sm:aspect-auto laptop-sm:h-full min-h-125 flex flex-col isolation-auto">
                     <img
                         :src="featuredTestimonial.image"
                         alt="Samantha Rachel, KOSANMU tenant" width="800" height="1200"
                         loading="lazy" decoding="async"
-                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-1200 ease-out group-hover:scale-105"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-smooth transform-gpu group-hover:scale-[1.03]"
                     />
 
                     <div class="absolute inset-x-0 bottom-0 h-[65%] bg-linear-to-t from-black/95 via-black/50 to-transparent pointer-events-none transition-opacity duration-500 z-10"></div>
@@ -96,7 +96,7 @@ const featuredTestimonial = ref({
                     <article
                         v-for="testi in testimonials"
                         :key="testi.id"
-                        class="bg-neutral-100 rounded-xl p-400 flex flex-col gap-6 transition-transform duration-300 hover:-translate-y-1 h-full"
+                        class="bg-neutral-100 rounded-xl p-400 flex flex-col gap-6 transition-transform duration-250 ease-smooth transform-gpu hover:-translate-y-1 motion-reduce:transform-none h-full"
                     >
                         <div class="text-action-disabled select-none pointer-events-none">
                             <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">

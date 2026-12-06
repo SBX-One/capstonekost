@@ -48,9 +48,9 @@ const stateClasses = computed(() => {
         class="group flex w-full min-w-0 items-center overflow-hidden rounded-lg p-200 text-h5 select-none cursor-pointer transition-[background-color,color,box-shadow] duration-300 ease-smooth motion-reduce:transition-none focus-ring"
         :class="stateClasses"
     >
-        <AppIcon class="shrink-0 transition-transform duration-300 ease-smooth motion-reduce:transition-none group-hover:scale-110" :name="iconName" :is-active="isActive" />
+        <AppIcon class="shrink-0 transition-[translate,scale,transform] duration-250 ease-smooth transform-gpu motion-reduce:transition-none group-hover:scale-110" :name="iconName" :is-active="isActive" />
         <span
-            class="block min-w-0 overflow-hidden whitespace-nowrap text-left transition-[opacity,max-width,width,padding,transform] duration-300 ease-smooth motion-reduce:transition-none"
+            class="block min-w-0 overflow-hidden whitespace-nowrap text-left transition-[opacity,max-width,width,padding,translate,scale,transform] duration-300 ease-smooth motion-reduce:transition-none"
             :class="[isCollapsed ? 'pointer-events-none w-0 max-w-0 p-0 opacity-0' : 'max-w-full flex-1 pl-200 opacity-100', isActive ? '' : 'group-hover:translate-x-50']"
         >
             {{ label }}

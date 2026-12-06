@@ -254,10 +254,11 @@ onMounted(async () => {
     await fetchRoomMeta();
     loadBookings(currentPage.value);
 });
+
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <PageHeader title="Booking List" subtitle="Manage tenant bookings, review requests, and track booking statuses.">
             <template #actions>
                 <BaseButton variant="secondary" size="md" @click="handleOpenExportModal">
@@ -306,7 +307,7 @@ onMounted(async () => {
 
         <ErrorBanner v-if="bannerMessage" :message="bannerMessage" :retryable="Boolean(error)" :dismissible="Boolean(localUiError)" @retry="loadBookings()" @dismiss="localUiError = ''" />
 
-        <div class="mb-8">
+        <div v-reveal class="mb-8">
             <AdminBookingTable :bookings="bookings" :is-loading="isFetching" :is-filtered="isFiltered" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" @reset-filters="resetBookingFilters" />
         </div>
 

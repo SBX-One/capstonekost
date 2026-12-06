@@ -100,7 +100,7 @@ const isItemActive = item => {
     </Transition>
     <aside
         aria-label="Sidebar navigation"
-        class="bg-surface-default border-r border-border-default flex flex-col h-dvh overscroll-contain fixed inset-y-0 left-0 w-64 laptop-sm:sticky laptop-sm:top-0 laptop-sm:translate-x-0 transition-[width,transform,visibility] duration-300 ease-smooth motion-reduce:transition-none max-laptop-sm:will-change-transform select-none z-50 laptop-sm:z-30"
+        class="bg-surface-default border-r border-border-default flex flex-col h-dvh overscroll-contain fixed inset-y-0 left-0 w-64 laptop-sm:sticky laptop-sm:top-0 laptop-sm:translate-x-0 transition-[width,translate,transform,visibility] duration-300 ease-smooth motion-reduce:transition-none max-laptop-sm:will-change-transform select-none z-50 laptop-sm:z-30"
         :class="[isCollapsed ? 'laptop-sm:w-20' : 'laptop-sm:w-64', isOpen ? 'translate-x-0' : '-translate-x-full', { invisible: isDrawerHidden }]"
         :inert="isDrawerHidden"
     >
@@ -116,7 +116,7 @@ const isItemActive = item => {
             <button
                 type="button"
                 @click="toggleCollapse"
-                class="hidden laptop-sm:flex p-100 rounded-lg text-text-primary hover:bg-action-secondary-hover transition-[background-color,transform] duration-300 ease-smooth motion-reduce:transition-none hover:scale-110 active:scale-95 items-center justify-center shrink-0 cursor-pointer focus-ring"
+                class="hidden laptop-sm:flex p-100 rounded-lg text-text-primary hover:bg-action-secondary-hover transition-[background-color,translate,scale,transform] duration-250 ease-smooth transform-gpu motion-reduce:transition-none hover:scale-110 active:scale-[0.97] items-center justify-center shrink-0 cursor-pointer focus-ring"
                 :title="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
                 :aria-label="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'"
                 :aria-expanded="!isCollapsed"
@@ -128,7 +128,7 @@ const isItemActive = item => {
                 </svg>
             </button>
 
-            <button type="button" class="group laptop-sm:hidden p-100 rounded-lg text-text-primary hover:bg-action-secondary-hover transition-[background-color,transform] duration-200 ease-smooth motion-reduce:transition-none hover:scale-105 active:scale-95 cursor-pointer focus-ring" aria-label="Close menu" @click="emit('close')">
+            <button type="button" class="group laptop-sm:hidden p-100 rounded-lg text-text-primary hover:bg-action-secondary-hover transition-[background-color,translate,scale,transform] duration-250 ease-smooth transform-gpu motion-reduce:transition-none hover:scale-110 active:scale-[0.97] cursor-pointer focus-ring" aria-label="Close menu" @click="emit('close')">
                 <svg class="w-6 h-6 transition-transform duration-300 ease-smooth motion-reduce:transition-none group-hover:rotate-90" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />

@@ -17,7 +17,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="bg-surface-default rounded-default p-4 mobile-sm:p-5 flex flex-col gap-3 justify-between h-full min-w-0">
+    <div class="transition-[border-color,box-shadow] duration-300 ease-smooth border border-border-default hover:shadow-default bg-surface-default rounded-default p-4 mobile-sm:p-5 flex flex-col gap-3 justify-between h-full min-w-0">
         <div class="w-10 h-10 rounded-full bg-bg-default flex items-center justify-center shrink-0">
             <svg v-if="iconName === 'door'" class="w-3 h-3 text-text-primary" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path

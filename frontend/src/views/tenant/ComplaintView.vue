@@ -187,10 +187,11 @@ onUnmounted(() => {
         clearTimeout(scrollTimeoutId);
     }
 });
+
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isFetching">
         <PageHeader title="My Reports">
             <template #actions>
                 <BaseButton variant="primary" size="md" @click="handleCreateReport">
@@ -231,7 +232,9 @@ onUnmounted(() => {
 
         <template v-else-if="formattedIssues.length > 0">
             <section aria-label="Submitted reports list" class="flex flex-col gap-6 mb-8 transition-opacity duration-150" :class="isFetching ? 'opacity-60 pointer-events-none' : 'opacity-100'">
-                <TenantComplaintCard v-for="item in formattedIssues" :key="item.id" :complaint="item" @view-detail="handleViewDetail" />
+                <div v-for="(item, i) in formattedIssues" :key="item.id" v-reveal="{ delay: (i % 3) * 75 }">
+                    <TenantComplaintCard :complaint="item" @view-detail="handleViewDetail" />
+                </div>
             </section>
 
             <div v-if="safeTotalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between gap-4">

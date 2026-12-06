@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useAosRefresh } from '@/composables/useAosRefresh';
 import { useIsolatedTenantRooms } from '@/composables/useIsolatedTenantRooms';
 import OptionSwitcher from '@/components/common/OptionSwitcher.vue';
 import RoomCard from '@/components/rooms/RoomCard.vue';
@@ -16,6 +17,8 @@ const roomTypeOptions = [
 ];
 
 const selectedTypeId = ref(1);
+
+useAosRefresh(() => localRooms.value);
 
 onMounted(async () => {
     await fetchIsolatedRooms({ limit: 6, room_type: selectedTypeId.value });
@@ -41,7 +44,7 @@ const getSelectedTypeName = () => {
     <section aria-labelledby="room-type-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-500 tablet:py-700 laptop-sm:py-800 laptop:py-1000 desktop-lg:py-1100 bg-bg-default flex flex-col items-center gap-500 tablet:gap-700">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Type Room </span>
         <div class="flex flex-col gap-600 tablet:gap-900 w-full">
-            <h2 id="room-type-heading" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight leading-snug text-balance">Find the Room Type That Fits You</h2>
+            <h2 id="room-type-heading" data-aos="fade-up" class="text-h3 tablet:text-h2 text-center text-text-primary tracking-tight leading-snug text-balance">Find the Room Type That Fits You</h2>
             <div class="flex flex-col gap-500 tablet:gap-800">
                 <div class="flex justify-center w-full">
                     <OptionSwitcher v-model="selectedTypeId" :options="roomTypeOptions" aria-label="Filter rooms by type" />
@@ -52,7 +55,9 @@ const getSelectedTypeName = () => {
                     </template>
 
                     <template v-else-if="localRooms.length > 0">
-                        <RoomCard v-for="room in localRooms" :key="room.id" :room="room" @view="emit('view-room', $event)" />
+                        <div v-for="(room, i) in localRooms" :key="room.id" data-aos="fade-up" :data-aos-delay="(i % 3) * 75">
+                            <RoomCard :room="room" @view="emit('view-room', $event)" />
+                        </div>
                     </template>
 
                     <div v-else class="col-span-full py-16 text-center text-text-secondary flex flex-col items-center justify-center gap-2">

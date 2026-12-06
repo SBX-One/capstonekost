@@ -62,7 +62,7 @@ const changePage = page => {
             :disabled="currentPage === 1"
             @click="changePage(currentPage - 1)"
             :class="[
-                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 focus-ring',
+                'w-10 h-10 rounded-xl flex items-center justify-center transition-[color,background-color,translate,scale,transform] duration-150 ease-smooth transform-gpu active:scale-[0.97] motion-reduce:transform-none focus-ring',
                 currentPage === 1 ? 'text-text-disabled cursor-not-allowed bg-transparent' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-900 active:text-white cursor-pointer',
             ]"
             aria-label="Previous page"
@@ -82,7 +82,7 @@ const changePage = page => {
                 @click="changePage(page)"
                 :aria-current="page === currentPage ? 'page' : undefined"
                 :class="[
-                    'w-10 h-10 rounded-xl text-body-md flex items-center justify-center transition-all duration-150 cursor-pointer focus-ring',
+                    'w-10 h-10 rounded-xl text-body-md flex items-center justify-center transition-[color,background-color,translate,scale,transform] duration-150 ease-smooth transform-gpu active:scale-[0.97] motion-reduce:transform-none cursor-pointer focus-ring',
                     page === currentPage ? 'bg-neutral-900 text-neutral-50' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-200',
                 ]"
             >
@@ -95,7 +95,7 @@ const changePage = page => {
             :disabled="currentPage === totalPages"
             @click="changePage(currentPage + 1)"
             :class="[
-                'w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-150 focus-ring',
+                'w-10 h-10 rounded-xl flex items-center justify-center transition-[color,background-color,translate,scale,transform] duration-150 ease-smooth transform-gpu active:scale-[0.97] motion-reduce:transform-none focus-ring',
                 currentPage === totalPages ? 'text-text-disabled cursor-not-allowed bg-transparent' : 'text-text-primary hover:bg-neutral-300 active:bg-neutral-900 active:text-white cursor-pointer',
             ]"
             aria-label="Next page"

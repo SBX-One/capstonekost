@@ -49,11 +49,11 @@ const status = computed(() => (bookingInfo.value.status || 'pending').toLowerCas
 
 <template>
     <article
-        class="w-full bg-bg-default rounded-default flex flex-col tablet:flex-row transition-all"
+        class="w-full bg-bg-default rounded-default flex flex-col tablet:flex-row group transition-[border-color,box-shadow] duration-300 ease-smooth hover:shadow-default"
         :class="isDashboard ? 'bg-surface-default px-2 py-3 gap-8' : 'p-4 mobile-sm:p-5 tablet:p-8 gap-4 mobile-sm:gap-6 border border-border-default'"
     >
         <div class="shrink-0 bg-neutral-200 rounded-default overflow-hidden aspect-video tablet:aspect-4/3" :class="isDashboard ? 'w-full tablet:w-48' : 'w-full tablet:w-64'">
-            <img v-if="roomImage" :src="roomImage" :alt="`Image of ${roomTitle}`" class="w-full h-full object-cover" loading="lazy" @error="handleImageError" />
+            <img v-if="roomImage" :src="roomImage" :alt="`Image of ${roomTitle}`" class="w-full h-full object-cover transition-transform duration-500 ease-smooth transform-gpu group-hover:scale-[1.03]" loading="lazy" @error="handleImageError" />
             <div v-else class="w-full h-full flex items-center justify-center text-text-disabled">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path

@@ -254,10 +254,11 @@ async function handleExportSubmit(filterParams) {
 onMounted(() => {
     loadRooms(currentPage.value);
 });
+
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen">
+    <div class="w-full min-w-0 min-h-full">
         <PageHeader title="Room List" subtitle="Manage your Room.">
             <template #actions>
                     <BaseButton v-if="selectedRoomIds.length > 0" variant="destructive" size="md" @click="handleDeleteClick(null)">
@@ -299,8 +300,10 @@ onMounted(() => {
 
         <ErrorBanner v-if="error && !isExportModalOpen && !isDrawerOpen" :message="error" retryable @retry="loadRooms()" />
 
-        <div class="overflow-hidden mb-8">
+        <div v-reveal class="mb-8">
+            <div class="overflow-hidden">
             <RoomTable :rooms="rooms" :is-fetching="isFetching" :is-filtered="isFiltered" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" @add="navigateToCreate" @reset-filters="resetFilters" />
+        </div>
         </div>
 
         <div v-if="totalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-200">

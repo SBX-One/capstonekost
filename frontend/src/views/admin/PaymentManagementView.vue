@@ -182,7 +182,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-full" :aria-busy="isFetching">
         <PageHeader title="Payment Management" subtitle="Manage and track tenant payment transactions">
             <template #actions>
                 <BaseButton variant="secondary" size="md" @click="handleOpenExportModal"> Export Data </BaseButton>
@@ -208,7 +208,7 @@ onUnmounted(() => {
 
         <ErrorBanner v-if="error && !isDetailModalOpen && !isExportModalOpen" :message="error" retryable @retry="loadPayments()" />
 
-            <div class="mb-8">
+            <div v-reveal class="mb-8">
                 <AdminPaymentTable :payments="formattedPayments" :is-loading="isFetching" @view="handleViewDetail" />
             </div>
 

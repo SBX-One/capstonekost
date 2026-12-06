@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <article class="w-full min-w-0 bg-neutral-100 rounded-default p-4 mobile-sm:p-5 tablet:p-6 flex flex-col gap-4 mobile-sm:gap-6">
+    <article class="transition-[border-color,box-shadow] duration-300 ease-smooth border border-border-default hover:shadow-default w-full min-w-0 bg-neutral-100 rounded-default p-4 mobile-sm:p-5 tablet:p-6 flex flex-col gap-4 mobile-sm:gap-6">
         <h2 class="text-h4 mobile-sm:text-h3 text-text-primary tracking-tight">Upcoming Payment</h2>
 
         <dl class="flex flex-col gap-4 m-0">
