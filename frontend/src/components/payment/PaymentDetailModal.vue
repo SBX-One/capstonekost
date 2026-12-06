@@ -234,16 +234,16 @@ const handleClose = () => {
                         <div
                             v-for="row in section.rows"
                             :key="row.label"
-                            class="flex flex-wrap mobile-sm:flex-nowrap justify-between gap-x-4 gap-y-1"
-                            :class="[row.multiline ? 'items-start' : 'items-center', section.showDividers ? 'pb-4 border-b border-border-default last:pb-0 last:border-b-0' : '']"
+                            class="flex items-center justify-between gap-300"
+                            :class="section.showDividers ? 'pb-4 border-b border-border-default last:pb-0 last:border-b-0' : ''"
                         >
-                            <dt class="text-body-md text-text-secondary shrink-0">{{ row.label }}</dt>
+                            <dt class="text-body-md text-text-secondary shrink-0 whitespace-nowrap">{{ row.label }}</dt>
 
-                            <dd v-if="row.isBadge" class="m-0 flex items-center">
+                            <dd v-if="row.isBadge" class="m-0 flex items-center shrink-0">
                                 <PaymentStatusBadge :status="payment.statusKey" :label="payment.statusLabel" />
                             </dd>
 
-                            <dd v-else class="m-0 text-label-btn-md text-text-primary text-right" :class="row.multiline ? 'max-w-xs wrap-break-word' : ''">
+                            <dd v-else class="m-0 min-w-0 truncate text-right text-label-btn-md text-text-primary" :title="String(row.value)">
                                 {{ row.value }}
                             </dd>
                         </div>

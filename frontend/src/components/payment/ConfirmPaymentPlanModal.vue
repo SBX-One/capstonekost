@@ -54,36 +54,36 @@ function handleClose() {
                 <h3 id="confirm-booking-details-heading" class="text-h4 text-text-primary">Booking Details</h3>
 
                 <dl class="bg-neutral-100 rounded-default px-4 py-6 flex flex-col gap-4 m-0">
-                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                        <dt class="text-body-md text-text-secondary">Selected Plan</dt>
-                        <dd class="text-label-btn-md text-text-primary text-right m-0">
+                    <div class="flex items-center justify-between gap-300">
+                        <dt class="text-body-md text-text-secondary shrink-0 whitespace-nowrap">Selected Plan</dt>
+                        <dd class="min-w-0 truncate text-label-btn-md text-text-primary text-right m-0" :title="String(selectedPlanLabel)">
                             {{ selectedPlanLabel }}
                         </dd>
                     </div>
 
                     <hr class="border-t border-border-default m-0" />
 
-                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                        <dt class="text-body-md text-text-secondary">{{ amountLabel }}</dt>
-                        <dd class="text-label-btn-md text-text-primary text-right m-0">
+                    <div class="flex items-center justify-between gap-300">
+                        <dt class="text-body-md text-text-secondary shrink-0 whitespace-nowrap">{{ amountLabel }}</dt>
+                        <dd class="min-w-0 truncate text-label-btn-md text-text-primary text-right m-0" :title="String(formattedAmount)">
                             {{ formattedAmount }}
                         </dd>
                     </div>
 
                     <hr class="border-t border-border-default m-0" />
 
-                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                        <dt class="text-body-md text-text-secondary">Payment Frequency</dt>
-                        <dd class="text-label-btn-md text-text-primary text-right m-0">
+                    <div class="flex items-center justify-between gap-300">
+                        <dt class="text-body-md text-text-secondary shrink-0 whitespace-nowrap">Payment Frequency</dt>
+                        <dd class="min-w-0 truncate text-label-btn-md text-text-primary text-right m-0" :title="String(frequencyLabel)">
                             {{ frequencyLabel }}
                         </dd>
                     </div>
 
                     <hr class="border-t border-border-default m-0" />
 
-                    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                        <dt class="text-body-md text-text-secondary">Rental Duration</dt>
-                        <dd class="text-label-btn-md text-text-primary text-right m-0">
+                    <div class="flex items-center justify-between gap-300">
+                        <dt class="text-body-md text-text-secondary shrink-0 whitespace-nowrap">Rental Duration</dt>
+                        <dd class="min-w-0 truncate text-label-btn-md text-text-primary text-right m-0" :title="String(durationLabel)">
                             {{ durationLabel }}
                         </dd>
                     </div>
