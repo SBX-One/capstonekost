@@ -33,6 +33,9 @@ let latestRequestId = 0;
 let latestDetailRequestId = 0;
 let scrollTimeoutId = null;
 
+const COMPLAINT_QUERY_KEY = 'complaint';
+const deepLinkError = ref('');
+
 const isDetailDrawerOpen = ref(false);
 const selectedIssueId = ref(null);
 
@@ -156,11 +159,45 @@ async function handleViewDetail(issue) {
 
     const detailRequestId = ++latestDetailRequestId;
     clearError();
+    deepLinkError.value = '';
     selectedIssueId.value = issueId;
     isDetailDrawerOpen.value = true;
 
     await fetchIssueDetails([issueId]);
     if (detailRequestId !== latestDetailRequestId) return;
+}
+
+function parseComplaintQuery(queryVal) {
+    const raw = Array.isArray(queryVal) ? queryVal[0] : queryVal;
+    const normalized = String(raw ?? '').trim();
+    if (!/^\d+$/.test(normalized)) return null;
+    const id = Number(normalized);
+    return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+async function openComplaintFromQuery(queryVal) {
+    if (queryVal === undefined) return;
+
+    const complaintId = parseComplaintQuery(queryVal);
+
+    const nextQuery = { ...route.query };
+    delete nextQuery[COMPLAINT_QUERY_KEY];
+    router.replace({ query: nextQuery }).catch(() => {});
+
+    deepLinkError.value = '';
+
+    if (!complaintId) {
+        deepLinkError.value = 'The requested complaint could not be found.';
+        return;
+    }
+
+    await handleViewDetail({ id: complaintId });
+
+    if (!isDetailDrawerOpen.value || selectedIssueId.value !== complaintId) return;
+    if (selectedIssueDetail.value || error.value) return;
+
+    handleCloseDetailDrawer();
+    deepLinkError.value = 'The requested complaint could not be found.';
 }
 
 function handleCloseDetailDrawer() {
@@ -231,8 +268,16 @@ watch(
     }
 );
 
+watch(
+    () => route.query[COMPLAINT_QUERY_KEY],
+    newVal => {
+        if (newVal !== undefined) openComplaintFromQuery(newVal);
+    }
+);
+
 onMounted(() => {
     loadIssues(currentPage.value);
+    openComplaintFromQuery(route.query[COMPLAINT_QUERY_KEY]);
 });
 
 onUnmounted(() => {
@@ -268,6 +313,7 @@ onUnmounted(() => {
             </div>
 
         <ErrorBanner v-if="error && !isDetailDrawerOpen && !isActionModalOpen" :message="error" retryable @retry="loadIssues()" />
+        <ErrorBanner v-else-if="deepLinkError && !isDetailDrawerOpen" :message="deepLinkError" />
 
             <div class="mb-8">
                 <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filters="handleFilterSelect('all')" />

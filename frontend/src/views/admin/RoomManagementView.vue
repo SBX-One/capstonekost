@@ -148,9 +148,14 @@ function handleDrawerEdit(room) {
     }
 }
 
-function handleDrawerViewComplaints() {
+function handleDrawerViewComplaints(complaint) {
+    const complaintId = Number(complaint?.id);
     isDrawerOpen.value = false;
-    router.push({ name: 'admin-complaints' });
+    if (Number.isInteger(complaintId) && complaintId > 0) {
+        router.push({ name: 'admin-complaints', query: { complaint: complaintId } });
+    } else {
+        router.push({ name: 'admin-complaints' });
+    }
 }
 
 function handleEdit(room) {

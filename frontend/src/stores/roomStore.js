@@ -200,6 +200,7 @@ export const useRoomStore = defineStore('room', () => {
             return {
                 room: roomData,
                 booking_record: payload.booking_record ?? [],
+                complaint: payload.complaint ?? null,
             }
         } catch (err) {
             if (apiClient.isCancel?.(err) || err.name === 'CanceledError') {

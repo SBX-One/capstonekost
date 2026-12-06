@@ -52,6 +52,15 @@ const activeBookingRecord = computed(() => {
 const tenantInfo = computed(() => activeBookingRecord.value?.tenant_information || null);
 const rentalPayment = computed(() => activeBookingRecord.value?.rental_payment || null);
 
+const complaint = computed(() => {
+    const raw = props.roomDetail?.complaint ?? roomData.value?.complaint;
+    if (!raw || typeof raw !== 'object') return null;
+    const text = typeof raw.complaint === 'string' ? raw.complaint.trim() : '';
+    if (!text) return null;
+    return { id: raw.id ?? null, complaint: text };
+});
+const hasComplaint = computed(() => complaint.value !== null);
+
 const roomStatus = computed(() => (roomData.value?.status || '').toLowerCase().trim());
 const isOccupied = computed(() => roomStatus.value === 'occupied');
 
@@ -210,9 +219,13 @@ function handleImageError(event) {
             <p class="text-body-md text-text-primary leading-relaxed">{{ roomData.rules || '-' }}</p>
         </DetailSectionCard>
 
+        <DetailSectionCard v-if="hasComplaint" title="Tenant Complaint" variant="danger">
+            <p class="text-body-md leading-relaxed whitespace-pre-line wrap-break-word min-w-0">{{ complaint.complaint }}</p>
+        </DetailSectionCard>
+
         <template #footer>
-            <BaseButton v-if="isOccupied" variant="primary" block size="md" @click="emit('view-complaints', roomData)">View Detail Complaints</BaseButton>
-            <BaseButton :variant="isOccupied ? 'secondary' : 'primary'" block size="md" @click="emit('edit', roomData)">Edit Room</BaseButton>
+            <BaseButton v-if="hasComplaint" variant="primary" block size="md" @click="emit('view-complaints', complaint)">View Detail Complaints</BaseButton>
+            <BaseButton :variant="hasComplaint ? 'secondary' : 'primary'" block size="md" @click="emit('edit', roomData)">Edit Room</BaseButton>
         </template>
     </AppDrawer>
 </template>
