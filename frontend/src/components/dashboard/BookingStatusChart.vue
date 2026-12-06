@@ -83,7 +83,7 @@ watch(
 
 <template>
     <DashboardBaseCard title="Booking Status Overview" subtitle="Number of booking by status">
-        <ul class="grid grid-cols-[max-content_1fr_max-content] gap-y-300 gap-x-300 h-full min-w-0 m-0 p-0 list-none">
+        <ul class="grid grid-cols-[max-content_1fr_max-content] items-center content-between gap-y-300 gap-x-300 flex-1 min-w-0 m-0 p-0 list-none">
             <li v-for="item in statusItems" :key="item.key" class="contents">
                 <span class="text-body-md text-text-primary font-medium whitespace-nowrap">
                     {{ item.label }}
