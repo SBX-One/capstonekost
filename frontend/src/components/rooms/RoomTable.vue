@@ -1,5 +1,7 @@
 <script setup>
 import EmptyState from '@/components/common/EmptyState.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
+import TableSkeletonRows from '@/components/common/TableSkeletonRows.vue';
 import { BedDouble } from 'lucide-vue-next';
 import { computed } from 'vue';
 import RoomTableRow from '@/components/rooms/RoomTableRow.vue';
@@ -14,11 +16,26 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    isFiltered: {
+        type: Boolean,
+        default: false,
+    },
 });
+
+const skeletonColumns = [
+    { kind: 'check' },
+    { kind: 'thumb' },
+    { kind: 'text', width: 'w-20' },
+    { kind: 'text', width: 'w-10' },
+    { kind: 'text', width: 'w-28' },
+    { kind: 'text', width: 'w-40' },
+    { kind: 'badge', width: 'w-24' },
+    { kind: 'actions', align: 'right' },
+];
 
 const selectedRoomIds = defineModel('selectedRoomIds', { default: () => [] });
 
-defineEmits(['view', 'edit', 'delete']);
+defineEmits(['view', 'edit', 'delete', 'add', 'reset-filters']);
 
 const isAllSelected = computed(() => {
     if (props.rooms.length === 0) return false;
@@ -68,24 +85,21 @@ const toggleSelectAll = event => {
                 </thead>
 
                 <tbody>
-                    <tr v-if="isFetching">
-                        <td colspan="8" class="py-12 text-center text-text-secondary text-body-md">
-                            <div class="inline-flex items-center gap-2">
-                                <svg class="animate-spin -ml-1 mr-3 h-5 text-action-primary" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path
-                                        class="opacity-75"
-                                        fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                    ></path>
-                                </svg>
-                                <span>Loading rooms data...</span>
-                            </div>
-                        </td>
-                    </tr>
+                    <TableSkeletonRows v-if="isFetching" :columns="skeletonColumns" :rows="5" />
 
                     <tr v-else-if="rooms.length === 0">
-                        <td colspan="8"><EmptyState :icon="BedDouble" title="No rooms found" description="No rooms match the selected filter." /></td>
+                        <td colspan="8">
+                            <EmptyState
+                                :icon="BedDouble"
+                                :title="isFiltered ? 'No matching rooms found' : 'No rooms yet'"
+                                :description="isFiltered ? 'No rooms match the selected filters. Try adjusting or clearing them.' : 'Add your first room to start managing your property.'"
+                            >
+                                <template #action>
+                                    <BaseButton v-if="isFiltered" variant="secondary" size="md" @click="$emit('reset-filters')"> Clear Filters </BaseButton>
+                                    <BaseButton v-else variant="primary" size="md" @click="$emit('add')"> Add Room </BaseButton>
+                                </template>
+                            </EmptyState>
+                        </td>
                     </tr>
 
                     <template v-else>

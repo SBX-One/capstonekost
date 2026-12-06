@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router';
 import { useTenantDashboard } from '@/composables/useTenantDashboard';
 import { formatRupiah } from '@/utils/formatters';
 
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
+import TenantBookingCardSkeleton from '@/components/booking/TenantBookingCardSkeleton.vue';
 import TenantHero from '@/components/common/TenantHero.vue';
 import TenantMetricCard from '@/components/dashboard/TenantMetricCard.vue';
 import TenantBookingCard from '@/components/booking/TenantBookingCard.vue';
@@ -23,35 +25,61 @@ onMounted(() => {
 
 <template>
     <div class="w-full min-w-0 min-h-screen">
-        <div v-if="isLoading" class="flex flex-col items-center justify-center py-32 gap-4">
-            <svg class="animate-spin h-10 w-10 text-action-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            <p class="text-body-lg text-text-secondary font-medium">Loading your space...</p>
+        <div class="mb-8">
+            <TenantHero
+                label="OVERVIEW"
+                title="Welcome to Your Space."
+                subtitle="Your stay, organized and easy to manage, with everything you need to enjoy a comfortable living experience at KOSANMU."
+                @action="navigateTo('public-rooms')"
+            />
         </div>
 
-        <div v-else-if="error" class="flex flex-col items-center justify-center py-32 gap-4 animate-fade-in">
-            <div class="w-16 h-16 bg-status-error-bg text-status-error rounded-full flex items-center justify-center mb-2">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-            </div>
-            <p class="text-body-lg text-text-primary font-bold">{{ error }}</p>
-            <button @click="fetchDashboardData" class="px-6 py-2.5 bg-action-primary text-text-inverse rounded-default hover:bg-action-primary-hover transition-colors text-label-btn-md">
-                Try Again
-            </button>
+        <div v-if="isLoading" aria-busy="true" aria-label="Loading dashboard">
+            <section class="grid grid-cols-1 tablet:grid-cols-3 gap-6 mb-8 animate-pulse" aria-hidden="true">
+                <div v-for="n in 3" :key="n" class="bg-surface-default rounded-default p-4 mobile-sm:p-5 flex flex-col gap-3 justify-between h-full min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-bg-default shrink-0" />
+                    <div class="flex flex-col gap-6">
+                        <div class="h-9 w-40 max-w-full rounded-default bg-neutral-200" />
+                        <div class="h-6 w-28 rounded-default bg-neutral-200" />
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 laptop-sm:grid-cols-3 gap-6 desktop-lg:gap-8 animate-pulse" aria-hidden="true">
+                <div class="laptop-sm:col-span-2 flex flex-col gap-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-border-default tablet:border-none tablet:pb-0">
+                        <div class="h-6 w-32 rounded-default bg-neutral-200" />
+                        <div class="h-6 w-16 rounded-default bg-neutral-200" />
+                    </div>
+                    <TenantBookingCardSkeleton variant="dashboard" />
+                </div>
+
+                <div class="laptop-sm:col-span-1 flex flex-col gap-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-border-default tablet:border-none tablet:pb-0">
+                        <div class="h-6 w-32 rounded-default bg-neutral-200" />
+                        <div class="h-6 w-16 rounded-default bg-neutral-200" />
+                    </div>
+                    <div class="bg-neutral-100 rounded-default p-2 flex flex-col gap-4 w-full">
+                        <div class="flex flex-col gap-3 px-4 py-3 bg-bg-default rounded-default">
+                            <div class="w-10 h-10 rounded-full bg-surface-default" />
+                            <div class="h-9 w-36 rounded-default bg-neutral-200" />
+                            <div class="h-6 w-28 rounded-default bg-neutral-200" />
+                        </div>
+                        <div v-for="n in 2" :key="n" class="flex items-start gap-2 px-2 py-3 bg-bg-default rounded-default">
+                            <div class="w-6 h-6 mt-1 rounded-full bg-surface-default shrink-0" />
+                            <div class="flex flex-col min-w-0">
+                                <div class="h-6 w-24 rounded-default bg-neutral-200" />
+                                <div class="h-4 w-32 rounded-default bg-neutral-200" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
+
+        <ErrorBanner v-else-if="error" title="Couldn't load your dashboard" :message="error" retryable @retry="fetchDashboardData" />
 
         <template v-else-if="dashboardData">
-            <div class="mb-8">
-                <TenantHero
-                    label="OVERVIEW"
-                    title="Welcome to Your Space."
-                    subtitle="Your stay, organized and easy to manage, with everything you need to enjoy a comfortable living experience at KOSANMU."
-                    @action="navigateTo('public-rooms')"
-                />
-            </div>
 
             <section class="grid grid-cols-1 tablet:grid-cols-3 gap-6 mb-8">
                 <TenantMetricCard icon-name="door" :value="`${dashboardData.metrics?.active_room || 0} Room${dashboardData.metrics?.active_room > 1 ? 's' : ''}`" label="Active Room" />

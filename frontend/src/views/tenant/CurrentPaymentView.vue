@@ -167,44 +167,72 @@ onMounted(() => {
             </ul>
         </ErrorBanner>
 
-        <div v-if="isFetchingCurrent && !currentPayment" class="flex flex-col gap-12 mb-8 animate-pulse" aria-busy="true" aria-label="Loading current payment details">
+        <div v-if="isFetchingCurrent && !currentPayment" class="flex flex-col gap-12 animate-pulse" aria-busy="true" aria-label="Loading current payment details">
             <div class="flex flex-col gap-6">
-                <div class="flex items-center gap-4">
+                <div class="flex items-start mobile:items-center gap-4">
                     <div class="w-10 h-10 rounded-full bg-neutral-200 shrink-0"></div>
-                    <div class="space-y-2 w-full max-w-md">
-                        <div class="h-7 bg-neutral-200 rounded-default w-60"></div>
-                        <div class="h-5 bg-neutral-200 rounded-default w-full"></div>
-                    </div>
+                    <div class="h-12 mobile:h-6 w-full max-w-2xl bg-neutral-200 rounded-default"></div>
                 </div>
                 <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
-                    <div class="bg-neutral-200 rounded-default p-6 mobile:p-8 flex flex-col items-center gap-3">
-                        <div class="h-5 bg-neutral-300 rounded-default w-32"></div>
-                        <div class="h-12 bg-neutral-300 rounded-default w-48"></div>
-                    </div>
-                    <div class="bg-neutral-200 rounded-default p-6 mobile:p-8 flex flex-col items-center gap-3">
-                        <div class="h-5 bg-neutral-300 rounded-default w-36"></div>
-                        <div class="h-12 bg-neutral-300 rounded-default w-64"></div>
+                    <div v-for="i in 2" :key="'countdown-skel-' + i" class="bg-neutral-900 rounded-default p-6 mobile:p-8 flex flex-col items-center justify-center gap-2">
+                        <div class="h-6 bg-neutral-700 rounded-default w-32"></div>
+                        <div class="h-9 mobile:h-18 bg-neutral-700 rounded-default w-48 max-w-full"></div>
                     </div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 desktop-lg:gap-8">
                 <div class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
-                    <div class="h-7 bg-neutral-200 rounded-default w-48"></div>
-                    <div class="space-y-4">
-                        <div v-for="i in 4" :key="'info-skel-' + i" class="h-6 bg-neutral-200 rounded-default w-full"></div>
+                    <div class="h-9 bg-neutral-200 rounded-default w-56 max-w-full"></div>
+                    <div class="flex flex-col gap-4">
+                        <template v-for="i in 4" :key="'info-skel-' + i">
+                            <hr v-if="i > 1" class="border-t border-border-default m-0" />
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="h-7.5 bg-neutral-200 rounded-default w-28"></div>
+                                <div class="h-7.5 bg-neutral-200 rounded-default w-36"></div>
+                            </div>
+                        </template>
                     </div>
                 </div>
-                <div class="bg-neutral-100 rounded-default p-6 flex flex-col gap-6">
-                    <div class="h-7 bg-neutral-200 rounded-default w-44"></div>
-                    <div class="flex flex-col items-center gap-2 py-4">
-                        <div class="h-10 bg-neutral-200 rounded-default w-52"></div>
-                        <div class="h-5 bg-neutral-200 rounded-default w-32"></div>
+                <div class="bg-neutral-100 rounded-default p-6 flex flex-col justify-between gap-6">
+                    <div class="h-9 bg-neutral-200 rounded-default w-48 max-w-full"></div>
+                    <div class="flex flex-col items-center gap-1 py-2">
+                        <div class="h-12 bg-neutral-200 rounded-default w-52 max-w-full"></div>
+                        <div class="h-6 bg-neutral-200 rounded-default w-36"></div>
                     </div>
-                    <div class="space-y-4">
-                        <div class="h-6 bg-neutral-200 rounded-default w-full"></div>
-                        <div class="h-6 bg-neutral-200 rounded-default w-full"></div>
+                    <div class="flex flex-col gap-4">
+                        <hr class="border-t border-border-default m-0" />
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="h-7.5 bg-neutral-200 rounded-default w-32"></div>
+                            <div class="h-7.5 bg-neutral-200 rounded-default w-36"></div>
+                        </div>
+                        <hr class="border-t border-border-default m-0" />
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="h-7.5 bg-neutral-200 rounded-default w-32"></div>
+                            <div class="h-8 bg-neutral-200 rounded-xl w-24"></div>
+                        </div>
                     </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-6">
+                <div class="flex flex-col gap-1">
+                    <div class="h-9 bg-neutral-200 rounded-default w-72 max-w-full"></div>
+                    <div class="h-6 bg-neutral-200 rounded-default w-96 max-w-full"></div>
+                </div>
+                <div class="grid grid-cols-1 tablet:grid-cols-2 gap-6">
+                    <div v-for="i in 2" :key="'plan-skel-' + i" class="w-full rounded-default px-4 mobile-sm:px-6 tablet:px-10 py-5 mobile-sm:py-8 flex items-start justify-between gap-3 mobile-sm:gap-4 border border-border-default bg-neutral-100">
+                        <div class="flex flex-col gap-2 min-w-0">
+                            <div class="h-7.5 bg-neutral-200 rounded-default w-40"></div>
+                            <div class="h-9 mobile-sm:h-12 bg-neutral-200 rounded-default w-44 max-w-full"></div>
+                            <div class="h-6 bg-neutral-200 rounded-default w-28"></div>
+                        </div>
+                        <div class="w-4 h-4 rounded-full bg-neutral-200 shrink-0"></div>
+                    </div>
+                </div>
+                <div class="flex flex-col mobile-sm:flex-row mobile-sm:items-center justify-between gap-4">
+                    <div class="h-6 bg-neutral-200 rounded-default w-64 max-w-full"></div>
+                    <div class="h-10 bg-neutral-200 rounded-xl w-full mobile-sm:w-28"></div>
                 </div>
             </div>
         </div>

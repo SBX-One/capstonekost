@@ -3,6 +3,7 @@ import { computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAdminDashboard } from '@/composables/useAdminDashboard';
 import { formatRupiah, formatDate } from '@/utils/formatters';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import DashboardBaseCard from '@/components/dashboard/DashboardBaseCard.vue';
 import DashboardMetricCard from '@/components/dashboard/DashboardMetricCard.vue';
 import RoomOccupancyChart from '@/components/dashboard/RoomOccupancyChart.vue';
@@ -76,18 +77,43 @@ onMounted(() => {
             </button>
         </header>
 
-        <div v-if="isLoading" class="flex flex-col items-center justify-center py-20 gap-4">
-            <svg class="animate-spin h-8 w-8 text-neutral-900" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            <p class="text-body-md text-text-secondary">Loading dashboard data...</p>
+        <div v-if="isLoading" aria-busy="true" aria-label="Loading dashboard data">
+            <section class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mb-6 animate-pulse" aria-hidden="true">
+                <div v-for="n in 3" :key="n" class="bg-neutral-900 rounded-default p-400 mobile-sm:p-500 tablet:p-600 gap-200 flex min-w-0 items-end justify-between">
+                    <div class="flex flex-col gap-2 min-w-0">
+                        <div class="h-4 w-28 rounded-default bg-neutral-700" />
+                        <div class="h-9 mobile-sm:h-12 w-36 rounded-default bg-neutral-700" />
+                        <div class="h-6 w-32 rounded-default bg-neutral-700" />
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-neutral-700 shrink-0" />
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 tablet:grid-cols-2 gap-4 mb-6" aria-hidden="true">
+                <DashboardBaseCard title="Room Occupancy" subtitle="Current room availability">
+                    <div class="flex flex-col mobile-sm:flex-row items-center gap-400 mobile-sm:gap-500 w-full min-w-0 h-full animate-pulse">
+                        <div class="w-32 h-32 shrink-0 rounded-full bg-neutral-200" />
+                        <div class="flex flex-col justify-center gap-200 w-full min-w-0 mobile-sm:flex-1 mobile-sm:max-w-55">
+                            <div class="h-5 w-full rounded-default bg-neutral-200" />
+                            <div class="h-5 w-full rounded-default bg-neutral-200" />
+                        </div>
+                    </div>
+                </DashboardBaseCard>
+                <DashboardBaseCard title="Booking Status Overview" subtitle="Number of booking by status">
+                    <div class="flex flex-col gap-300 h-full animate-pulse">
+                        <div v-for="n in 6" :key="n" class="h-5 w-full rounded-default bg-neutral-200" />
+                    </div>
+                </DashboardBaseCard>
+            </section>
+
+            <section>
+                <DashboardBaseCard title="Recent Bookings" subtitle="Latest bookings requests and their current status">
+                    <AdminBookingTable :bookings="[]" variant="dashboard" :is-loading="true" />
+                </DashboardBaseCard>
+            </section>
         </div>
 
-        <div v-else-if="error" class="flex flex-col items-center justify-center py-20 gap-4">
-            <p class="text-body-lg text-danger-main font-medium">{{ error }}</p>
-            <button @click="fetchDashboardData" class="px-4 py-2 bg-neutral-900 text-white rounded-default hover:bg-neutral-800 transition-colors">Try Again</button>
-        </div>
+        <ErrorBanner v-else-if="error" title="Couldn't load dashboard data" :message="error" retryable @retry="fetchDashboardData" />
 
         <template v-else-if="dashboardData">
             <section class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 gap-4 mb-6">

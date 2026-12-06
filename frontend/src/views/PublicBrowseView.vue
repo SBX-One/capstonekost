@@ -7,7 +7,8 @@ import RoomCardSkeleton from '@/components/rooms/RoomCardSkeleton.vue';
 import AppPagination from '@/components/common/AppPagination.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import EmptyState from '@/components/common/EmptyState.vue';
-import { SearchX } from 'lucide-vue-next';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
+import { SearchX, BedDouble } from 'lucide-vue-next';
 
 import { useTenantRoom } from '@/composables/useTenantRoom';
 import { useRoomFilter } from '@/composables/useRoomFilter';
@@ -24,7 +25,7 @@ function scrollAfterPagination() {
     }
 }
 
-const { rooms, isFetching, totalCount, fetchTenantRooms, navigateToDetail } = useTenantRoom();
+const { rooms, isFetching, totalCount, error, fetchTenantRooms, navigateToDetail } = useTenantRoom();
 
 const ITEMS_PER_PAGE = 9;
 
@@ -45,6 +46,8 @@ const { roomType, floor, minPrice, maxPrice, facilities, resetFilters, getCleanP
     resetPage();
     fetchData(1);
 });
+
+const isFiltered = computed(() => Boolean(roomType.value || floor.value || minPrice.value || maxPrice.value || facilities.value.length > 0));
 
 const draft = ref({
     roomType: roomType.value,
@@ -108,6 +111,7 @@ onMounted(() => {
             />
         </div>
         <section aria-label="Room Results" class="w-full mt-600 tablet:mt-800 laptop:mt-900">
+            <ErrorBanner v-if="error && !isFetching" :message="error" retryable @retry="fetchData()" />
             <div class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 laptop:grid-cols-4 gap-400 tablet:gap-500 w-full" :aria-busy="isFetching">
                 <template v-if="isFetching">
                     <RoomCardSkeleton v-for="n in perPage" :key="`skeleton-${n}`" />
@@ -117,11 +121,14 @@ onMounted(() => {
                     <RoomCard v-for="room in rooms" :key="room.id" :room="room" @view="navigateToDetail" />
                 </template>
 
-                <EmptyState class="col-span-full" :icon="SearchX" title="No rooms found" description="We couldn't find any available rooms matching your current filters.">
-                    <template #action>
-                        <BaseButton variant="primary" size="md" @click="handleResetFilters"> Clear All Filters </BaseButton>
-                    </template>
-                </EmptyState>
+                <template v-else-if="!error">
+                    <EmptyState v-if="isFiltered" class="col-span-full" :icon="SearchX" title="No matching rooms found" description="We couldn't find any rooms matching your current filters. Try adjusting or clearing them.">
+                        <template #action>
+                            <BaseButton variant="primary" size="md" @click="handleResetFilters"> Clear All Filters </BaseButton>
+                        </template>
+                    </EmptyState>
+                    <EmptyState v-else class="col-span-full" :icon="BedDouble" title="No rooms available yet" description="There are no rooms listed right now. Please check back soon." />
+                </template>
             </div>
         </section>
 

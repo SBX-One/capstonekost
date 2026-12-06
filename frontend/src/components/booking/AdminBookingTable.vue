@@ -1,5 +1,7 @@
 <script setup>
 import EmptyState from '@/components/common/EmptyState.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
+import TableSkeletonRows from '@/components/common/TableSkeletonRows.vue';
 import { Inbox } from 'lucide-vue-next';
 import { computed } from 'vue';
 import AdminBookingTableRow from '@/components/booking/AdminBookingTableRow.vue';
@@ -14,6 +16,10 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    isFiltered: {
+        type: Boolean,
+        default: false,
+    },
     variant: {
         type: String,
         default: 'management',
@@ -22,9 +28,36 @@ const props = defineProps({
 });
 
 const selectedBookingIds = defineModel('selectedBookingIds', { default: () => [] });
-defineEmits(['view']);
+defineEmits(['view', 'reset-filters']);
 
 const isDashboard = computed(() => props.variant === 'dashboard');
+
+const skeletonColumns = computed(() =>
+    isDashboard.value
+        ? [
+              { kind: 'text', width: 'w-16' },
+              { kind: 'text', width: 'w-28' },
+              { kind: 'text', width: 'w-40' },
+              { kind: 'text', width: 'w-36' },
+              { kind: 'text', width: 'w-16' },
+              { kind: 'text', width: 'w-24' },
+              { kind: 'badge', width: 'w-24' },
+              { kind: 'icon', align: 'center' },
+          ]
+        : [
+              { kind: 'check' },
+              { kind: 'text', width: 'w-16' },
+              { kind: 'text', width: 'w-28' },
+              { kind: 'text', width: 'w-40' },
+              { kind: 'text', width: 'w-28' },
+              { kind: 'text', width: 'w-24' },
+              { kind: 'text', width: 'w-24' },
+              { kind: 'text', width: 'w-16' },
+              { kind: 'text', width: 'w-24' },
+              { kind: 'badge', width: 'w-24' },
+              { kind: 'icon', align: 'center' },
+          ]
+);
 
 const isAllSelected = computed(() => {
     if (props.bookings.length === 0) return false;
@@ -80,24 +113,20 @@ const toggleSelectAll = event => {
                 </thead>
 
                 <tbody>
-                    <tr v-if="isLoading">
-                        <td :colspan="isDashboard ? 8 : 11" class="py-12 text-center text-text-secondary text-body-md">
-                            <div class="inline-flex items-center gap-2">
-                                <svg class="animate-spin -ml-1 mr-3 h-5 text-action-primary" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path
-                                        class="opacity-75"
-                                        fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                    ></path>
-                                </svg>
-                                <span>Loading booking data...</span>
-                            </div>
-                        </td>
-                    </tr>
+                    <TableSkeletonRows v-if="isLoading" :columns="skeletonColumns" :rows="5" />
 
                     <tr v-else-if="bookings.length === 0">
-                        <td :colspan="isDashboard ? 8 : 11"><EmptyState :icon="Inbox" title="No bookings found" description="No booking records match the current filters." /></td>
+                        <td :colspan="isDashboard ? 8 : 11">
+                            <EmptyState
+                                :icon="Inbox"
+                                :title="isFiltered ? 'No bookings match your filter' : 'No bookings yet'"
+                                :description="isFiltered ? 'No booking records match the current search or status filter. Try adjusting or clearing them.' : 'Booking requests from tenants will appear here once they are submitted.'"
+                            >
+                                <template v-if="isFiltered" #action>
+                                    <BaseButton variant="secondary" size="md" @click="$emit('reset-filters')"> Clear Filters </BaseButton>
+                                </template>
+                            </EmptyState>
+                        </td>
                     </tr>
 
                     <template v-else>

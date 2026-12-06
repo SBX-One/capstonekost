@@ -1,5 +1,7 @@
 <script setup>
 import EmptyState from '@/components/common/EmptyState.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
+import TableSkeletonRows from '@/components/common/TableSkeletonRows.vue';
 import { Receipt } from 'lucide-vue-next';
 import AdminPaymentTableRow from '@/components/payment/AdminPaymentTableRow.vue';
 
@@ -13,9 +15,23 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    isFiltered: {
+        type: Boolean,
+        default: false,
+    },
 });
 
-defineEmits(['view']);
+defineEmits(['view', 'reset-filters']);
+
+const skeletonColumns = [
+    { kind: 'text', width: 'w-32' },
+    { kind: 'text', width: 'w-16' },
+    { kind: 'text', width: 'w-28' },
+    { kind: 'text', width: 'w-28' },
+    { kind: 'text', width: 'w-28' },
+    { kind: 'text', width: 'w-24' },
+    { kind: 'icon', align: 'center' },
+];
 </script>
 
 <template>
@@ -35,24 +51,20 @@ defineEmits(['view']);
                 </thead>
 
                 <tbody>
-                    <tr v-if="isLoading">
-                        <td colspan="7" class="py-12 text-center text-text-secondary text-body-md">
-                            <div class="inline-flex items-center gap-2">
-                                <svg class="animate-spin -ml-1 mr-3 h-5 text-action-primary" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path
-                                        class="opacity-75"
-                                        fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                    ></path>
-                                </svg>
-                                <span>Loading payment records...</span>
-                            </div>
-                        </td>
-                    </tr>
+                    <TableSkeletonRows v-if="isLoading" :columns="skeletonColumns" :rows="5" />
 
                     <tr v-else-if="payments.length === 0">
-                        <td colspan="7"><EmptyState :icon="Receipt" title="No payments found" description="No payment transactions match the current filters." /></td>
+                        <td colspan="7">
+                            <EmptyState
+                                :icon="Receipt"
+                                :title="isFiltered ? 'No matching payments found' : 'No payment records yet'"
+                                :description="isFiltered ? 'No payment transactions match the current filters. Try adjusting or clearing them.' : 'Recorded payments will appear here once tenants have paid.'"
+                            >
+                                <template v-if="isFiltered" #action>
+                                    <BaseButton variant="secondary" size="md" @click="$emit('reset-filters')"> Clear Filters </BaseButton>
+                                </template>
+                            </EmptyState>
+                        </td>
                     </tr>
 
                     <template v-else>

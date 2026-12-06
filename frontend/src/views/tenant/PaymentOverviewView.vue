@@ -11,6 +11,7 @@ import PaymentDetailModal from '@/components/payment/PaymentDetailModal.vue';
 import AppPagination from '@/components/common/AppPagination.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import EmptyState from '@/components/common/EmptyState.vue';
+import PaymentOverviewCardSkeleton from '@/components/payment/PaymentOverviewCardSkeleton.vue';
 import { Receipt } from 'lucide-vue-next';
 
 const route = useRoute();
@@ -208,57 +209,8 @@ onUnmounted(() => {
 
         <ErrorBanner v-if="error && !isDetailModalOpen" :message="error" retryable @retry="loadPayments()" />
 
-        <div v-if="isFetching && formattedPayments.length === 0" class="flex flex-col gap-300 mobile-sm:gap-400 mb-500 animate-pulse" aria-busy="true" aria-label="Loading payment overview">
-            <div v-for="i in 3" :key="'payment-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-400 mobile-sm:p-500 tablet:p-600 flex flex-col gap-400">
-                <div class="flex items-start justify-between gap-4">
-                    <div class="h-8 w-44 bg-neutral-200 rounded-default"></div>
-                    <div class="h-6 w-20 bg-neutral-200 rounded-full shrink-0"></div>
-                </div>
-
-                <hr class="border-t border-border-default m-0" />
-
-                <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-12">
-                    <div class="flex flex-col gap-1 min-w-0">
-                        <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
-                        <div class="h-10 w-52 bg-neutral-200 rounded-default"></div>
-                    </div>
-
-                    <div class="flex flex-col gap-1 min-w-0">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
-                        <div class="h-8 w-36 bg-neutral-200 rounded-default"></div>
-                    </div>
-                </div>
-
-                <hr class="border-t border-border-default m-0" />
-
-                <div class="flex flex-col gap-4">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
-                        <div class="h-7 w-44 bg-neutral-200 rounded-default"></div>
-                    </div>
-
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-28 bg-neutral-200 rounded-default"></div>
-                        <div class="h-7 w-28 bg-neutral-200 rounded-default"></div>
-                    </div>
-
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-24 bg-neutral-200 rounded-default"></div>
-                        <div class="h-7 w-24 bg-neutral-200 rounded-default"></div>
-                    </div>
-                </div>
-
-                <hr class="border-t border-border-default m-0" />
-
-                <div class="flex flex-col gap-4">
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <div class="h-5 w-36 bg-neutral-200 rounded-default"></div>
-                        <div class="h-8 w-32 bg-neutral-200 rounded-default"></div>
-                    </div>
-
-                    <div class="h-9 w-24 bg-neutral-200 rounded-xl"></div>
-                </div>
-            </div>
+        <div v-if="isFetching && formattedPayments.length === 0" class="flex flex-col gap-300 mobile-sm:gap-400 mb-500" aria-busy="true" aria-label="Loading payment overview">
+            <PaymentOverviewCardSkeleton v-for="i in 3" :key="'payment-skeleton-' + i" />
         </div>
 
         <template v-else-if="formattedPayments.length > 0">

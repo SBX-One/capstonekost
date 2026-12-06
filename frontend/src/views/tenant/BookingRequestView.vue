@@ -25,7 +25,7 @@ const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
-const { fetchTenantRoomById, getRoomById, isFetchingDetail: isRoomFetching } = useTenantRoom();
+const { fetchTenantRoomById, getRoomById, isFetchingDetail: isRoomFetching, error: roomError } = useTenantRoom();
 const roomDetail = computed(() => getRoomById(props.id));
 
 const { submitBooking, isMutating: isSubmitting, error: submitError, clearError } = useTenantBooking();
@@ -99,17 +99,19 @@ const isSubmitDisabled = computed(() => {
     return !isValid.value || isRoomFetching.value || isSubmitting.value || rentalDurationMonths.value === 0;
 });
 
-onMounted(async () => {
+async function loadRoom() {
     try {
         await fetchTenantRoomById(props.id);
-        if (!roomDetail.value) {
+        if (!roomDetail.value && !roomError.value) {
             router.replace({ name: 'public-rooms' });
         }
     } catch (error) {
         console.error('Failed to load room details:', error);
         router.replace({ name: 'public-rooms' });
     }
-});
+}
+
+onMounted(loadRoom);
 
 const handleBack = () => router.back();
 
@@ -155,49 +157,89 @@ const handleSubmit = async () => {
 
         <div v-if="isRoomFetching && !roomDetail" class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-6 desktop-lg:gap-8 animate-pulse" aria-busy="true" aria-label="Loading room details">
             <div class="laptop-sm:col-span-8 flex flex-col gap-6">
-                <div class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
-                    <div class="h-8 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
-                    <div class="h-5 bg-neutral-200 rounded-default w-1/2 tablet:w-1/3 mb-8"></div>
+                <div class="bg-white border border-border-default rounded-default p-4 mobile-sm:p-5 tablet:p-6 laptop-sm:p-10">
+                    <div class="h-7.5 mobile-sm:h-9 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
+                    <div class="h-6 bg-neutral-200 rounded-default w-1/2 tablet:w-1/3 mb-6 mobile-sm:mb-8"></div>
                     <div class="space-y-6">
-                        <div class="space-y-2">
-                            <div class="h-5 bg-neutral-200 rounded-default w-1/4"></div>
+                        <div class="flex flex-col gap-2">
+                            <div class="h-6 bg-neutral-200 rounded-default w-1/4"></div>
                             <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
                         </div>
                         <div class="grid grid-cols-1 mobile-sm:grid-cols-2 gap-3">
-                            <div v-for="i in 2" :key="'contact-input-' + i" class="space-y-2">
-                                <div class="h-5 bg-neutral-200 rounded-default w-1/3"></div>
+                            <div v-for="i in 2" :key="'contact-input-' + i" class="flex flex-col gap-2">
+                                <div class="h-6 bg-neutral-200 rounded-default w-1/3"></div>
                                 <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white border border-border-default rounded-default p-6 mobile:p-10 shadow-default">
-                    <div class="h-8 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
-                    <div class="h-5 bg-neutral-200 rounded-default w-2/3 tablet:w-1/2 mb-8"></div>
-                    <div class="grid grid-cols-1 mobile:grid-cols-2 gap-4 mb-4">
+                <div class="bg-white border border-border-default rounded-default p-4 mobile-sm:p-5 tablet:p-6 laptop-sm:p-10">
+                    <div class="h-7.5 mobile-sm:h-9 bg-neutral-200 rounded-default w-1/3 mb-2"></div>
+                    <div class="h-6 bg-neutral-200 rounded-default w-2/3 tablet:w-1/2 mb-6 mobile-sm:mb-8"></div>
+                    <div class="grid grid-cols-1 mobile-sm:grid-cols-2 gap-4 mb-4">
                         <div v-for="i in 2" :key="'date-input-' + i" class="space-y-4">
-                            <div class="h-6 bg-neutral-200 rounded-default w-1/3"></div>
+                            <div class="h-7.5 bg-neutral-200 rounded-default w-1/3"></div>
                             <div class="h-12 bg-neutral-200 rounded-default w-full"></div>
                         </div>
+                    </div>
+                    <div class="flex justify-end items-center gap-4 mb-6 mobile-sm:mb-10">
+                        <div class="h-4 w-32 bg-neutral-200 rounded-default"></div>
+                    </div>
+                    <div class="bg-neutral-100 rounded-default px-4 py-4 mobile-sm:py-6 flex items-center justify-between gap-2">
+                        <div class="h-6 w-36 bg-neutral-200 rounded-default"></div>
+                        <div class="h-6 w-20 bg-neutral-200 rounded-default"></div>
                     </div>
                 </div>
             </div>
 
-            <div class="laptop-sm:col-span-4">
-                <div class="bg-surface-default border border-border-default rounded-default p-400 mobile:px-500 mobile:py-600 shadow-default laptop-sm:sticky laptop-sm:top-24">
-                    <div class="h-8 bg-neutral-200 rounded-default w-2/3 mb-2"></div>
-                    <div class="h-5 bg-neutral-200 rounded-default w-5/6 mb-8"></div>
-                    <div class="aspect-video w-full rounded-default bg-neutral-200 mb-6 border border-border-default"></div>
-                    <div class="flex flex-col gap-8">
-                        <div class="flex flex-col gap-4">
-                            <div class="h-6 bg-neutral-200 rounded-default w-1/2"></div>
-                            <div class="h-6 bg-neutral-200 rounded-default w-3/4"></div>
+            <div class="laptop-sm:col-span-4 relative">
+                <div class="sticky top-24">
+                    <div class="bg-surface-default border border-border-default rounded-default p-400 mobile:px-500 mobile:py-600">
+                        <div class="h-9 bg-neutral-200 rounded-default w-2/3 mb-2"></div>
+                        <div class="h-6 bg-neutral-200 rounded-default w-5/6 mb-8"></div>
+                        <div class="aspect-video w-full rounded-default bg-neutral-200 mb-6 border border-border-default"></div>
+                        <div class="flex flex-col gap-8">
+                            <div class="flex flex-col mobile-sm:flex-row justify-between items-start gap-3">
+                                <div class="flex flex-col gap-1 min-w-0">
+                                    <div class="h-7.5 w-32 bg-neutral-200 rounded-default"></div>
+                                    <div class="h-4 w-28 bg-neutral-200 rounded-default"></div>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <div class="h-4 w-20 bg-neutral-200 rounded-default"></div>
+                                    <div class="h-7.5 w-28 bg-neutral-200 rounded-default"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="h-6 w-32 bg-neutral-200 rounded-default"></div>
+                                <div class="flex flex-wrap gap-3">
+                                    <div v-for="i in 3" :key="'chip-' + i" class="h-7 w-20 bg-neutral-200 rounded-default"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="h-7.5 w-36 bg-neutral-200 rounded-default"></div>
+                                <div class="flex flex-col gap-4 p-3 bg-neutral-100 rounded-default">
+                                    <div v-for="i in 3" :key="'detail-' + i" class="h-6 w-full bg-neutral-200 rounded-default"></div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4 p-3 bg-neutral-100 rounded-default">
+                                <div v-for="i in 2" :key="'price-' + i" class="h-6 w-full bg-neutral-200 rounded-default"></div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="h-7.5 w-16 bg-neutral-200 rounded-default"></div>
+                                <div class="h-9 w-28 bg-neutral-200 rounded-default"></div>
+                            </div>
+                            <div class="flex flex-col gap-4">
+                                <div class="h-10 w-full bg-neutral-200 rounded-xl"></div>
+                                <div class="h-6 w-3/4 mx-auto bg-neutral-200 rounded-default"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <ErrorBanner v-else-if="!roomDetail && roomError" title="Couldn't load this room" :message="roomError" retryable @retry="loadRoom" />
 
         <div v-else-if="roomDetail" class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-6 desktop-lg:gap-8 relative">
             <div class="laptop-sm:col-span-8 flex flex-col gap-6">

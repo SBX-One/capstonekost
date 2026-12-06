@@ -9,6 +9,7 @@ import RoomDetailGallery from '@/components/rooms/detail/RoomDetailGallery.vue';
 import RoomDetailInfo from '@/components/rooms/detail/RoomDetailInfo.vue';
 import RoomDetailSidebar from '@/components/rooms/detail/RoomDetailSidebar.vue';
 import AppWhatsAppModal from '@/components/common/AppWhatsAppModal.vue';
+import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import AppLoginModal from '@/components/common/AppLoginModal.vue';
 
 const props = defineProps({
@@ -21,7 +22,7 @@ const props = defineProps({
 const router = useRouter();
 const route = useRoute();
 const authStore = useAuthStore();
-const { fetchTenantRoomById, getRoomById, isFetchingDetail } = useTenantRoom();
+const { fetchTenantRoomById, getRoomById, isFetchingDetail, error } = useTenantRoom();
 
 const room = computed(() => getRoomById(props.id));
 
@@ -36,11 +37,11 @@ const whatsappMessage = computed(() => {
 const loadRoomData = async roomId => {
     try {
         await fetchTenantRoomById(roomId);
-        if (!room.value) {
+        if (!room.value && !error.value) {
             router.replace({ name: 'public-rooms' });
         }
-    } catch (error) {
-        console.error('Failed to fetch room detail:', error);
+    } catch (err) {
+        console.error('Failed to fetch room detail:', err);
         router.replace({ name: 'public-rooms' });
     }
 };
@@ -96,7 +97,7 @@ const handleBookClick = payload => {
             <span class="text-body-lg font-medium">Back to Room</span>
         </button>
 
-        <div v-if="isFetchingDetail && !room" class="flex flex-col w-full gap-500 tablet:gap-800 animate-pulse">
+        <div v-if="isFetchingDetail && !room" class="flex flex-col w-full gap-500 tablet:gap-800 animate-pulse" aria-busy="true" aria-label="Loading room details">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-4 laptop-sm:gap-8 w-full">
                 <div class="laptop-sm:col-span-9 w-full aspect-4/3 laptop-sm:aspect-auto laptop-sm:h-125 laptop:h-150 desktop:h-173 rounded-lg bg-neutral-200"></div>
                 <div class="hidden laptop-sm:flex laptop-sm:col-span-3 flex-col gap-4 laptop-sm:h-125 laptop:h-150 desktop:h-173">
@@ -104,74 +105,58 @@ const handleBookClick = payload => {
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-12 items-start">
-                <div class="laptop-sm:col-span-8 flex flex-col gap-12 w-full">
-                    <section class="flex flex-col gap-4">
-                        <div class="flex items-center gap-6 flex-wrap">
-                            <div class="w-3/4 tablet:w-1/2 h-10 tablet:h-12 bg-neutral-200 rounded-lg"></div>
-                            <div class="w-24 h-8 bg-neutral-200 rounded-full"></div>
-                        </div>
-                        <div class="w-1/3 h-6 bg-neutral-200 rounded-default"></div>
-                    </section>
-                    <section class="flex flex-col gap-3">
-                        <div class="w-32 h-8 bg-neutral-200 rounded-default"></div>
-                        <div class="flex flex-col gap-2">
-                            <div v-for="i in 3" :key="'desc-' + i" class="h-4 bg-neutral-200 rounded-default" :class="i === 3 ? 'w-5/6' : 'w-full'"></div>
-                        </div>
-                    </section>
-                    <section class="flex flex-col gap-3">
-                        <div class="w-40 h-8 bg-neutral-200 rounded-default"></div>
-                        <div class="grid grid-cols-1 mobile-sm:grid-cols-2 tablet:grid-cols-3 gap-200 mobile-sm:gap-300">
-                            <div v-for="i in 3" :key="'fac-' + i" class="flex flex-col p-300 gap-200 bg-surface-default border border-border-default rounded-default">
-                                <div class="w-2/3 h-5 bg-neutral-200 rounded-default"></div>
-                                <div class="flex items-start gap-3 w-full">
-                                    <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
-                                    <div class="w-full flex flex-col gap-1">
-                                        <div class="w-full h-4 bg-neutral-200 rounded-default"></div>
-                                        <div class="w-3/4 h-4 bg-neutral-200 rounded-default"></div>
+            <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-500 laptop-sm:gap-600 items-start min-w-0">
+                <div class="laptop-sm:col-span-8 flex flex-col min-w-0">
+                    <div class="flex flex-col gap-500 tablet:gap-600 w-full min-w-0">
+                        <section class="flex flex-col gap-200 tablet:gap-300">
+                            <div class="flex items-center gap-200 mobile:gap-300 flex-wrap">
+                                <div class="w-3/4 tablet:w-1/2 h-10 tablet:h-12 bg-neutral-200 rounded-default"></div>
+                                <div class="w-24 h-8 bg-neutral-200 rounded-xl"></div>
+                            </div>
+                            <div class="w-1/3 h-6 bg-neutral-200 rounded-default"></div>
+                        </section>
+
+                        <section class="flex flex-col gap-200">
+                            <div v-for="i in 3" :key="'desc-' + i" class="h-6 bg-neutral-200 rounded-default" :class="i === 3 ? 'w-5/6' : 'w-full'"></div>
+                        </section>
+
+                        <section v-for="group in 2" :key="'group-' + group" class="flex flex-col gap-200">
+                            <div class="grid grid-cols-1 mobile-sm:grid-cols-2 tablet:grid-cols-3 gap-200 mobile-sm:gap-300 w-full min-w-0">
+                                <div v-for="i in 3" :key="'card-' + group + '-' + i" class="flex flex-col gap-200 p-300 min-w-0 bg-surface-default border border-border-default rounded-default">
+                                    <div class="w-2/3 h-6 bg-neutral-200 rounded-default"></div>
+                                    <div class="flex items-start gap-200 w-full min-w-0">
+                                        <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
+                                        <div class="h-6 flex-1 bg-neutral-200 rounded-default"></div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </section>
-                    <section class="flex flex-col gap-3">
-                        <div class="w-32 h-8 bg-neutral-200 rounded-default"></div>
-                        <div class="grid grid-cols-1 mobile-sm:grid-cols-2 tablet:grid-cols-3 gap-200 mobile-sm:gap-300">
-                            <div v-for="i in 3" :key="'util-' + i" class="flex flex-col p-300 gap-200 bg-surface-default border border-border-default rounded-default">
-                                <div class="w-1/2 h-5 bg-neutral-200 rounded-default"></div>
-                                <div class="flex items-start gap-3 w-full">
-                                    <div class="w-6 h-6 bg-neutral-200 rounded-full shrink-0"></div>
-                                    <div class="flex flex-col gap-1 w-full">
-                                        <div class="w-full h-4 bg-neutral-200 rounded-default"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                        </section>
+                    </div>
                 </div>
 
-                <aside class="laptop-sm:col-span-4 laptop-sm:sticky laptop-sm:top-24 w-full">
-                    <div class="bg-neutral-200 rounded-default p-400 mobile:px-400 mobile:py-500 flex flex-col gap-400 mobile:gap-500 shadow-default">
+                <aside class="laptop-sm:col-span-4 laptop-sm:sticky laptop-sm:top-24 min-w-0">
+                    <div class="bg-neutral-200 rounded-default p-400 mobile:px-400 mobile:py-500 flex flex-col gap-400 mobile:gap-500 shadow-default w-full min-w-0">
                         <div class="flex flex-col gap-1 min-w-0">
-                            <div class="w-24 h-5 bg-neutral-300 rounded-default"></div>
-                            <div class="w-3/4 h-10 mobile:h-12 bg-neutral-300 rounded-lg"></div>
+                            <div class="w-24 h-6 bg-neutral-300 rounded-default"></div>
+                            <div class="w-3/4 h-10 mobile:h-15 bg-neutral-300 rounded-default"></div>
                         </div>
                         <div class="flex flex-col gap-3">
                             <div class="w-28 h-6 bg-neutral-300 rounded-default"></div>
                             <div class="w-full h-13.5 bg-neutral-300 rounded-xl"></div>
                         </div>
                         <div class="flex flex-col gap-4">
-                            <div class="w-full h-14 bg-neutral-300 rounded-default"></div>
-                            <div class="w-full h-14 bg-neutral-300 rounded-default"></div>
-                            <div class="flex items-center justify-center gap-3 p-3 mt-1">
-                                <div class="w-6 h-6 bg-neutral-300 rounded-full shrink-0"></div>
-                                <div class="w-40 h-4 bg-neutral-300 rounded-default"></div>
+                            <div class="w-full h-11 bg-neutral-300 rounded-xl"></div>
+                            <div class="w-full h-11 bg-neutral-300 rounded-xl"></div>
+                            <div class="flex items-center justify-center gap-3 p-3">
+                                <div class="w-40 h-5 bg-neutral-300 rounded-default"></div>
                             </div>
                         </div>
                     </div>
                 </aside>
             </div>
         </div>
+
+        <ErrorBanner v-else-if="!room && error" title="Couldn't load this room" :message="error" retryable @retry="loadRoomData(props.id)" />
 
         <div v-else-if="room" class="flex flex-col w-full gap-500 tablet:gap-800">
             <RoomDetailGallery :image-paths="room.image_paths" />

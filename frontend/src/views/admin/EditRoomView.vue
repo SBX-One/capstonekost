@@ -15,6 +15,7 @@ import BaseInput from '@/components/common/BaseInput.vue';
 import FacilityChipGroup from '@/components/rooms/FacilityChipGroup.vue';
 import RoomImageUploader from '@/components/rooms/RoomImageUploader.vue';
 import AddFacilityModal from '@/components/rooms/AddFacilityModal.vue';
+import RoomFormSkeleton from '@/components/rooms/RoomFormSkeleton.vue';
 
 const props = defineProps({
     id: { type: [String, Number], required: true },
@@ -43,6 +44,7 @@ const displayPrice = ref('');
 const dbImages = ref([]);
 const deletedImageIds = ref([]);
 const isFacilityModalOpen = ref(false);
+const isInitialLoading = ref(true);
 
 const checkFormChanged = () => {
     if (!originalForm.value) return false;
@@ -64,6 +66,7 @@ const isSubmitDisabled = computed(() => {
 const loadExistingRoomData = async () => {
     await fetchRoomMeta();
     const data = await fetchRoomById(props.id);
+    isInitialLoading.value = false;
 
     if (data) {
         form.name = data.name;
@@ -202,9 +205,7 @@ const submitForm = async () => {
             <p class="text-body-lg text-text-secondary">Update room details, facilities, pricing, and photos.</p>
         </div>
 
-        <div v-if="isFetchingDetail" class="flex justify-center items-center h-64">
-            <p class="text-body-lg text-text-secondary">Loading room data...</p>
-        </div>
+        <RoomFormSkeleton v-if="isInitialLoading || isFetchingDetail" />
 
         <form v-else @submit.prevent="submitForm">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-12 gap-800">

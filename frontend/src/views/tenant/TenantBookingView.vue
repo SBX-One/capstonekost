@@ -1,5 +1,6 @@
 <script setup>
 import EmptyState from '@/components/common/EmptyState.vue';
+import TenantBookingCardSkeleton from '@/components/booking/TenantBookingCardSkeleton.vue';
 import { Inbox } from 'lucide-vue-next';
 import ErrorBanner from '@/components/common/ErrorBanner.vue';
 import { ref, onMounted, computed, watch } from 'vue';
@@ -9,6 +10,7 @@ import { usePagination } from '@/composables/usePagination';
 import { useRoomMeta } from '@/composables/useRoomMeta';
 
 import AppPagination from '@/components/common/AppPagination.vue';
+import BaseButton from '@/components/common/BaseButton.vue';
 import TenantBookingHero from '@/components/common/TenantHero.vue';
 import TenantBookingCard from '@/components/booking/TenantBookingCard.vue';
 import ActionBookingModal from '@/components/booking/ActionBookingModal.vue';
@@ -175,11 +177,11 @@ onMounted(async () => {
 
         <ErrorBanner v-if="bannerMessage" :message="bannerMessage" :retryable="Boolean(error)" :dismissible="Boolean(localUiError)" @retry="loadBookings()" @dismiss="localUiError = ''" />
 
-        <div v-if="isFetching && !recentBooking && historyBookings.length === 0" class="flex justify-center py-20">
-            <svg class="animate-spin h-8 w-8 text-neutral-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
+        <div v-if="isFetching && !recentBooking && historyBookings.length === 0" aria-busy="true" aria-label="Loading bookings">
+            <section class="mb-14">
+                <div class="h-10 w-64 max-w-full rounded-default bg-neutral-200 animate-pulse mb-6" aria-hidden="true" />
+                <TenantBookingCardSkeleton />
+            </section>
         </div>
 
         <template v-else>
@@ -203,7 +205,17 @@ onMounted(async () => {
                 </div>
             </section>
 
-            <EmptyState v-if="!recentBooking && historyBookings.length === 0" :icon="Inbox" title="No bookings found" description="You don't have any booking records matching your search." class="bg-surface-default rounded-default border border-border-default" />
+            <EmptyState
+                v-if="!recentBooking && historyBookings.length === 0 && !error"
+                :icon="Inbox"
+                title="No bookings yet"
+                description="You haven't made any booking requests. Browse available rooms to get started."
+                class="bg-surface-default rounded-default border border-border-default"
+            >
+                <template #action>
+                    <BaseButton variant="primary" size="md" @click="navigateToBrowseRooms"> Browse Rooms </BaseButton>
+                </template>
+            </EmptyState>
 
             <div v-if="totalCount > 0 && totalPages > 1" class="flex flex-col mobile:flex-row items-center justify-between">
                 <p class="text-body-sm text-text-secondary pl-2">

@@ -167,6 +167,7 @@ export const useTenantRoomStore = defineStore('tenantRoom', () => {
         isFetching,
         isFetchingDetail,
         totalCount,
+        error,
         getRoomById,
         fetchTenantRooms,
         fetchTenantRoomById,

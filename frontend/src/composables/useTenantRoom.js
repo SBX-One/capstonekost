@@ -10,7 +10,8 @@ export function useTenantRoom() {
         rooms,
         isFetching,
         isFetchingDetail,
-        totalCount
+        totalCount,
+        error
     } = storeToRefs(tenantRoomStore);
 
     function navigateToDetail(id) {
@@ -22,6 +23,7 @@ export function useTenantRoom() {
         isFetching,
         isFetchingDetail,
         totalCount,
+        error,
 
         getRoomById: tenantRoomStore.getRoomById,
         fetchTenantRooms: tenantRoomStore.fetchTenantRooms,

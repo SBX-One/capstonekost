@@ -66,6 +66,8 @@ const { roomType, floor, minPrice, maxPrice, status, resetFilters, getCleanParam
     loadRooms(1);
 });
 
+const isFiltered = computed(() => Boolean(roomType.value || floor.value || minPrice.value || maxPrice.value || status.value));
+
 const totalPages = computed(() => {
     return Math.ceil(totalCount.value / perPage.value) || 1;
 });
@@ -293,7 +295,7 @@ onMounted(() => {
         <ErrorBanner v-if="error && !isExportModalOpen && !isDrawerOpen" :message="error" retryable @retry="loadRooms()" />
 
         <div class="overflow-hidden mb-8">
-            <RoomTable :rooms="rooms" :is-fetching="isFetching" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" />
+            <RoomTable :rooms="rooms" :is-fetching="isFetching" :is-filtered="isFiltered" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" @add="navigateToCreate" @reset-filters="resetFilters" />
         </div>
 
         <div v-if="totalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-200">

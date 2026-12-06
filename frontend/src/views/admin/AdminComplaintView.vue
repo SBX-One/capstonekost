@@ -270,7 +270,7 @@ onUnmounted(() => {
         <ErrorBanner v-if="error && !isDetailDrawerOpen && !isActionModalOpen" :message="error" retryable @retry="loadIssues()" />
 
             <div class="mb-8">
-                <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filter="handleFilterSelect('all')" />
+                <AdminComplaintTable :issues="formattedIssues" :is-fetching="isFetching" :is-filtered="isFiltered" @view="handleViewDetail" @reset-filters="handleFilterSelect('all')" />
             </div>
 
             <div v-if="safeTotalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-4">

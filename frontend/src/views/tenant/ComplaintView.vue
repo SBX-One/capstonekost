@@ -11,6 +11,7 @@ import ComplaintDetailDrawer from '@/components/complaints/ComplaintDetailDrawer
 import AppPagination from '@/components/common/AppPagination.vue';
 import BaseButton from '@/components/common/BaseButton.vue';
 import EmptyState from '@/components/common/EmptyState.vue';
+import TenantComplaintCardSkeleton from '@/components/complaints/TenantComplaintCardSkeleton.vue';
 import { ClipboardList } from 'lucide-vue-next';
 
 const route = useRoute();
@@ -224,38 +225,8 @@ onUnmounted(() => {
 
         <ErrorBanner v-if="error && !isDetailDrawerOpen" :message="error" retryable @retry="loadIssues()" />
 
-        <div v-if="isFetching && formattedIssues.length === 0" class="flex flex-col gap-6 mb-8 animate-pulse" aria-busy="true" aria-label="Loading reports">
-            <div v-for="i in 3" :key="'complaint-skeleton-' + i" class="w-full bg-neutral-100 rounded-default p-4.5 flex flex-col gap-6">
-                <div class="flex flex-col mobile:flex-row mobile:items-start justify-between gap-4 mobile:gap-5">
-                    <div class="flex flex-col mobile:flex-row mobile:items-start gap-4 mobile:gap-5 flex-1 min-w-0">
-                        <div class="w-full mobile:w-56 tablet:w-60 aspect-16/10 bg-neutral-200 rounded-default shrink-0"></div>
-
-                        <div class="flex flex-col gap-3 flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-3 mobile:block">
-                                <div class="h-6 my-0.75 w-56 max-w-full bg-neutral-200 rounded-default"></div>
-                                <div class="mobile:hidden h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
-                            </div>
-
-                            <div class="flex flex-col">
-                                <div class="h-5 my-0.5 w-full max-w-xl bg-neutral-200 rounded-default"></div>
-                                <div class="h-5 my-0.5 w-3/4 max-w-md bg-neutral-200 rounded-default"></div>
-                            </div>
-
-                            <div class="flex items-center gap-1.5">
-                                <div class="w-4 h-4 bg-neutral-200 rounded-full shrink-0"></div>
-                                <div class="h-5 my-0.5 w-32 bg-neutral-200 rounded-default"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hidden mobile:block h-8 w-20 bg-neutral-200 rounded-xl shrink-0"></div>
-                </div>
-
-                <div class="pt-6 border-t border-border-default flex flex-wrap items-center justify-between gap-4">
-                    <div class="h-6 w-48 bg-neutral-200 rounded-default"></div>
-                    <div class="h-10.5 w-25 bg-neutral-200 rounded-xl"></div>
-                </div>
-            </div>
+        <div v-if="isFetching && formattedIssues.length === 0" class="flex flex-col gap-6 mb-8" aria-busy="true" aria-label="Loading reports">
+            <TenantComplaintCardSkeleton v-for="i in 3" :key="'complaint-skeleton-' + i" />
         </div>
 
         <template v-else-if="formattedIssues.length > 0">

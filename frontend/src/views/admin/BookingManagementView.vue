@@ -63,6 +63,13 @@ const { search, status, getCleanParams } = useBookingFilter(() => {
     loadBookings(1);
 });
 
+const isFiltered = computed(() => Boolean(search.value?.trim() || status.value));
+
+function resetBookingFilters() {
+    search.value = '';
+    status.value = '';
+}
+
 const totalPages = computed(() => Math.ceil(totalCount.value / perPage.value) || 1);
 const selectedBookingIds = ref([]);
 const hasSelection = computed(() => selectedBookingIds.value.length > 0);
@@ -300,7 +307,7 @@ onMounted(async () => {
         <ErrorBanner v-if="bannerMessage" :message="bannerMessage" :retryable="Boolean(error)" :dismissible="Boolean(localUiError)" @retry="loadBookings()" @dismiss="localUiError = ''" />
 
         <div class="mb-8">
-            <AdminBookingTable :bookings="bookings" :is-loading="isFetching" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" />
+            <AdminBookingTable :bookings="bookings" :is-loading="isFetching" :is-filtered="isFiltered" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" @reset-filters="resetBookingFilters" />
         </div>
 
         <div v-if="totalCount > 0" class="flex flex-col mobile:flex-row items-center justify-between gap-200">
