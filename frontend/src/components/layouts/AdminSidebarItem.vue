@@ -1,7 +1,8 @@
 <script setup>
+import { computed } from 'vue';
 import AppIcon from '@/components/common/AppIcon.vue';
 
-defineProps({
+const props = defineProps({
     label: {
         type: String,
         required: true,
@@ -22,23 +23,37 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    variant: {
+        type: String,
+        default: 'default',
+        validator: value => ['default', 'danger'].includes(value),
+    },
+});
+
+const stateClasses = computed(() => {
+    if (props.isActive) return 'bg-action-primary text-text-inverse shadow-default';
+    if (props.variant === 'danger') return 'text-text-secondary hover:bg-status-error-bg hover:text-status-error';
+    return 'text-text-secondary hover:bg-action-secondary-hover hover:text-text-primary';
 });
 </script>
 
 <template>
-    <div :class="{ 'tooltip tooltip-right w-full': isCollapsed }" :data-tip="isCollapsed ? label : ''">
-        <component
-            :is="to ? 'router-link' : 'button'"
-            :to="to"
-            :type="to ? undefined : 'button'"
-            class="flex items-center transition-all duration-200 text-h5 select-none w-full"
-            :class="[
-                isActive ? 'bg-action-primary text-text-inverse shadow-default' : 'text-neutral-500 hover:bg-neutral-400 hover:text-neutral-50',
-                isCollapsed ? 'justify-center px-0 py-100 rounded-default' : 'justify-start gap-200 px-600 py-100 rounded-tr-default rounded-br-default',
-            ]"
+    <component
+        :is="to ? 'router-link' : 'button'"
+        :to="to"
+        :type="to ? undefined : 'button'"
+        :title="isCollapsed ? label : undefined"
+        :aria-label="isCollapsed ? label : undefined"
+        :aria-current="isActive ? 'page' : undefined"
+        class="group flex w-full min-w-0 items-center overflow-hidden rounded-lg p-200 text-h5 select-none cursor-pointer transition-[background-color,color,box-shadow] duration-300 ease-smooth motion-reduce:transition-none focus-ring"
+        :class="stateClasses"
+    >
+        <AppIcon class="shrink-0 transition-transform duration-300 ease-smooth motion-reduce:transition-none group-hover:scale-110" :name="iconName" :is-active="isActive" />
+        <span
+            class="block min-w-0 overflow-hidden whitespace-nowrap text-left transition-[opacity,max-width,width,padding,transform] duration-300 ease-smooth motion-reduce:transition-none"
+            :class="[isCollapsed ? 'pointer-events-none w-0 max-w-0 p-0 opacity-0' : 'max-w-full flex-1 pl-200 opacity-100', isActive ? '' : 'group-hover:translate-x-50']"
         >
-            <AppIcon :name="iconName" :is-active="isActive" />
-            <span v-if="!isCollapsed" class="flex-1 text-left truncate">{{ label }}</span>
-        </component>
-    </div>
+            {{ label }}
+        </span>
+    </component>
 </template>

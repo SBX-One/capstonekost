@@ -69,11 +69,17 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
 <template>
     <header class="h-1000 bg-neutral-50 border-b border-border-default px-200 mobile-sm:px-300 tablet:px-600 laptop:px-700 desktop-lg:px-800 flex items-center justify-between gap-100 mobile-sm:gap-200 sticky top-0 z-20">
         <div class="flex items-center gap-100 mobile-sm:gap-200 min-w-0">
-            <button type="button" class="laptop-sm:hidden w-10 h-10 flex items-center justify-center rounded-xl text-text-primary hover:bg-neutral-200 transition-colors cursor-pointer shrink-0 focus-ring" aria-label="Open menu" :aria-expanded="sidebarOpen" @click="emit('toggle-sidebar')">
+            <button
+                type="button"
+                class="laptop-sm:hidden w-10 h-10 flex items-center justify-center rounded-xl text-text-primary hover:bg-action-secondary-hover active:scale-95 transition-[background-color,transform] duration-200 ease-smooth motion-reduce:transition-none cursor-pointer shrink-0 focus-ring"
+                :aria-label="sidebarOpen ? 'Close menu' : 'Open menu'"
+                :aria-expanded="sidebarOpen"
+                @click="emit('toggle-sidebar')"
+            >
                 <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <line x1="3" y1="12" x2="21" y2="12" />
-                    <line x1="3" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="21" y2="6" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? 'translate-y-[6px] rotate-45' : ''" />
+                    <line x1="3" y1="12" x2="21" y2="12" class="origin-center transition-[opacity,transform] duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? 'scale-x-0 opacity-0' : ''" />
+                    <line x1="3" y1="18" x2="21" y2="18" class="origin-center transition-transform duration-300 ease-smooth motion-reduce:transition-none" :class="sidebarOpen ? '-translate-y-[6px] -rotate-45' : ''" />
                 </svg>
             </button>
             <div class="min-w-0">

@@ -1,7 +1,4 @@
 @import 'tailwindcss';
-@plugin "daisyui" {
-    themes: false;
-}
 
 body {
     font-family: var(--font-sans);
@@ -21,6 +18,9 @@ body {
     --breakpoint-laptop: 1280px;
     --breakpoint-desktop: 1440px;
     --breakpoint-desktop-lg: 1600px;
+
+    /* --- MOTION --- */
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* --- CONTAINER BOUNDS --- */
     --container-wide: 1360px;
