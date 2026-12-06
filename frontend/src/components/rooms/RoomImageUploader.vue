@@ -225,7 +225,7 @@ onBeforeUnmount(() => {
             {{ localError || error }}
         </p>
 
-        <div class="grid grid-cols-4 gap-3 sm:gap-4 w-full">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full">
             <div
                 v-for="i in 4"
                 :key="i - 1"

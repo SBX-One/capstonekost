@@ -1,15 +1,18 @@
 <script setup>
+import { ref } from 'vue';
 import AppSidebar from '@/components/layouts/AppSidebar.vue';
 import AppHeader from '@/components/layouts/AppHeader.vue';
+
+const isSidebarOpen = ref(false);
 </script>
 
 <template>
     <div class="min-h-screen bg-bg-default flex overflow-hidden">
-        <AppSidebar />
+        <AppSidebar :is-open="isSidebarOpen" @close="isSidebarOpen = false" />
 
-        <div class="flex-1 flex flex-col h-screen overflow-hidden">
-            <AppHeader />
-            <main class="flex-1 p-500 overflow-y-auto bg-bg-default">
+        <div class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+            <AppHeader @toggle-sidebar="isSidebarOpen = !isSidebarOpen" />
+            <main class="flex-1 p-300 md:p-500 overflow-y-auto bg-bg-default">
                 <router-view />
             </main>
         </div>

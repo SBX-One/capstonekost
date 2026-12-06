@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <section class="bg-surface-default rounded-default px-8 py-6 flex flex-col w-full h-full">
+    <section class="bg-surface-default rounded-default px-4 sm:px-8 py-6 flex flex-col w-full h-full">
         <header class="flex items-start justify-between mb-6">
             <div class="flex flex-col">
                 <h3 class="text-h4 text-text-primary">{{ title }}</h3>

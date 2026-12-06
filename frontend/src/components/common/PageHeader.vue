@@ -16,7 +16,7 @@ defineProps({
                 <p v-if="subtitle" class="text-body-lg text-text-secondary">{{ subtitle }}</p>
                 <slot name="subtitle"></slot>
             </div>
-            <div v-if="$slots.actions" class="flex items-center gap-100">
+            <div v-if="$slots.actions" class="flex flex-wrap items-center gap-100 w-full md:w-auto">
                 <slot name="actions"></slot>
             </div>
         </div>

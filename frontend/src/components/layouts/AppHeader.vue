@@ -4,6 +4,8 @@ import { useRoute, useRouter } from 'vue-router';
 import { watchDebounced } from '@vueuse/core';
 import { useAuthStore } from '@/stores/authStore';
 
+const emit = defineEmits(['toggle-sidebar']);
+
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
@@ -62,13 +64,22 @@ const userAvatar = computed(() => authStore.user?.avatar || null);
 </script>
 
 <template>
-    <header class="h-1000 bg-neutral-50 border-b border-border-default px-600 flex items-center justify-between sticky top-0 z-20">
-        <div>
-            <h2 class="text-h3 text-text-primary tracking-tight">{{ pageTitle }}</h2>
-            <p class="text-body-sm text-text-secondary">Welcome back to Kosanmu web app.</p>
+    <header class="h-1000 bg-neutral-50 border-b border-border-default px-300 md:px-600 flex items-center justify-between gap-200 sticky top-0 z-20">
+        <div class="flex items-center gap-200 min-w-0">
+            <button type="button" class="lg:hidden p-2 -ml-2 rounded-xl text-text-primary hover:bg-neutral-200 transition-colors cursor-pointer shrink-0" aria-label="Open menu" @click="emit('toggle-sidebar')">
+                <svg class="w-6 h-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+            <div class="min-w-0">
+                <h2 class="text-h4 md:text-h3 text-text-primary tracking-tight truncate">{{ pageTitle }}</h2>
+                <p class="hidden sm:block text-body-sm text-text-secondary truncate">Welcome back to Kosanmu web app.</p>
+            </div>
         </div>
 
-        <div class="flex items-center gap-400">
+        <div class="flex items-center gap-200 md:gap-400 shrink-0">
             <div v-if="showSearch" class="relative hidden md:block w-72 transition-all duration-300">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-secondary">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

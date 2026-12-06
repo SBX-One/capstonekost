@@ -80,7 +80,7 @@ onMounted(() => {
                         <template v-if="dashboardData.booking_history?.length > 0">
                             <TenantBookingCard v-for="booking in dashboardData.booking_history" :key="booking.id" :booking="booking" variant="dashboard" />
                         </template>
-                        <div v-else class="p-10 h-full bg-surface-default rounded-default flex flex-col gap-6 items-center justify-center">
+                        <div v-else class="p-6 sm:p-10 h-full bg-surface-default rounded-default flex flex-col gap-6 items-center justify-center">
                             <div class="w-20 h-20 rounded-full bg-bg-default flex items-center justify-center">
                                 <svg class="w-10 h-10 text-text-secondary" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path

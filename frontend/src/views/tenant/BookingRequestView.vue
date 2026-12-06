@@ -185,7 +185,7 @@ const handleSubmit = async () => {
             </div>
 
             <div class="lg:col-span-4">
-                <div class="bg-white border border-border-default rounded-default px-8 py-10 shadow-default sticky top-24">
+                <div class="bg-white border border-border-default rounded-default px-6 sm:px-8 py-8 sm:py-10 shadow-default lg:sticky lg:top-24">
                     <div class="h-8 bg-neutral-200 rounded-default w-2/3 mb-2"></div>
                     <div class="h-5 bg-neutral-200 rounded-default w-5/6 mb-8"></div>
                     <div class="aspect-video w-full rounded-default bg-neutral-200 mb-6 border border-border-default"></div>

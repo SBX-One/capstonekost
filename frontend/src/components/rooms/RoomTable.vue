@@ -43,7 +43,7 @@ const toggleSelectAll = event => {
 <template>
     <div class="bg-bg-default border border-border-default rounded-default overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-left border-collapse min-w-200">
                 <thead>
                     <tr class="border-b border-border-default bg-neutral-100 text-body-md text-text-secondary uppercase tracking-wider">
                         <th class="py-3.5 px-4 w-10">

@@ -154,7 +154,7 @@ const handleConfirm = () => {
                             <span class="bg-neutral-200 px-2 py-1 rounded-default text-label-badge">{{ selectedBookings.length }} Items</span>
                         </div>
                         <div class="flex items-center gap-2 w-full" aria-hidden="true">
-                            <div class="grid grid-cols-4 gap-2 flex-1">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
                                 <img
                                     v-for="(item, index) in selectedBookings.slice(0, 4)"
                                     :key="item.booking_record?.id || index"

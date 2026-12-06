@@ -31,7 +31,7 @@ defineEmits(['action']);
     >
         <div class="absolute inset-0 bg-[#5B9BD5]/80 md:hidden z-0"></div>
 
-        <div class="relative z-10 p-10 flex flex-col gap-6 w-full max-w-xl">
+        <div class="relative z-10 p-6 sm:p-10 flex flex-col gap-6 w-full max-w-xl">
             <header class="flex flex-col gap-1">
                 <span class="text-body-sm uppercase font-semibold text-text-inverse tracking-widest">
                     <slot name="label">{{ label }}</slot>

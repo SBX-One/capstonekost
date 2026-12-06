@@ -303,7 +303,7 @@ onMounted(async () => {
             <AdminBookingTable :bookings="bookings" :is-loading="isFetching" v-model:selectedBookingIds="selectedBookingIds" @view="handleView" />
         </div>
 
-        <div v-if="totalCount > 0" class="flex items-center justify-between">
+        <div v-if="totalCount > 0" class="flex flex-col sm:flex-row items-center justify-between gap-200">
             <p class="text-body-sm text-text-secondary pl-2">
                 Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                     class="font-semibold text-text-primary"

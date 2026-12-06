@@ -177,11 +177,11 @@ onMounted(() => {
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-neutral-200 rounded-default p-8 flex flex-col items-center gap-3">
+                    <div class="bg-neutral-200 rounded-default p-6 sm:p-8 flex flex-col items-center gap-3">
                         <div class="h-5 bg-neutral-300 rounded-default w-32"></div>
                         <div class="h-12 bg-neutral-300 rounded-default w-48"></div>
                     </div>
-                    <div class="bg-neutral-200 rounded-default p-8 flex flex-col items-center gap-3">
+                    <div class="bg-neutral-200 rounded-default p-6 sm:p-8 flex flex-col items-center gap-3">
                         <div class="h-5 bg-neutral-300 rounded-default w-36"></div>
                         <div class="h-12 bg-neutral-300 rounded-default w-64"></div>
                     </div>

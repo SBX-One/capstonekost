@@ -15,8 +15,8 @@ const currentYear = computed(() => new Date().getFullYear());
 </script>
 
 <template>
-    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 p-10 flex flex-col gap-8 overflow-hidden">
-        <div class="w-full flex flex-col gap-6 px-8 md:px-14">
+    <footer aria-label="Site Footer" class="w-full bg-neutral-900 text-neutral-50 p-6 md:p-10 flex flex-col gap-8 overflow-hidden">
+        <div class="w-full flex flex-col gap-6 px-4 md:px-14">
             <div class="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-0 w-full pb-8">
                 <nav aria-label="Footer Navigation">
                     <h3 class="text-body-sm font-semibold tracking-wider text-neutral-300 uppercase mb-4 select-none">Explore</h3>

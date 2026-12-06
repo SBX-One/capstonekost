@@ -296,7 +296,7 @@ onMounted(() => {
             <RoomTable :rooms="rooms" :is-fetching="isFetching" v-model:selected-room-ids="selectedRoomIds" @view="handleView" @edit="handleEdit" @delete="handleDeleteClick" />
         </div>
 
-        <div v-if="totalCount > 0" class="flex items-center justify-between">
+        <div v-if="totalCount > 0" class="flex flex-col sm:flex-row items-center justify-between gap-200">
             <p class="text-body-sm text-text-secondary pl-2">
                 Showing page <span class="font-semibold text-text-primary">{{ currentPage }}</span> of <span class="font-semibold text-text-primary">{{ totalPages }}</span> (<span
                     class="font-semibold text-text-primary"
