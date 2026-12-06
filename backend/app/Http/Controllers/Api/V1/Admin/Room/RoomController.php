@@ -33,35 +33,35 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class RoomController extends Controller
 {
-    public function create(RoomCreateRequest $request) 
+    public function createRoom(RoomCreateRequest $request) 
     {
         $uploadedImages = [];
+        $payload        = $request->validated();
+        $images         = $request->file('images', []);
 
         try {
-            $room = DB::transaction(function () use ($request, &$uploadedImages) {
-                $roomData = $request->validated();
-
+            $room = DB::transaction(function () use ($payload, $images, &$uploadedImages) {
                 $room = Room::query()->create([
-                    'name' => $roomData['name'],
-                    'room_type_id' => $roomData['room_type'],
-                    'price' => $roomData['price'],
-                    'floor' => $roomData['floor'],
-                    'overview' => $roomData['overview'],
-                    'description' => $roomData['description'],
-                    'rules' => $roomData['rules']
+                    'name'         => $payload['name'],
+                    'room_type_id' => $payload['room_type'],
+                    'price'        => $payload['price'],
+                    'floor'        => $payload['floor'],
+                    'overview'     => $payload['overview'],
+                    'description'  => $payload['description'],
+                    'rules'        => $payload['rules']
                 ]);
 
-                $room->facilities()->attach($roomData['facilities']);
+                $room->facilities()->attach($payload['facilities']);
                 $room->utilities()->attach([1, 2]);
 
-                foreach ($request->file('images', []) as $key => $image) {
-                    $path = $image->store('rooms', 'public');
+                foreach ($images as $key => $image) {
+                    $path             = $image->store('rooms', 'public');
                     $uploadedImages[] = $path;
 
                     $room->imagePaths()->create([
-                            'image_path' =>  $path,
-                            'sort_order' => ($key + 1)
-                        ]);
+                        'image_path' =>  $path,
+                        'sort_order' => ($key + 1)
+                    ]);
                 }
 
                 return $room;
@@ -70,11 +70,9 @@ class RoomController extends Controller
             throw new RoomCreateFailException($uploadedImages, $e);
         }
 
-        return (new RoomCreateResource([
-                'room' => $room
-            ]))
-            ->response()
-            ->setStatusCode(201);
+        return response()->json([
+            'message' => 'Room created successfully.'
+        ], 201);
     }
 
     public function index(RoomIndexRequest $request) 
