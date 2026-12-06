@@ -5,7 +5,7 @@ defineEmits(['browse']);
 </script>
 
 <template>
-    <section aria-labelledby="cta-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 pb-8 tablet:pb-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
+    <section aria-labelledby="cta-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra pb-600 tablet:pb-900 laptop:pb-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
         <span class="px-4 py-2 w-fit border border-border-default rounded-xl text-body-md text-text-secondary bg-transparent select-none"> Join KOSANMU </span>
         <div class="flex flex-col gap-8 tablet:gap-14">
             <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end w-full">

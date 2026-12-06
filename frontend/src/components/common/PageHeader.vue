@@ -6,7 +6,7 @@ defineProps({
 </script>
 
 <template>
-    <div class="mb-900">
+    <div class="mb-500 tablet:mb-900">
         <div v-if="$slots.back" class="mb-400">
             <slot name="back"></slot>
         </div>

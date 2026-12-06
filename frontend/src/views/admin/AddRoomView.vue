@@ -137,8 +137,8 @@ const submitForm = async () => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
-        <div class="flex flex-col gap-1 mb-600 tablet:mb-900">
+    <div class="w-full min-w-0 min-h-screen">
+        <div class="flex flex-col gap-1 mb-500 tablet:mb-900">
             <h1 class="text-h2 text-text-primary tracking-tight">Add Room</h1>
             <p class="text-body-lg text-text-secondary">Add room details, facilities, pricing, and photos before making it available.</p>
         </div>

@@ -91,9 +91,9 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="flex flex-col w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 py-8 tablet:py-1200 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16">
+    <div class="flex flex-col w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 py-600 tablet:py-900 laptop:py-1200 mx-auto min-w-0 desktop:max-w-wide desktop-lg:max-w-ultra">
         <BrowseHeroSection />
-        <div id="browse-filter-section" class="mt-8 tablet:mt-10 w-full">
+        <div id="browse-filter-section" class="mt-500 tablet:mt-600 w-full">
             <BrowseFilterSection
                 v-model:roomType="draft.roomType"
                 v-model:floor="draft.floor"
@@ -105,7 +105,7 @@ onMounted(() => {
                 @reset="handleResetFilters"
             />
         </div>
-        <section aria-label="Room Results" class="w-full mt-12 tablet:mt-16">
+        <section aria-label="Room Results" class="w-full mt-700 tablet:mt-900">
             <div class="grid grid-cols-1 mobile:grid-cols-2 laptop-sm:grid-cols-3 laptop:grid-cols-4 gap-6 tablet:gap-8 desktop-lg:gap-8 w-full" :aria-busy="isFetching">
                 <template v-if="isFetching">
                     <RoomCardSkeleton v-for="n in perPage" :key="`skeleton-${n}`" />
@@ -128,7 +128,7 @@ onMounted(() => {
             </div>
         </section>
 
-        <section v-if="!isFetching && rooms.length > 0" aria-label="Page navigation" class="w-full mt-12 tablet:mt-16">
+        <section v-if="!isFetching && rooms.length > 0" aria-label="Page navigation" class="w-full mt-700 tablet:mt-900">
             <div class="flex justify-center w-full">
                 <AppPagination v-model="currentPage" :total-pages="totalPages" />
             </div>

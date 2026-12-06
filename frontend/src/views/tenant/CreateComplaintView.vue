@@ -126,7 +126,7 @@ const submitForm = async () => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
+    <div class="w-full min-w-0 min-h-screen">
         <PageHeader title="Report an Issue" subtitle="Let us know if something needs attention during your stay. We're here to help.">
             <template #back>
                 <button

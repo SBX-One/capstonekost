@@ -245,7 +245,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
         <PageHeader title="Reported Issues" subtitle="Monitor reported issues and ensure every concern is properly addressed." />
 
         <section aria-label="Reported issues management">

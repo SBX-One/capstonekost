@@ -34,7 +34,7 @@ watch(moveOutDate, newVal => {
 </script>
 
 <template>
-    <section class="bg-white border border-border-default rounded-default p-4 mobile-sm:p-5 tablet:p-6 laptop-sm:p-10 shadow-default">
+    <section class="bg-white border border-border-default rounded-default p-4 mobile-sm:p-5 tablet:p-6 laptop-sm:p-10">
         <h2 class="text-h4 mobile-sm:text-h3 text-text-primary mb-2">Stay Period</h2>
         <p class="text-body-md text-text-secondary mb-6 mobile-sm:mb-8">Select your move-in and move-out dates to set your rental period</p>
 

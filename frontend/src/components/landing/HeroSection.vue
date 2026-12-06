@@ -3,7 +3,7 @@ defineEmits(['browse']);
 </script>
 
 <template>
-    <section aria-labelledby="hero-heading" class="w-full px-5 mobile:px-6 tablet:px-12 laptop:px-16 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra desktop-lg:px-16 py-8 tablet:py-1200 bg-bg-default flex flex-col gap-8 tablet:gap-14">
+    <section aria-labelledby="hero-heading" class="w-full px-300 mobile:px-400 tablet:px-600 laptop:px-800 mx-auto desktop:max-w-wide desktop-lg:max-w-ultra py-600 tablet:py-900 laptop:py-1200 bg-bg-default flex flex-col gap-500 tablet:gap-700">
         <div class="grid grid-cols-1 laptop-sm:grid-cols-2 gap-6 laptop-sm:gap-12 items-end">
             <h1 id="hero-heading" class="text-h2 tablet:text-h1 text-text-primary leading-tight tracking-tight max-w-2xl">
                 Comfort Starts with the<br class="hidden tablet:block" />

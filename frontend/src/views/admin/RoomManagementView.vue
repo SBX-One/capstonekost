@@ -250,7 +250,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
+    <div class="w-full min-w-0 min-h-screen">
         <PageHeader title="Room List" subtitle="Manage your Room.">
             <template #actions>
                     <BaseButton v-if="selectedRoomIds.length > 0" variant="destructive" size="md" @click="handleDeleteClick(null)">

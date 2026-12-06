@@ -22,7 +22,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
+    <div class="w-full min-w-0 min-h-screen">
         <div v-if="isLoading" class="flex flex-col items-center justify-center py-32 gap-4">
             <svg class="animate-spin h-10 w-10 text-action-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>

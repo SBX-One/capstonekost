@@ -250,7 +250,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
+    <div class="w-full min-w-0 min-h-screen">
         <PageHeader title="Booking List" subtitle="Manage tenant bookings, review requests, and track booking statuses.">
             <template #actions>
                 <BaseButton variant="secondary" size="md" @click="handleOpenExportModal">

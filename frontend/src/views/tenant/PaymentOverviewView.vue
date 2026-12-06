@@ -177,7 +177,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
         <PageHeader title="Payment Overview" subtitle="Your bookings and their individual payment summaries.">
             <template #actions>
                 <span class="text-body-lg text-text-secondary shrink-0 mobile:pt-1" aria-live="polite">

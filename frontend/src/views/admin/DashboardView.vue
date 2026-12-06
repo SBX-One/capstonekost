@@ -47,8 +47,8 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen">
-        <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-600 tablet:mb-900">
+    <div class="w-full min-w-0 min-h-screen">
+        <header class="flex flex-col tablet:flex-row tablet:items-start tablet:justify-between gap-4 mb-500 tablet:mb-900">
             <div class="flex flex-col gap-1">
                 <h1 class="text-h2 text-text-primary tracking-tight">Dashboard Overview</h1>
                 <p class="text-body-lg text-text-secondary">Monitor room occupancy, booking activity, and monthly payments at a glance</p>

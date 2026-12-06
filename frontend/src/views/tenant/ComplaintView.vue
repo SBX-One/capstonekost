@@ -187,7 +187,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto min-h-screen" :aria-busy="isFetching">
+    <div class="w-full min-w-0 min-h-screen" :aria-busy="isFetching">
         <PageHeader title="My Reports">
             <template #actions>
                 <BaseButton variant="primary" size="md" @click="handleCreateReport">
