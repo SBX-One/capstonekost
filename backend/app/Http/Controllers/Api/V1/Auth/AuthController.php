@@ -38,7 +38,7 @@ class AuthController extends Controller
     */
     public function register(AuthRegisterRequest $request)
     {
-        $payload            = $request->validated();
+        $payload         = $request->validated();
         $phoneNumberUtil = PhoneNumberUtil::getInstance();     
 
         $number          = $phoneNumberUtil->parse($payload['phone'], 'ID');
