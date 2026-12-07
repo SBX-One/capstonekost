@@ -15,7 +15,7 @@ use App\Http\Resources\Api\V1\Admin\Dashboard\DashboardIndexResource;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request) 
+    public function index() 
     {
         $roomOverview = Room::query()
             ->selectRaw("
@@ -37,29 +37,40 @@ class DashboardController extends Controller
             ->first();
         
         $recentBookings = BookingRecord::query()
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'total', 'status')
+            ->select(
+                'id', 'room_id', 'user_id', 'move_in', 
+                'move_out', 'rental_duration', 'total', 
+                'status'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name'),
-                'user' => fn ($q) => $q->select('id', 'name', 'email'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'email', 'phone_number')
+                'room'    => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'user'    => fn ($q) => $q->select(
+                    'id', 'name', 'email'
+                ),
+                'contact' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'name', 
+                    'email', 'phone_number'
+                )
             ])
             ->latest('created_at')
             ->limit(5)
             ->get();
         
         $paymentThisMonth = PaymentRecord::query()
-            ->select('id', 'amount')
+            ->select(
+                'id', 'amount'
+            )
             ->whereMonth('created_at', now()->month)
             ->whereYear('created_at', now()->year)
             ->sum('amount');
 
         return (new DashboardIndexResource([
-            'room_overview' => $roomOverview,
-            'booking_status' => $bookingStatusOverview,
-            'recent_bookings' => $recentBookings,
+            'room_overview'      => $roomOverview,
+            'booking_status'     => $bookingStatusOverview,
+            'recent_bookings'    => $recentBookings,
             'payment_this_month' => $paymentThisMonth
-        ]))->additional([
-            'message' => 'Dashboard data retrieved successfully'
-        ]);
+        ]));
     } 
 }
