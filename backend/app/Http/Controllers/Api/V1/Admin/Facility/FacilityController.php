@@ -14,6 +14,14 @@ use App\Http\Requests\Api\V1\Admin\Facility\FacilityAddRequest;
 
 class FacilityController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   add
+    Summary     :   Create a new facility
+    Description :   This endpoint allows administrators to create a new facility with
+                    name, icon name, and information.
+    |--------------------------------------------------------------------------
+    */
     public function add(FacilityAddRequest $request)
     {
         $payload = $request->validated();
