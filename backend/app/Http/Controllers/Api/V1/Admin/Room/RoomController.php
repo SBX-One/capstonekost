@@ -33,6 +33,14 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class RoomController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   createRoom
+    Summary     :   Create a new room with associated images and facilities
+    Description :   This endpoint allows administrators to create a new room with all related information.
+                    It handles image uploads, facility associations, and utility attachments.
+    |--------------------------------------------------------------------------
+    */
     public function createRoom(RoomCreateRequest $request) 
     {
         $uploadedImages = [];
@@ -75,6 +83,14 @@ class RoomController extends Controller
         ], 201);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Get a paginated list of rooms with filtering and search capabilities
+    Description :   This endpoint returns a paginated list of rooms with optional filtering
+                    by price range, facilities, status, search term, room type, and floor.
+    |--------------------------------------------------------------------------
+    */
     public function showList(RoomIndexRequest $request) 
     {
         $payload = $request->validated();
@@ -139,6 +155,14 @@ class RoomController extends Controller
         return RoomIndexResource::collection($rooms);
     }
     
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showRoom
+    Summary     :   Get the data of a specific room by ID for individual room pages
+    Description :   This endpoint returns detailed information about a specific room including
+                    associated facilities, utilities, and images for individual room pages
+    |--------------------------------------------------------------------------
+    */
     public function showRoom(string $id)
     {
         $room = Room::query()
@@ -163,6 +187,15 @@ class RoomController extends Controller
         return (new RoomShowResource($room))->response()->setStatusCode(200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   updateRoom
+    Summary     :   Update an existing room's information
+    Description :   This endpoint allows administrators to update room details including name,
+                    type, price, floor, and descriptions. It also handles updating associated
+                    facilities, utilities and image management.
+    |--------------------------------------------------------------------------
+    */
     public function updateRoom(RoomUpdateRequest $request, string $id)
     {
         $imagesToDelete = [];
@@ -243,6 +276,14 @@ class RoomController extends Controller
         ], 200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   deleteRoom
+    Summary     :   Delete one or more rooms by ID
+    Description :   This endpoint allows administrators to delete multiple rooms at once.
+                    The deletion is performed in a database transaction for data consistency.
+    |--------------------------------------------------------------------------
+    */
     public function deleteRoom(RoomDeleteRequest $request)
     {
         $ids = $request->validated('ids');
@@ -258,6 +299,14 @@ class RoomController extends Controller
         ], 200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showRoomDetail
+    Summary     :   Get detailed information about a specific room including related data
+    Description :   This endpoint returns comprehensive information about a room, including
+                    its type, facilities, utilities, images, current issues, and active bookings.
+    |--------------------------------------------------------------------------
+    */
     public function showRoomDetail (Request $request, string $id)
     {
         $roomType   = fn ($q) => $q->select('id', 'name');
@@ -316,6 +365,14 @@ class RoomController extends Controller
         return (new RoomShowDetailResource($room))->response()->setStatusCode(200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   exportRoomData
+    Summary     :   Export room data to CSV format
+    Description :   This endpoint allows administrators to export room information to a CSV file
+                    with optional filtering by room status, type, and floor.
+    |--------------------------------------------------------------------------
+    */
     public function exportRoomData(RoomExportRequest $request)
     {
         $payload = $request->validated();
