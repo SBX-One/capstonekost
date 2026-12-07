@@ -95,12 +95,11 @@ class IssueController extends Controller
     public function issueHandle(IssueHandleRequest $request)  
     {
         $payload = $request->validated();
-        $images = $request->file('images', []);
+        $images  = $request->file('images', []);
 
         $uploadedImages = [];
 
-        $issue = Issue::query()
-            ->findOrFail($payload['issue_id']);
+        $issue = Issue::query()->findOrFail($payload['issue_id']);
         
         if ($issue->status !== 'open') {
             throw ValidationException::withMessages([
@@ -109,7 +108,9 @@ class IssueController extends Controller
         }
 
         try {
-            $response = DB::transaction(function () use ($payload, $images, $issue, &$uploadedImages) {
+            $response = DB::transaction(function () use (
+                $payload, $images, $issue, &$uploadedImages
+            ) {
                 $response = IssueResponse::query()
                     ->create([
                         'issue_id' => $payload['issue_id'],
