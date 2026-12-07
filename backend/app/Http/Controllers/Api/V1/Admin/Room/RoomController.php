@@ -25,6 +25,7 @@ use App\Http\Requests\Api\V1\Admin\Room\RoomExportRequest;
 
 // Model Imports
 use App\Models\Room;
+use App\Models\BookingRecord;
 
 // Exception Imports
 use App\Exceptions\Api\V1\Admin\Room\RoomCreateFailException;
@@ -290,6 +291,17 @@ class RoomController extends Controller
         $ids = $request->validated('id');
 
         DB::transaction(function () use ($ids) {
+
+            $hasBooking = BookingRecord::query()
+                ->whereIn('room_id', $ids)
+                ->exists();
+
+            if ($hasBooking) {
+                throw ValidationException::withMessages([
+                    'ids' => ['Cannot delete rooms that have existing booking records.'],
+                ]);
+            }
+
             Room::query()
                 ->whereIn('id', $ids)
                 ->delete();
