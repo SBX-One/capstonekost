@@ -18,11 +18,39 @@ use App\Models\Room;
 
 class RoomController extends Controller
 {
-    public function index(RoomIndexRequest $request)
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Get a paginated list of rooms with filtering and search capabilities
+    Description :   This endpoint returns a paginated list of rooms with optional filtering
+                    by price range, facilities, search term, room type, and floor. 
+                    Results are ordered by availability status.
+    |--------------------------------------------------------------------------
+    */
+    public function showList(RoomIndexRequest $request)
     {
         $requestQuery = $request->validated();
 
         $rooms = Room::query()
+            ->select([
+                'id', 'name', 'room_type_id',
+                'price', 'floor', 'status',
+                'overview', 'description', 'rules'
+            ])
+            ->with([
+                'roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'facilities' => fn ($q) => $q->select(
+                    'id', 'name', 'information', 'icon_name'
+                ),
+                'utilities'  => fn ($q) => $q->select(
+                    'id', 'name', 'information', 'icon_name'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path', 'sort_order'
+                )
+            ])
             ->when(
                 isset($requestQuery['search']),
                 function ($query) use ($requestQuery) {
@@ -63,33 +91,46 @@ class RoomController extends Controller
             ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->paginate(9);
 
-        $rooms->load('roomType');
-        $rooms->load('facilities');
-        $rooms->load('utilities');
-        $rooms->load('imagePaths');
-
-        return RoomIndexResource::collection($rooms)
-               ->additional([
-                   'message' => 'Successfully fetched data.',
-               ]);
+        return RoomIndexResource::collection($rooms);
     }
 
-    public function show (RoomShowRequest $request, string $id)
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showRoom
+    Summary     :   Get details of a specific room by ID
+    Description :   This endpoint returns detailed information about a specific room including
+                    its type, facilities, utilities, images, and associated booking records
+                    with statuses of pending, approved, or active.
+    |--------------------------------------------------------------------------
+    */
+    public function showRoom (RoomShowRequest $request, string $id)
     {
         $room = Room::query()
+            ->select([
+                'id', 'name', 'room_type_id',
+                'price', 'floor', 'status',
+                'overview', 'description', 'rules'
+            ])
             ->with([
-                'roomType',
-                'facilities',
-                'utilities',
-                'imagePaths',
-                'bookingRecords' => function ($query) {
-                    $query->whereIn('status', ['pending', 'approved', 'active']);
-                }
+                'roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'facilities' => fn ($q) => $q->select(
+                    'id', 'name', 'information', 'icon_name'
+                ),
+                'utilities'  => fn ($q) => $q->select(
+                    'id', 'name', 'information', 'icon_name'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path', 'sort_order'
+                ),
+                'bookingRecords' => fn ($q) => $q->select(
+                    'id', 'move_in', 'move_out'
+                ) 
+                ->whereIn('status', ['pending', 'approved', 'active'])
             ])
             ->findOrFail($id);
 
-        return (new RoomShowResource($room))
-                ->response()
-                ->setStatusCode(200);
+        return (new RoomShowResource($room))->response()->setStatusCode(200);
     }
 }
