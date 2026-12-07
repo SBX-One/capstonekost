@@ -73,7 +73,7 @@ Route::middleware('auth:api')->group(function () {
                 ->group(function () {
                     Route::get('/', 'showList');
                     Route::post('/create', 'createRoom');
-                    Route::get('/export', 'export');
+                    Route::get('/export', 'exportRoomData');
                     Route::get('/{id}', 'showRoom');
                     Route::get('/detail/{id}', 'detail');
                     Route::patch('/update/{id}', 'updateRoom');

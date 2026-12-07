@@ -316,16 +316,27 @@ class RoomController extends Controller
         return (new RoomShowDetailResource($room))->response()->setStatusCode(200);
     }
 
-    public function export(RoomExportRequest $request)
+    public function exportRoomData(RoomExportRequest $request)
     {
         $payload = $request->validated();
 
         $rooms = Room::query()
-            ->select('id', 'name', 'room_type_id', 'price', 'floor', 'status', 'overview', 'description', 'rules')
+            ->select(
+                'id', 'name', 'room_type_id', 'price', 'floor', 
+                'status', 'overview', 'description', 'rules'
+            )
             ->with([
-                'facilities' => fn ($q) => $q->select('facilities.id', 'facilities.name', 'facilities.information'),
-                'utilities' => fn ($q) => $q->select('utilities.id', 'utilities.name', 'utilities.information'),
-                'roomType' => fn ($q) => $q->select('id', 'name')
+                'facilities' => fn ($q) => $q->select(
+                    'facilities.id', 'facilities.name', 
+                    'facilities.information'
+                ),
+                'utilities'  => fn ($q) => $q->select(
+                    'utilities.id', 'utilities.name', 
+                    'utilities.information'
+                ),
+                'roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                )
             ])
             ->when(isset($payload['room_status']), function ($q) use ($payload) {
                 $q->where('status', $payload['room_status']);
@@ -348,23 +359,14 @@ class RoomController extends Controller
             fwrite($handle, "\xEF\xBB\xBF");
 
             fputcsv($handle, [
-                'ID',
-                'Name',
-                'Type',
-                'Floor',
-                'Price',
-                'Status',
-                'Overview',
-                'Description',
-                'Rules',
-                'Utilities',
-                'Facilities',
+                'ID', 'Name', 'Type',
+                'Floor', 'Price', 'Status',
+                'Overview', 'Description', 'Rules',
+                'Utilities', 'Facilities',
             ]);
 
             $rooms->chunkById(500, function ($records) use ($handle) {
-
                 foreach ($records as $room) {
-
                     fputcsv($handle, [
                         $room->id,
                         $room->name,
@@ -375,19 +377,17 @@ class RoomController extends Controller
                         $room->overview,
                         $room->description,
                         $room->rules,
-
                         $room->utilities->pluck('name')->implode(', '),
                         $room->facilities->pluck('name')->implode(', '),
                     ]);
-
                 }
-
             });
 
             fclose($handle);
 
-        }, 'rooms-export-' . now()->format('Y-m-d-H-i-s') . '.csv', [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        },  'rooms-export-' . now()->format('Y-m-d-H-i-s') . '.csv', [
+                'Content-Type' => 'text/csv; charset=UTF-8',
+            ]
+        );
     }
 }
