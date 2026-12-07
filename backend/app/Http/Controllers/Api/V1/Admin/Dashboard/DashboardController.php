@@ -15,6 +15,15 @@ use App\Http\Resources\Api\V1\Admin\Dashboard\DashboardIndexResource;
 
 class DashboardController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   index
+    Summary     :   Get admin dashboard overview data
+    Description :   This endpoint returns comprehensive dashboard data for administrators
+                    including room status overview, booking status counts, recent bookings,
+                    and total payments for the current month.
+    |--------------------------------------------------------------------------
+    */
     public function index() 
     {
         $roomOverview = Room::query()
