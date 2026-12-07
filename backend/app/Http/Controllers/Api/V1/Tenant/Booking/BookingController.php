@@ -41,8 +41,8 @@ class BookingController extends Controller
     Summary     :   Get a paginated list of bookings with filtering and search capabilities
     Description :   This endpoint returns a paginated list of bookings for the authenticated user
                     with optional filtering by search term. It includes room details, booking contact,
-                    and recent booking information.
-    |--------------------------------------------------------------------------
+                    and recent booking information. 
+    --------------------------------------------------------------------------
     */
     public function showList(BookingIndexRequest $request) 
     {
@@ -141,6 +141,14 @@ class BookingController extends Controller
         ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showRoom
+    Summary     :   Returns data regarding a room for booking page when a user clicked booked on a specific room
+    Description :   This endpoint returns detailed information about a specific room including
+                    room type, facilities, utilities, and booking availability for the selected dates.
+    --------------------------------------------------------------------------
+    */
     public function showRoom(BookingShowRequest $request, string $id)
     {
         $room = Room::query()
@@ -173,6 +181,14 @@ class BookingController extends Controller
             ->setStatusCode(200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showBookingDetail
+    Summary     :   Get detailed information about specific booking(s)
+    Description :   This endpoint returns detailed information for specific booking(s) including
+                    room details, contact information, room bill status, and cancellation/rejection reasons.
+    --------------------------------------------------------------------------
+    */
     public function showBookingDetail(BookingShowDetailRequest $request) 
     {
         $ids    = $request->validated('id');
@@ -227,6 +243,14 @@ class BookingController extends Controller
         return BookingDetailResource::collection($roomDetailData);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   book
+    Summary     :   Create a new room booking
+    Description :   This endpoint allows authenticated users to book a room by providing
+                    booking details including move-in/out dates, rental duration, and contact information.
+    --------------------------------------------------------------------------
+    */
     public function book(BookingBookRequest $request, string $id)
     {
         $room    = Room::findOrFail($id);
@@ -295,6 +319,14 @@ class BookingController extends Controller
         ], 201);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   bookingCancel
+    Summary     :   Cancel an existing booking
+    Description :   This endpoint allows authenticated users to cancel a pending booking.
+                    Only bookings with 'pending' status can be cancelled.
+    --------------------------------------------------------------------------
+    */
     public function bookingCancel(BookingCancelRequest $request, string $id)
     {
         $reason  = $request->validated('reason');
