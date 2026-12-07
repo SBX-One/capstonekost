@@ -24,12 +24,14 @@ class PaymentController extends Controller
 {
     public function showList(PaymentShowListRequest $request)
     {
-        $userId = Auth::id();
-        
+        $userId  = Auth::id();
         $payload = $request->validated();
 
         $roomBills = BookingRecord::query()
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'total', 'status')
+            ->select(
+                'id', 'room_id', 'user_id', 'move_in', 
+                'move_out', 'total', 'status'
+            )
             ->with([
                 'room' => fn ($q) => $q->select(
                     'id', 'name', 'room_type_id'
@@ -37,25 +39,25 @@ class PaymentController extends Controller
                 'room.roomType' => fn ($q) => $q->select(
                     'id', 'name'
                 ),
-                'roomBill' => fn ($q) => $q
-                ->select(
+                'roomBill' => fn ($q) => $q->select(
                     'id', 'booking_record_id', 'payment_plan', 
                     'amount_left', 'status', 'next_due_date'
                 )
                 ->withSum('paymentRecord as total_paid', 'amount'),
+
                 'bookingCancellation' => fn ($q) => $q->select(
                     'id', 'booking_record_id', 'reason'
                 )
             ])
-            ->when(isset($payload['filter']), function ($q) use ($payload) {
-                $q->whereHas('roomBill', function ($query) use ($payload) {
+            ->when(isset($payload['filter']), function ($query) use ($payload) {
+                $query->whereHas('roomBill', function ($query) use ($payload) {
                     $query->where('status', $payload['filter']);
                 });
             })
             ->where('user_id', $userId)
             ->whereHas('roomBill')
             ->orderBy('created_at', 'desc')
-            ->paginate(10);
+            ->paginate(9);
 
         return PaymentShowListResource::collection($roomBills);
     }
