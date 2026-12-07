@@ -89,17 +89,21 @@ class PaymentController extends Controller
 
     public function confirmPlan(PaymentConfirmPlanRequest $request)
     {
-         $userId = Auth::id();
-         $payload = $request->validated();
+         $userId   = Auth::id();
+         $payload  = $request->validated();
 
          $roomBill = RoomBill::query()
-            ->select('id', 'booking_record_id', 'payment_plan')
+            ->select(
+                'id', 'booking_record_id', 'payment_plan'
+            )
             ->with([
-                'bookingRecord' => fn ($q) => $q->select('id', 'user_id')
+                'bookingRecord' => fn ($q) => $q->select(
+                    'id', 'user_id'
+                )
             ])
             ->whereNull('payment_plan')
-            ->whereHas('bookingRecord', function ($q) use ($userId) {
-                $q->where('user_id', $userId);
+            ->whereHas('bookingRecord', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
             })
             ->findOrFail($payload['billing_id']);
 
