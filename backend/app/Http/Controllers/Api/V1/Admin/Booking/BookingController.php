@@ -280,17 +280,24 @@ class BookingController extends Controller
                 'total', 'created_at'
             )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name'),
-                'user' => fn ($q) => $q->select('id', 'name'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'email', 'phone_number')
+                'room' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'user' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'contact' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'name', 
+                    'email', 'phone_number'
+                )
             ])
             ->whereDate('created_at', '>=', $payload['start_date'])
             ->whereDate('created_at', '<=', $payload['end_date'])
-            ->when(isset($payload['status']), function ($q) use ($payload) {
-                $q->where('status', $payload['status']);
+            ->when(isset($payload['status']), function ($query) use ($payload) {
+                $query->where('status', $payload['status']);
             })
-            ->when(isset($payload['rooms']), function ($q) use ($payload) {
-                $q->where('room_id', $payload['rooms']);
+            ->when(isset($payload['rooms']), function ($query) use ($payload) {
+                $query->where('room_id', $payload['rooms']);
             })
             ->orderBy('id');
 
@@ -305,15 +312,9 @@ class BookingController extends Controller
             fwrite($handle, "\xEF\xBB\xBF");
 
             fputcsv($handle, [
-                'Booking ID',
-                'Room',
-                'User',
-                'Move In',
-                'Move Out',
-                'Total',
-                'Status',
-                'Booking Name',
-                'Booking Email',
+                'Booking ID', 'Room', 'User',
+                'Move In', 'Move Out', 'Total',
+                'Status', 'Booking Name', 'Booking Email',
                 'Booking Phone',
             ]);
 
@@ -338,8 +339,9 @@ class BookingController extends Controller
 
             fclose($handle);
 
-        }, 'bookings-export-' . now()->format('Y-m-d-H-i-s') . '.csv', [
+        },  'bookings-export-' . now()->format('Y-m-d-H-i-s') . '.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        ]
+        );
     }
 }
