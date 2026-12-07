@@ -71,7 +71,7 @@ Route::middleware('auth:api')->group(function () {
             // Rooms
             Route::prefix('rooms')->controller(AdminRoomController::class)
                 ->group(function () {
-                    Route::get('/', 'index');
+                    Route::get('/', 'showList');
                     Route::post('/create', 'create');
                     Route::get('/export', 'export');
                     Route::get('/{id}', 'show');

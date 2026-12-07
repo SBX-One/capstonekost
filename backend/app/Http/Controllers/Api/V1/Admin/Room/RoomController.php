@@ -75,66 +75,68 @@ class RoomController extends Controller
         ], 201);
     }
 
-    public function index(RoomIndexRequest $request) 
+    public function showList(RoomIndexRequest $request) 
     {
-        $requestQuery = $request->validated();
+        $payload = $request->validated();
 
         $rooms = Room::query()
+            ->select([
+                'id', 'name', 'room_type_id',
+                'price', 'floor', 'status',
+                'overview', 'description', 'rules'
+            ])
+            ->with([
+                'roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'facilities' => fn ($q) => $q->select(
+                    'facilities.id', 'facilities.name', 'facilities.information',
+                    'facilities.icon_name'
+
+                ),
+                'utilities'  => fn ($q) => $q->select(
+                    'utilities.id', 'utilities.name', 'utilities.information',
+                    'utilities.icon_name'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path',
+                    'sort_order'
+                ),
+            ])
             ->when(
-                isset($requestQuery['search']),
-                function ($query) use ($requestQuery) {
-                    $query->where('name', 'like', '%' . $requestQuery['search'] . '%');
-                }
+                isset($payload['min_price'], $payload['max_price']),
+                fn ($q) => $q->whereBetween('price', [
+                    $payload['min_price'],
+                    $payload['max_price'],
+                ])
             )
             ->when(
-                isset($requestQuery['min_price'], $requestQuery['max_price']),
-                function ($query) use ($requestQuery) {
-                    $query->whereBetween('price', [
-                        $requestQuery['min_price'],
-                        $requestQuery['max_price'],
-                    ]);
-                }
+                $payload['facilities'] ?? null,
+                fn ($q, $facilities) => $q->whereHas(
+                    'facilities',
+                    fn ($q) => $q->whereIn('facilities.id', $facilities)
+                )
             )
             ->when(
-                isset($requestQuery['room_type']),
-                function ($query) use ($requestQuery) {
-                    $query->where('room_type_id', $requestQuery['room_type']);
-                }
+                $payload['status'] ?? null,
+                fn ($q) => $q->where('status', $payload['status'])
             )
             ->when(
-                isset($requestQuery['floor']),
-                function ($query) use ($requestQuery) {
-                    $query->where('floor', $requestQuery['floor']);
-                }
+                $payload['search'] ?? null,
+                fn ($q, $search) => $q->where('name', 'like', "%{$search}%")
             )
             ->when(
-                isset($requestQuery['facilities']),
-                function ($query) use ($requestQuery) {
-                    $query->whereHas(
-                        'facilities', function ($query) use ($requestQuery) {
-                            $query->whereIn('facilities.id', $requestQuery['facilities']);
-                        }
-                    );
-                }
+                $payload['room_type'] ?? null,
+                fn ($q, $roomType) => $q->where('room_type_id', $roomType)
             )
             ->when(
-                isset($requestQuery['status']),
-                function ($query) use ($requestQuery) {
-                    $query->where('status', $requestQuery['status']);
-                }
+                $payload['floor'] ?? null,
+                fn ($q, $floor) => $q->where('floor', $floor)
             )
             ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
             ->paginate(9);
-            
-        $rooms->load('roomType');
-        $rooms->load('facilities');
-        $rooms->load('utilities');
-        $rooms->load('imagePaths');
 
-        return RoomIndexResource::collection($rooms)
-               ->additional([
-                   'message' => 'Successfully fetched data.',
-               ]);
+        return RoomIndexResource::collection($rooms);
     }
     
     public function show(Request $request, string $id)
