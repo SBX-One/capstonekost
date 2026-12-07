@@ -176,9 +176,7 @@ class BookingController extends Controller
             ])
             ->findOrFail($id);
 
-        return (new BookingShowResource($room))
-            ->response()
-            ->setStatusCode(200);
+        return (new BookingShowResource($room))->response()->setStatusCode(200);
     }
 
     /*

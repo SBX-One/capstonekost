@@ -17,7 +17,7 @@ use App\Http\Resources\Api\V1\Tenant\Dashboard\DashboardIndexResource;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request) 
+    public function index() 
     {
         $userId = Auth::id();
 
@@ -30,45 +30,60 @@ class DashboardController extends Controller
         
         $thisMonthBill = BookingRecord::query()
             ->select('id')
+            ->with([
+                'roomBill' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'current_month_bill'
+                )
+            ])
             ->where('user_id', $userId)
             ->where('status', 'active')
-            ->with([
-                'roomBill' => fn ($q) => $q->select('id', 'booking_record_id', 'current_month_bill')
-            ])
             ->get();
 
         $bookingHistory = BookingRecord::query()
-            ->select('id', 'room_id', 'move_in', 'move_out', 'rental_duration', 'total', 'status')
-            ->where('user_id', $userId)
+            ->select(
+                'id', 'room_id', 'move_in', 'move_out', 
+                'rental_duration', 'total', 'status'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name', 'room_type_id', 'price', 'floor'),
-                'room.roomType' => fn ($q) => $q->select('id', 'name'),
-                'room.imagePaths' => fn ($q) => $q->select('id', 'room_id', 'image_path', 'sort_order')
+                'room' => fn ($q) => $q->select(
+                    'id', 'name', 'room_type_id', 
+                    'price', 'floor'
+                ),
+                'room.roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'room.imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path', 'sort_order'
+                )
             ])
+            ->where('user_id', $userId)
             ->orderByDesc('created_at')
             ->get();
 
         $paymentHistory = PaymentRecord::query()
-            ->select('id', 'booking_record_id', 'amount', 'created_at')
+            ->select(
+                'id', 'booking_record_id', 'amount', 
+                'created_at'
+            )
+            ->with([
+                'bookingRecord.room' => fn ($q) => $q->select(
+                    'id', 'name'
+                )
+            ])
             ->whereHas('bookingRecord', function ($q) use ($userId) {
                 $q->where('user_id', $userId)
-                ->whereIn('status', ['active', 'completed']);
+                  ->whereIn('status', ['active', 'completed']);
             })
-            ->with([
-                'bookingRecord.room' => fn ($q) => $q->select('id', 'name')
-            ])
             ->get();
 
         $totalAmountPaid = $paymentHistory->sum('amount');
 
         return (new DashboardIndexResource([
-            'booking_status' => $bookingStatus,
-            'this_month_bill' => $thisMonthBill,
-            'booking_history' => $bookingHistory,
-            'payment_history' => $paymentHistory,
+            'booking_status'    => $bookingStatus,
+            'this_month_bill'   => $thisMonthBill,
+            'booking_history'   => $bookingHistory,
+            'payment_history'   => $paymentHistory,
             'total_amount_paid' => $totalAmountPaid
-        ]))->additional([
-            'message' => 'Data successfully retrieved.'
-        ]);
+        ]));
     }
 }
