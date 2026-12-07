@@ -139,17 +139,28 @@ class RoomController extends Controller
         return RoomIndexResource::collection($rooms);
     }
     
-    public function show(Request $request, string $id)
+    public function showRoom(string $id)
     {
-        $room = Room::findOrFail($id);
-        $room->load('roomType');
-        $room->load('facilities');
-        $room->load('utilities');
-        $room->load('imagePaths');
+        $room = Room::query()
+            ->with([
+                'roomType' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'facilities' => fn ($q) => $q->select(
+                    'facilities.id', 'facilities.name', 'facilities.information',
+                    'facilities.icon_name'
+                ),
+                'utilities' => fn ($q) => $q->select(
+                    'utilities.id', 'utilities.name', 'utilities.information',
+                    'utilities.icon_name'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path', 'sort_order'
+                ),
+            ])
+            ->findOrFail($id);
 
-        return (new RoomShowResource($room))
-                ->response()
-                ->setStatusCode(200);
+        return (new RoomShowResource($room))->response()->setStatusCode(200);
     }
 
     public function update(RoomUpdateRequest $request, string $id)
