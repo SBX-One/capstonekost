@@ -32,21 +32,13 @@ class BookingController extends Controller
     Summary     :   Get a paginated list of all bookings with filtering capabilities
     Description :   This endpoint returns a paginated list of all bookings in the system
                     with optional filtering by search term and status.
-    Permissions :   authenticated, admin
-    Response    :   BookingIndexResource
-    Route       :   GET /api/v1/admin/bookings
-    Parameters  :   
-        - search (string, optional) : Search term to filter bookings by room name
-        - status (string, optional) : Filter bookings by status ('pending', 'approved', 'rejected', 'cancelled')
-    Paginated   :   Yes
-    Limit       :   10 records per page
     --------------------------------------------------------------------------
     */
-    public function index(BookingIndexRequest $request)
+    public function showList(BookingIndexRequest $request)
     {
-        $payload        = $request->validated();
-        
-        $bookingData    = BookingRecord::query()
+        $payload = $request->validated();
+    
+        $bookingData = BookingRecord::query()
             ->select(
                 'id', 'room_id', 'user_id', 'move_in', 'move_out', 
                 'rental_duration', 'status', 'total', 'created_at'
@@ -56,24 +48,25 @@ class BookingController extends Controller
                     'id', 'name'
                 ),
                 'contact'   => fn ($q) => $q->select(
-                    'id', 'booking_record_id', 'name', 'phone_number', 'email'
+                    'id', 'booking_record_id', 'name', 
+                    'phone_number', 'email'
                 ),
                 'user'      => fn ($q) => $q->select(
                     'id', 'name', 'email'
                 )
             ])
-            ->when($request->filled('search'), function ($query) use ($request) {
-                return $query->whereHas('room', function ($query) use ($request) {
+            ->when(isset($payload['search']), function ($query) use ($payload) {
+                return $query->whereHas('room', function ($query) use ($payload) {
                     $query->where(
-                        'name', 'like', '%' . $request->validated('search') . '%'
+                        'name', 'like', '%' . $payload['search'] . '%'
                     );
                 });
             })
-            ->when($request->filled('status'), function ($query) use ($request) {
-                return $query->where('status', $request->validated('status'));
+            ->when(isset($payload['status']), function ($query) use ($payload) {
+                return $query->where('status', $payload['status']);
             })
             ->orderByDesc('created_at')
-            ->paginate(10);
+            ->paginate(9);
         
         return BookingIndexResource::collection($bookingData);
     }
@@ -85,11 +78,6 @@ class BookingController extends Controller
     Description :   This endpoint returns detailed information for specific booking(s) including
                     room details, contact information, room bill status, cancellation/rejection reasons,
                     and payment records.
-    Permissions :   authenticated, admin
-    Response    :   BookingShowResource
-    Route       :   GET /api/v1/admin/bookings/detail
-    Parameters  :   
-        - id (array) : Array of booking IDs to retrieve details for
     --------------------------------------------------------------------------
     */
     public function show(BookingShowDetailRequest $request)
@@ -127,12 +115,6 @@ class BookingController extends Controller
     Summary     :   Reject one or more booking(s)
     Description :   This endpoint allows administrators to reject pending bookings.
                     Rejected bookings cannot be approved later.
-    Permissions :   authenticated, admin
-    Response    :   BookingRejectResource
-    Route       :   POST /api/v1/admin/bookings/reject
-    Parameters  :   
-        - id (array) : Array of booking IDs to reject
-        - reason (array) : Reasons for rejecting each booking (indexed by booking ID)
     --------------------------------------------------------------------------
     */
     public function reject(BookingRejectRequest $request)
@@ -180,11 +162,6 @@ class BookingController extends Controller
     Summary     :   Approve one or more booking(s)
     Description :   This endpoint allows administrators to approve pending bookings.
                     Approved bookings will generate room bills for monthly payments.
-    Permissions :   authenticated, admin
-    Response    :   BookingApproveResource
-    Route       :   POST /api/v1/admin/bookings/approve
-    Parameters  :   
-        - id (array) : Array of booking IDs to approve
     --------------------------------------------------------------------------
     */
     public function approve(BookingApproveRequest $request) 
@@ -238,14 +215,6 @@ class BookingController extends Controller
     Summary     :   Export bookings data to CSV file
     Description :   This endpoint exports booking information to a CSV file with filters
                     for date range, status and room.
-    Permissions :   authenticated, admin
-    Response    :   CSV file download
-    Route       :   GET /api/v1/admin/bookings/export
-    Parameters  :   
-        - start_date (date) : Start date for the export filter
-        - end_date (date) : End date for the export filter
-        - status (string, optional) : Filter bookings by status
-        - rooms (string, optional) : Filter bookings by room ID
     --------------------------------------------------------------------------
     */
     public function export(BookingExportRequest $request) 
