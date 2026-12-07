@@ -163,46 +163,45 @@ class RoomController extends Controller
         return (new RoomShowResource($room))->response()->setStatusCode(200);
     }
 
-    public function update(RoomUpdateRequest $request, string $id)
+    public function updateRoom(RoomUpdateRequest $request, string $id)
     {
         $imagesToDelete = [];
         $uploadedImages = [];
-        
-        $requestPayload = $request->validated();
+        $payload        = $request->validated();
+        $images         = $request->file('images', []);
 
         try {
-            $room = DB::transaction(function () use (
-                $requestPayload, 
-                $id, 
-                &$imagesToDelete, 
-                &$uploadedImages
-            ) {
+            $room = DB::transaction(function () use ($payload, $id, &$imagesToDelete, &$uploadedImages, $images) {
                 $room = Room::findOrFail($id);
 
                 $room->update([
-                    'name' => $requestPayload['name'],
-                    'room_type_id' => $requestPayload['room_type'],
-                    'price' => $requestPayload['price'],
-                    'floor' => $requestPayload['floor'],
-                    'overview' => $requestPayload['overview'],
-                    'description' => $requestPayload['description'],
-                    'rules' => $requestPayload['rules'],
+                    'name'         => $payload['name'],
+                    'room_type_id' => $payload['room_type'],
+                    'price'        => $payload['price'],
+                    'floor'        => $payload['floor'],
+                    'overview'     => $payload['overview'],
+                    'description'  => $payload['description'],
+                    'rules'        => $payload['rules'],
                 ]);
-
-                $room->facilities()->detach();
                 
-                if (filled($requestPayload['facilities'] ?? null)) {
-                    $room->facilities()->attach($requestPayload['facilities']);
+                if (array_key_exists('facilities', $payload)) {
+                    $room->facilities()->sync($payload['facilities'] ?? []);
                 }
 
-                $imagesToDelete = $requestPayload['deleted_images'] ?? [];
-                $imagesToDelete = $room->imagePaths()->whereIn('id', $imagesToDelete)->get();
+                $deletedImageIds = $payload['deleted_images'] ?? [];
+                
+                $imagesToDelete  = $room->imagePaths()
+                    ->whereIn('id', $deletedImageIds)
+                    ->get();
 
                 $imagesToDelete->each->delete();
 
-                $existingOrder = $room->imagePaths()->pluck('sort_order')->all();
+                $existingOrder = $room->imagePaths()
+                    ->pluck('sort_order')
+                    ->map(fn ($order) => (int) $order)
+                    ->all();
 
-                foreach ($requestPayload['images'] ?? [] as $key => $image) {
+                foreach ($images as $key => $image) {
                     if ($image === null) {
                         continue;
                     }
@@ -211,20 +210,22 @@ class RoomController extends Controller
 
                     if (in_array($sortOrder, $existingOrder, true)) {
                         throw ValidationException::withMessages([
-                            'images' => ["Can't fill image with the requested sorting order."],
+                            'images' => [
+                                "Can't fill image with the requested sorting order."
+                            ],
                         ]);
                     }
 
-                    $image_path = $image->store('rooms', 'public');
+                    $imagePath = $image->store('rooms', 'public');
 
-                    $uploadedImages[] = $image_path;
+                    $uploadedImages[] = $imagePath;
 
                     $room->imagePaths()->create([
-                        'image_path' => $image_path,
+                        'image_path' => $imagePath,
                         'sort_order' => $sortOrder,
                     ]);
 
-                    $existingOrder[] = $sortOrder;
+                    $existingOrder[]  = $sortOrder;
                 }
 
                 return $room;
@@ -237,11 +238,9 @@ class RoomController extends Controller
             Storage::disk('public')->delete($image->image_path);
         }
 
-        return (new RoomUpdateResource([
-                'room' => $room
-            ]))
-            ->response()
-            ->setStatusCode(201);
+        return response()->json([
+            'Room updated successfully.'
+        ], 200);
     }
 
     public function delete(RoomDeleteRequest $request)
