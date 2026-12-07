@@ -41,8 +41,8 @@ Route::get('/rooms/meta', [RoomsMetaController::class, 'meta']);
 
 // Public Rooms
 Route::prefix('tenant/rooms')->controller(TenantRoomController::class)->group(function () {
-    Route::get('/', 'index');
-    Route::get('/{id}', 'show');
+    Route::get('/', 'showList');
+    Route::get('/{id}', 'showRoom');
 });
 
 

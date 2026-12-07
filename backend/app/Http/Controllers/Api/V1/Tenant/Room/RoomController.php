@@ -42,10 +42,10 @@ class RoomController extends Controller
                     'id', 'name'
                 ),
                 'facilities' => fn ($q) => $q->select(
-                    'id', 'name', 'information', 'icon_name'
+                    'facilities.id', 'facilities.name', 'facilities.information', 'facilities.icon_name'
                 ),
                 'utilities'  => fn ($q) => $q->select(
-                    'id', 'name', 'information', 'icon_name'
+                    'utilities.id', 'utilities.name', 'utilities.information', 'utilities.icon_name'
                 ),
                 'imagePaths' => fn ($q) => $q->select(
                     'id', 'room_id', 'image_path', 'sort_order'
@@ -103,7 +103,7 @@ class RoomController extends Controller
                     with statuses of pending, approved, or active.
     |--------------------------------------------------------------------------
     */
-    public function showRoom (RoomShowRequest $request, string $id)
+    public function showRoom(RoomShowRequest $request, string $id)
     {
         $room = Room::query()
             ->select([
@@ -116,10 +116,10 @@ class RoomController extends Controller
                     'id', 'name'
                 ),
                 'facilities' => fn ($q) => $q->select(
-                    'id', 'name', 'information', 'icon_name'
+                    'facilities.id', 'facilities.name', 'facilities.information', 'facilities.icon_name'
                 ),
                 'utilities'  => fn ($q) => $q->select(
-                    'id', 'name', 'information', 'icon_name'
+                    'utilities.id', 'utilities.name', 'utilities.information', 'utilities.icon_name'
                 ),
                 'imagePaths' => fn ($q) => $q->select(
                     'id', 'room_id', 'image_path', 'sort_order'
