@@ -131,8 +131,8 @@ class BookingController extends Controller
                     'room.imagePaths' => $imagePaths,
                 ])
                 ->where('user_id', $userId)
-                ->orderBy('created_at', 'desc')
-                ->limit(1);
+                ->latest('created_at')
+                ->first();
         }
 
         return new BookingIndexResource([
