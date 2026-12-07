@@ -80,20 +80,13 @@ class AuthController extends Controller
 
     public function refresh()
     {
-
-        $user = Auth::user();
-        
+        $user  = Auth::user();
         $token = Auth::refresh();
 
         return (new AuthRefreshResource([
-                'token' => $token,
-                'id' => $user->id,
-                'name'=> $user->name,
-                'email'=> $user->email,
-                'role'=> $user->role
-            ]))
-            ->response()
-            ->setStatusCode(200);
+            'token' => $token,
+            'user' => $user
+        ]))->response()->setStatusCode(200);
     }
 
     public function logout()

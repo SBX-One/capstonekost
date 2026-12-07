@@ -16,12 +16,12 @@ class AuthRefreshResource extends JsonResource
     {
         return [
             'message' => "Token refreshed successfully.",
-            'token ' => $this->resource['token'],
+            'token' => $this->resource['token'],
             'user' => [
-                'id' => $this->resource['id'],
-                'name' => $this->resource['name'],
-                'email' => $this->resource['email'],
-                'role' => $this->resource['role']
+                'id' => $this->resource['user']->id,
+                'name' => $this->resource['user']->name,
+                'email' => $this->resource['user']->email,
+                'role' => $this->resource['user']->role
             ]
         ];
     }
