@@ -30,19 +30,27 @@ class PaymentController extends Controller
     public function showList()
     {
         $paymentRecords = PaymentRecord::query()
-            ->select('id', 'booking_record_id', 'room_bill_id', 'amount', 'method', 'payment_date')
+            ->select(
+                'id', 'booking_record_id', 'room_bill_id', 
+                'amount', 'method', 'payment_date'
+            )
             ->with([
-                'bookingRecord' => fn ($q) => $q->select('id', 'room_id', 'move_in', 'move_out'),
-                'bookingRecord.room' => fn ($q) => $q->select('id', 'name'),
-                'roomBill' => fn ($q) => $q->select('id', 'payment_plan')
+                'roomBill' => fn ($q) => $q->select(
+                    'id', 'payment_plan'
+                ),
+                'bookingRecord' => fn ($q) => $q->select(
+                    'id', 'room_id', 'move_in', 'move_out'),
+                'bookingRecord.room' => fn ($q) => $q->select(
+                    'id', 'name'
+                )
             ])
             ->orderBy('created_at', 'desc')
             ->paginate(10);
         
         return PaymentShowListResource::collection($paymentRecords)
-                ->additional([
-                    'message' => 'Data fetched.'
-                ]);
+            ->additional([
+                'message' => 'Data fetched.'
+            ]);
     }
 
     public function showDetail(Request $request)
