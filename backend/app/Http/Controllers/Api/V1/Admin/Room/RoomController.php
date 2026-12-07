@@ -258,54 +258,62 @@ class RoomController extends Controller
         ], 200);
     }
 
-    public function detail (Request $request, string $id)
+    public function showRoomDetail (Request $request, string $id)
     {
+        $roomType   = fn ($q) => $q->select('id', 'name');
+
+        $facilities = fn ($q) => $q->select(
+            'facilities.id', 'facilities.name',
+            'facilities.information', 'facilities.icon_name'
+        );
+
+        $utilities  = fn ($q) => $q->select(
+            'utilities.id', 'utilities.name',
+            'utilities.information', 'utilities.icon_name'
+        );
+
+        $imagePaths = fn ($q) => $q->select(
+            'id', 'room_id', 'image_path', 'sort_order'
+        );
+
+        $issues     = fn ($q) => $q->select(
+            'id', 'room_id', 'description', 'status'
+        )
+        ->latest()
+        ->limit(1);
+
+        $bookingRecords  = fn ($q) => $q->select(
+            'id', 'room_id', 'move_in', 'total',
+            'move_out', 'rental_duration','status'
+        )
+        ->where('move_in', '<=', now())
+        ->where('move_out', '>=', now())
+        ->where('status', 'active');
+
+        $bookingContact  = fn ($q) => $q->select(
+            'id', 'booking_record_id', 'name',
+            'phone_number', 'email'
+        );
+
+        $bookingRoomBill = fn ($q) => $q->select(
+            'id', 'booking_record_id',
+            'status', 'next_due_date'
+        );
+
         $room = Room::query()
             ->with([
-                'roomType'                  => fn ($q) => $q->select(
-                    'id', 'name'
-                    ),
-                'facilities'                => fn ($q) => $q->select(
-                    'facilities.id', 'facilities.name', 'facilities.information', 
-                    'facilities.icon_name'
-                    ),
-                'utilities'                 => fn ($q) => $q->select(
-                    'utilities.id', 'utilities.name', 'utilities.information', 
-                    'utilities.icon_name'
-                    ),
-                'imagePaths'                => fn ($q) => $q->select(
-                    'id', 'room_id', 'image_path', 'sort_order'
-                    ),
-                'bookingRecords'            => fn ($q) => $q->select(
-                    'id', 'room_id', 'move_in', 'move_out', 
-                    'rental_duration', 'status', 'total'
-                    )
-                    ->where('move_in', '<=', now())
-                    ->where('move_out', '>=', now())
-                    ->where('status', 'active'),
-                'bookingRecords.contact'     => fn ($q) => $q->select(
-                    'id', 'booking_record_id', 'name',
-                    'phone_number', 'email'
-                    ),
-                'bookingRecords.roomBill'    => fn ($q) => $q->select(
-                    'id', 'booking_record_id', 'status',
-                    'next_due_date'
-                    ),
-                'issues' => fn ($q) => $q->select(
-                    'id', 'room_id', 'description', 'status'
-                    )
-                    ->orderBy('created_at', 'desc')
-                    ->limit(1)
+                'roomType' => $roomType,
+                'facilities' => $facilities,
+                'utilities' => $utilities,
+                'imagePaths' => $imagePaths,
+                'issues' => $issues,
+                'bookingRecords' => $bookingRecords,
+                'bookingRecords.contact' => $bookingContact,
+                'bookingRecords.roomBill' => $bookingRoomBill,
             ])
             ->findOrFail($id);
-        
-        // return response()->json([
-        //     'data' => $room
-        // ]);
 
-        return (new RoomShowDetailResource($room))
-            ->response()
-            ->setStatusCode(200);
+        return (new RoomShowDetailResource($room))->response()->setStatusCode(200);
     }
 
     public function export(RoomExportRequest $request)
