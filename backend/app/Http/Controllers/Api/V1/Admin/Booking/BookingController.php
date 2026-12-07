@@ -169,10 +169,10 @@ class BookingController extends Controller
     */
     public function reject(BookingRejectRequest $request)
     {
-        $result = DB::transaction(function () use ($request) {
-            $ids = $request->validated('id');
-            $reasons = $request->validated('reason');
+        $ids     = $request->validated('id');
+        $reasons = $request->validated('reason');
 
+        $result = DB::transaction(function () use ($ids, $reasons) {
             $bookings = BookingRecord::whereIn('id', $ids)->get();
 
             foreach ($bookings as $booking) {
@@ -182,7 +182,8 @@ class BookingController extends Controller
                     );
                 } elseif ($booking->status !== 'pending') {
                     throw new \Exception(
-                        "Booking ID {$booking->id} cannot be rejected because its status is '{$booking->status}'. Only pending status bookings can be rejected."
+                        "Booking ID {$booking->id} cannot be rejected because its status is 
+                        '{$booking->status}'. Only pending status bookings can be rejected."
                     );
                 }
             }
@@ -193,17 +194,15 @@ class BookingController extends Controller
 
             foreach ($ids as $id) {
                 BookingReject::create([
+                    'reason'            => $reasons[$id],
                     'booking_record_id' => $id,
-                    'reason' => $reasons[$id],
                 ]);
             }
 
             return BookingRecord::whereIn('id', $ids)->get();
         });
 
-        return BookingRejectResource::collection($result)
-            ->response()
-            ->setStatusCode(200);
+        return BookingRejectResource::collection($result)->response()->setStatusCode(200);
     }
 
     /*
