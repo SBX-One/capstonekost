@@ -70,8 +70,8 @@ class IssueController extends Controller
     public function issueReport(IssueReportRequest $request) 
     {
         $payload = $request->validated();
-        $images = $request->file('images', []);
-        $userId = Auth::id();
+        $images  = $request->file('images', []);
+        $userId  = Auth::id();
 
         $uploadedImages = [];
 
@@ -93,11 +93,12 @@ class IssueController extends Controller
             $issue = DB::transaction(function () use ($payload, $userId, $images, &$uploadedImages) {
                 $issue = Issue::query()
                     ->create([
+                        'title'   => $payload['title'],
                         'user_id' => $userId,
                         'room_id' => $payload['room_id'],
+                        'description'   => $payload['description'],
                         'location_name' => $payload['location_name'],
-                        'title' => $payload['title'],
-                        'description' => $payload['description'],
+
                     ]);
 
                 foreach ($images as $key => $image) {
@@ -118,7 +119,7 @@ class IssueController extends Controller
 
         return response()->json([
             'message' => 'Issues created.'
-        ]);
+        ], 201);
     }
 
     public function showList(IssueShowListRequest $request) 
