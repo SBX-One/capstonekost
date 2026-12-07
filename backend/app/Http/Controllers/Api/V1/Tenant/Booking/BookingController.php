@@ -109,15 +109,13 @@ class BookingController extends Controller
             })
 
             ->orderByDesc('created_at')
-            ->paginate(3)
+            ->paginate(5)
             ->withQueryString();
 
         $recentBooking = null;
 
         if (!request()->filled('search')) {
             $recentBooking = BookingRecord::query()
-                ->where('user_id', $userId)
-                ->latest('created_at')
                 ->select([
                     'id', 'room_id', 'user_id', 'move_in', 
                     'move_out', 'rental_duration', 'status', 
@@ -132,7 +130,9 @@ class BookingController extends Controller
                     'room.utilities'  => $utilities,
                     'room.imagePaths' => $imagePaths,
                 ])
-                ->first();
+                ->where('user_id', $userId)
+                ->orderBy('created_at', 'desc')
+                ->limit(1);
         }
 
         return new BookingIndexResource([
@@ -141,14 +141,30 @@ class BookingController extends Controller
         ]);
     }
 
-    public function show(BookingShowRequest $request, string $id)
+    public function showRoom(BookingShowRequest $request, string $id)
     {
         $room = Room::query()
+            ->select([
+                'id', 'name', 'price', 'status',
+                'floor', 'overview', 'description',
+                'rules'
+            ])
             ->with([
-                'roomType' => fn ($q) => $q->select('id', 'name'),
-                'facilities' => fn ($q) => $q->select('facilities.id', 'facilities.name', 'facilities.icon_name'),
-                'utilities' => fn ($q) => $q->select('utilities.id', 'utilities.name', 'utilities.icon_name'),
-                'bookingRecords' => fn ($q) => $q->whereIn('status', ['pending', 'approved', 'active'])
+                'roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'facilities' => fn ($q) => $q->select(
+                    'facilities.id', 'facilities.name', 
+                    'facilities.icon_name'
+                ),
+                'utilities'  => fn ($q) => $q->select(
+                    'utilities.id', 'utilities.name', 
+                    'utilities.icon_name'
+                ),
+                'bookingRecords' => fn ($q) => $q->select(
+                    'id', 'room_id', 'move_in', 'move_out'
+                )
+                ->whereIn('status', ['pending', 'approved', 'active'])
             ])
             ->findOrFail($id);
 
