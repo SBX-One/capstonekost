@@ -88,11 +88,20 @@ class PaymentController extends Controller
     public function listBookings()
     {
         $bookings = BookingRecord::query()
-            ->select('id', 'room_id', 'status')
+            ->select(
+                'id', 'room_id', 'status'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name', 'price'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name'),
-                'roomBill' => fn ($q) => $q->select('id', 'booking_record_id', 'payment_plan', 'amount_left')
+                'room'     => fn ($q) => $q->select(
+                    'id', 'name', 'price'
+                ),
+                'contact'  => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'name'
+                ),
+                'roomBill' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'payment_plan', 
+                    'amount_left'
+                )
             ])
             ->whereIn('status', ['approved', 'active', 'overdue'])
             ->whereHas('roomBill', function ($q) {
@@ -102,9 +111,9 @@ class PaymentController extends Controller
             ->get();
 
         return PaymentListBookingsResource::collection($bookings)
-                ->additional([
-                    'message' => 'Data fetched.'
-                ]);
+            ->additional([
+                'message' => 'Data fetched.'
+            ]);
     }
 
     public function recordPayment(RecordPaymentRequest $request)
