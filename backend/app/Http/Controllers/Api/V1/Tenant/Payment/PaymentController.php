@@ -67,9 +67,15 @@ class PaymentController extends Controller
         $userId = Auth::id();
 
         $detail = BookingRecord::query()
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total')
+            ->select(
+                'id', 'room_id', 'user_id', 'move_in', 
+                'move_out', 'rental_duration', 'status', 
+                'total'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name'),
+                'room' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
                 'roomBill' => fn ($q) => $q->select(
                     'id', 'booking_record_id', 'payment_plan', 
                     'status', 'current_month_bill', 'next_due_date'
