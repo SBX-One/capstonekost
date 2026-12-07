@@ -173,7 +173,7 @@ class BookingController extends Controller
             ->setStatusCode(200);
     }
 
-    public function detail(BookingShowDetailRequest $request) 
+    public function showBookingDetail(BookingShowDetailRequest $request) 
     {
         $ids    = $request->validated('id');
         $userId = Auth::id();
@@ -229,17 +229,18 @@ class BookingController extends Controller
 
     public function book(BookingBookRequest $request, string $id)
     {
-        $bookingRecord = DB::transaction(function () use ($request, $id) {
-            $room = Room::findOrFail($id);
-            $userId = Auth::id();
-
-            $booking = $request->validated();
-
+        $room    = Room::findOrFail($id);
+        $userId  = Auth::id();
+        $payload = $request->validated();
+        
+        $bookingRecord = DB::transaction(function () use (
+            $payload, $userId, $request, $id, $room
+        ) {
             $existingBookings = BookingRecord::query()
                 ->where('room_id', $id)
+                ->where('move_in', '<=', $payload['move_out'])
+                ->where('move_out', '>=', $payload['move_in'])
                 ->whereIn('status', ['pending', 'active'])
-                ->where('move_in', '<=', $booking['move_out'])
-                ->where('move_out', '>=', $booking['move_in'])
                 ->exists();
 
             if ($existingBookings) {
@@ -248,19 +249,18 @@ class BookingController extends Controller
                 );
             }
 
-            $months = Carbon::parse($booking['move_in'])
-                ->diffInDays(Carbon::parse($booking['move_out'])) / 30;
+            $months = Carbon::parse($payload['move_in'])->diffInDays(Carbon::parse($payload['move_out'])) / 30;
 
-            if ($months != $booking['rental_duration']) {
+            if ($months != $payload['rental_duration']) {
                 throw new \Exception(
                     'Move in and move out dates are not equal to '
-                    . $booking['rental_duration']
+                    . $payload['rental_duration']
                     . ' month(s) rental duration.'
                 );
             }
 
             $phoneNumberUtil = PhoneNumberUtil::getInstance();
-            $number = $phoneNumberUtil->parse($booking['phone'], 'ID');
+            $number          = $phoneNumberUtil->parse($payload['phone'], 'ID');
 
             if (!$phoneNumberUtil->isValidNumber($number)) {
                 throw new \InvalidArgumentException(
@@ -268,34 +268,31 @@ class BookingController extends Controller
                 );
             }
 
-            $phone = $phoneNumberUtil->format(
-                $number,
-                PhoneNumberFormat::E164
-            );
+            $phone = $phoneNumberUtil->format($number, PhoneNumberFormat::E164);
 
             $bookingRecord = BookingRecord::query()->create([
-                'room_id' => $id,
-                'user_id' => $userId,
-                'move_in' => $booking['move_in'],
-                'move_out' => $booking['move_out'],
-                'rental_duration' => $booking['rental_duration'],
-                'total' => $room->price * $booking['rental_duration'],
+                'room_id'  => $id,
+                'user_id'  => $userId,
+                'move_in'  => $payload['move_in'],
+                'move_out' => $payload['move_out'],
+                'total'    => $room->price * $payload['rental_duration'],
+                'rental_duration' => $payload['rental_duration'],
             ]);
 
-            BookingContact::query()->create([
-                'booking_record_id' => $bookingRecord->id,
+            $bookingContact = BookingContact::query()->create([
+                'name'    => $payload['name'],
+                'email'   => $payload['email'],
                 'user_id' => $userId,
-                'name' => $booking['name'],
-                'email' => $booking['email'],
                 'phone_number' => $phone,
+                'booking_record_id' => $bookingRecord->id,
             ]);
 
             return $bookingRecord->refresh();
         });
 
-        return (new BookingBookResource($bookingRecord))
-            ->response()
-            ->setStatusCode(201);
+        return response()->json([
+            'message' => 'Booking created.'
+        ], 201);
     }
 
     public function cancel(BookingCancelRequest $request, string $id)
