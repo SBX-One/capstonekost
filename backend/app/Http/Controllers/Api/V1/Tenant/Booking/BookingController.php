@@ -175,32 +175,53 @@ class BookingController extends Controller
 
     public function detail(BookingShowDetailRequest $request) 
     {
+        $ids    = $request->validated('id');
         $userId = Auth::id();
 
-        $ids = $request->validated('id');
-
         $roomDetailData = BookingRecord::query()
-            ->where('user_id', $userId)
-            ->whereIn('id', $ids)
             ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total', 'created_at')
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name', 'room_type_id', 'price', 'floor'),
-                'room.roomType' => fn ($q) => $q->select('id', 'name'),
-                'room.facilities' => fn ($q) => $q->select('facilities.id', 'facilities.name', 'facilities.icon_name'),
-                'room.utilities' => fn ($q) => $q->select('utilities.id', 'utilities.name', 'utilities.icon_name'),
-                'room.imagePaths' => fn ($q) => $q->select('id', 'room_id', 'image_path', 'sort_order'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'phone_number', 'email'),
-                'bookingCancellation' => fn ($q) => $q->select('id', 'booking_record_id', 'reason'),
-                'bookingReject' => fn ($q) => $q->select('id', 'booking_record_id', 'reason'),
-                'roomBill' => fn ($q) => $q->select('id', 'booking_record_id', 'status', 'next_due_date'),
-                'roomBill.paymentRecord' => fn ($q) => 
-                    $q->select(
-                        'id', 'room_bill_id', 'amount', 'created_at'
-                    )
-                    ->orderByDesc('created_at')
-                    ->limit(1),
-                
+                'room'     => fn ($q) => $q->select(
+                    'id', 'name', 'room_type_id', 
+                    'price', 'floor'
+                ),
+                'contact'  => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'name', 
+                    'phone_number', 'email'
+                ),
+                'roomBill' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'status', 
+                    'next_due_date'
+                ),
+                'room.roomType'   => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'bookingReject'   => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'reason'
+                ),
+                'room.facilities' => fn ($q) => $q->select(
+                    'facilities.id', 'facilities.name', 
+                    'facilities.icon_name'
+                ),
+                'room.utilities'  => fn ($q) => $q->select(
+                    'utilities.id', 'utilities.name', 
+                    'utilities.icon_name'
+                ),
+                'room.imagePaths' => fn ($q) => $q->select(
+                    'id', 'room_id', 'image_path', 
+                    'sort_order'
+                ),
+                'bookingCancellation' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'reason'
+                ),
+                'roomBill.paymentRecord' => fn ($q) => $q->select(
+                    'id', 'room_bill_id', 'amount', 'created_at'
+                )
+                ->orderByDesc('created_at')
+                ->limit(1),
             ])
+            ->where('user_id', $userId)
+            ->whereIn('id', $ids)
             ->get();
         
         return BookingDetailResource::collection($roomDetailData);

@@ -138,7 +138,7 @@ Route::middleware('auth:api')->group(function () {
             Route::prefix('rooms/book')->controller(TenantBookingController::class)
                 ->group(function () {
                     Route::get('/detail', 'detail');
-                    Route::get('/{id}', 'show');
+                    Route::get('/{id}', 'showRoom');
                     Route::post('/{id}', 'book');
                     Route::post('/cancel/{id}', 'cancel');
                 });
