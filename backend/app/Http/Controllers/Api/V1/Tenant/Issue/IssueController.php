@@ -27,8 +27,7 @@ class IssueController extends Controller
     public function fetchActiveRooms()
     {
         $userId = Auth::id();
-
-        $rooms = BookingRecord::query()
+        $rooms  = BookingRecord::query()
             ->select('id', 'user_id', 'room_id', 'status')
             ->with([
                 'room' => fn ($q) => $q->select(
