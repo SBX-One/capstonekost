@@ -150,14 +150,26 @@ class IssueController extends Controller
     public function showDetail(IssueShowDetailRequest $request)
     {
         $payload = $request->validated();
-        $userId = Auth::id();
+        $userId  = Auth::id();
 
-        $issues = Issue::query()
-            ->select('id', 'location_name', 'created_at', 'description', 'status')
+        $issues  = Issue::query()
+            ->select(
+                'id', 'location_name', 'created_at', 
+                'description', 'status'
+            )
             ->with([
-                'imagePaths' => fn ($q) => $q->select('id', 'issue_id', 'image_path', 'sort_order'),
-                'response' => fn ($q) => $q->select('id', 'issue_id', 'response', 'created_at', 'updated_at'),
-                'response.imagePaths' => fn ($q) => $q->select('id', 'response_id', 'image_path', 'sort_order')
+                'response'   => fn ($q) => $q->select(
+                    'id', 'issue_id', 'response', 
+                    'created_at', 'updated_at'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'issue_id', 'image_path', 
+                    'sort_order'
+                ),
+                'response.imagePaths' => fn ($q) => $q->select(
+                    'id', 'response_id', 'image_path', 
+                    'sort_order'
+                )
             ])
             ->where('user_id', $userId)
             ->whereIn('id', $payload['id'])
