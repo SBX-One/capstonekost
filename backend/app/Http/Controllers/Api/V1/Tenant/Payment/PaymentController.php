@@ -118,27 +118,36 @@ class PaymentController extends Controller
 
     public function showDetail(PaymentShowDetailRequest $request)
     {
+        $ids    = $request->validated('id');
         $userId = Auth::id();
-        $ids = $request->validated('id');
 
         $paymentDetail = BookingRecord::query()
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total')
+            ->select(
+                'id', 'room_id', 'user_id', 'move_in', 
+                'move_out', 'rental_duration', 'status', 
+                'total'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name', 'room_type_id'),
-                'room.roomType' => fn ($q) => $q->select('id', 'name'),
-                'roomBill' => fn ($q) => $q
-                    ->select('id', 'booking_record_id', 'payment_plan', 'status', 'amount_left')
+                'room' => fn ($q) => $q->select(
+                    'id', 'name', 'room_type_id'
+                ),
+                'roomBill' => fn ($q) => $q->select(
+                        'id', 'booking_record_id', 'payment_plan', 
+                        'status', 'amount_left'
+                    )
                     ->withSum('paymentRecord as total_paid', 'amount'),
-                'bookingCancellation' => fn ($q) => $q->select('id', 'booking_record_id', 'reason', 'created_at')
+                'room.roomType' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'bookingCancellation' => fn ($q) => $q->select(
+                    'id', 'booking_record_id', 'reason', 
+                    'created_at'
+                )
             ])
             ->where('user_id', $userId)
             ->whereIn('id', $ids)
             ->orderBy('created_at', 'desc')
             ->get();
-
-        // return response()->json([
-        //     'data' => $paymentDetail
-        // ]);
 
         return PaymentShowDetailResource::collection($paymentDetail);
     }
