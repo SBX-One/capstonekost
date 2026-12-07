@@ -26,6 +26,16 @@ use App\Http\Requests\Api\V1\Auth\AuthLoginRequest;
 
 class AuthController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   register
+    Summary     :   Register a new user account
+    Description :   This endpoint allows users to create a new account by providing
+                    their personal information, phone number and password. The phone
+                    number is validated and formatted according to Indonesian standards.
+                    A tenant role is assigned to the newly created user.
+    |--------------------------------------------------------------------------
+    */
     public function register(AuthRegisterRequest $request)
     {
         $payload            = $request->validated();
@@ -60,6 +70,15 @@ class AuthController extends Controller
         ]))->response()->setStatusCode(201);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   login
+    Summary     :   Authenticate user and generate access token
+    Description :   This endpoint validates user credentials (email/phone and password)
+                    and returns a JWT token for authenticated sessions. If invalid
+                    credentials are provided, an error response is returned.
+    |--------------------------------------------------------------------------
+    */
     public function login(AuthLoginRequest $request)
     {
         $payload = $request->validated();
@@ -78,6 +97,15 @@ class AuthController extends Controller
         ]))->response()->setStatusCode(200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   refresh
+    Summary     :   Refresh user authentication token
+    Description :   This endpoint generates a new JWT token for an authenticated
+                    user. It's used to extend the session duration without requiring
+                    the user to re-login.
+    |--------------------------------------------------------------------------
+    */
     public function refresh()
     {
         $user  = Auth::user();
@@ -89,6 +117,15 @@ class AuthController extends Controller
         ]))->response()->setStatusCode(200);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   logout
+    Summary     :   Log out user and invalidate token
+    Description :   This endpoint terminates the user's authentication session
+                    by logging them out. The token is invalidated and cannot be
+                    used for further requests until re-login.
+    |--------------------------------------------------------------------------
+    */
     public function logout()
     {
         Auth::logout();
