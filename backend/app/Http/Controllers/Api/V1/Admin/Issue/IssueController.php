@@ -33,13 +33,20 @@ class IssueController extends Controller
         $payload = $request->validated();
 
         $issues = Issue::query()
-            ->select('id', 'user_id', 'title', 'description', 'location_name', 'created_at', 'status')
+            ->select(
+                'id', 'user_id', 'title', 'description', 
+                'location_name', 'created_at', 'status'
+            )
             ->with([
-                'imagePaths' => fn ($q) => $q->select('id', 'issue_id', 'image_path', 'sort_order'),
-                'user' => fn ($q) => $q->select('id', 'name', 'email', 'phone')
+                'user'       => fn ($q) => $q->select(
+                    'id', 'name', 'email', 'phone'
+                ),
+                'imagePaths' => fn ($q) => $q->select(
+                    'id', 'issue_id', 'image_path', 'sort_order'
+                )
             ])
-            ->when(isset($payload['filter']), function ($q) use ($payload) {
-                $q->where('status', $payload['filter']);
+            ->when(isset($payload['filter']), function ($query) use ($payload) {
+                $query->where('status', $payload['filter']);
             })
             ->orderBy('created_at', 'desc')
             ->paginate(10);
