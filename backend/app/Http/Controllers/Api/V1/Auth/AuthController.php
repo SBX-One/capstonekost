@@ -62,9 +62,9 @@ class AuthController extends Controller
 
     public function login(AuthLoginRequest $request)
     {
-        $credentials = $request->validated();
+        $payload = $request->validated();
 
-        if (!$token = Auth::attempt($credentials)) {
+        if (!$token = Auth::attempt($payload)) {
             return response()->json([
                 'message' => 'Invalid credentials.'
             ], 401);
