@@ -20,21 +20,18 @@ class RoomsMetaController extends Controller
 {
     public function meta() 
     {
+        $rooms  = Room::query()
+            ->select('id', 'name')
+            ->get();
         $roomTypes  = RoomType::query()
-                        ->select('id', 'name')
-                        ->get();
-
+            ->select('id', 'name')
+            ->get();
         $facilities = Facility::query()
-                        ->select('id', 'name', 'information', 'icon_name')
-                        ->get();
-
+            ->select('id', 'name', 'information', 'icon_name')
+            ->get();
         $utilities  = Utility::query()
-                        ->select('id', 'name', 'information', 'icon_name')
-                        ->get();
-
-        $rooms      = Room::query()
-                        ->select('id', 'name')
-                        ->get();
+            ->select('id', 'name', 'information', 'icon_name')
+            ->get();
 
         return (new RoomsMetaResource([
             'roomTypes'  => $roomTypes,
