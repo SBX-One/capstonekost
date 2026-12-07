@@ -58,20 +58,31 @@ class PaymentController extends Controller
         $ids = $request->input('id');
 
         $paymentDetail = PaymentRecord::query()
-            ->select('id', 'booking_record_id', 'room_bill_id', 'amount', 'method', 'payment_date', 'note')
+            ->select(
+                'id', 'booking_record_id', 'room_bill_id', 
+                'amount', 'method', 'payment_date', 'note'
+            )
             ->with([
-                'bookingRecord' => fn ($q) => $q->select('id', 'room_id', 'move_in', 'move_out'),
-                'bookingRecord.room' => fn ($q) => $q->select('id', 'room_type_id', 'name'),
-                'bookingRecord.room.roomType' => fn ($q) => $q->select('id', 'name'),
-                'roomBill' => fn ($q) => $q->select('id', 'payment_plan')
+                'roomBill'      => fn ($q) => $q->select(
+                    'id', 'payment_plan'
+                ),
+                'bookingRecord' => fn ($q) => $q->select(
+                    'id', 'room_id', 'move_in', 'move_out'
+                ),
+                'bookingRecord.room'          => fn ($q) => $q->select(
+                    'id', 'room_type_id', 'name'
+                ),
+                'bookingRecord.room.roomType' => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
             ])
             ->whereIn('id', $ids)
             ->get();
 
         return PaymentShowDetailResource::collection($paymentDetail)
-                ->additional([
-                    'message' => 'Data fetched.'
-                ]);
+            ->additional([
+                'message' => 'Data fetched.'
+            ]);
     }
 
     public function listBookings()
