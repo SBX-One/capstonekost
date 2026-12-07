@@ -17,6 +17,15 @@ use App\Http\Resources\Api\V1\Tenant\Dashboard\DashboardIndexResource;
 
 class DashboardController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   index
+    Summary     :   Get dashboard overview data for the authenticated user
+    Description :   This endpoint returns comprehensive dashboard data including:
+                    booking status counts, current month bills, booking history,
+                    payment history and total amount paid.
+    --------------------------------------------------------------------------
+    */
     public function index() 
     {
         $userId = Auth::id();
