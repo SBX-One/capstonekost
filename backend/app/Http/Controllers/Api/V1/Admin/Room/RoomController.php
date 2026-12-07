@@ -287,7 +287,7 @@ class RoomController extends Controller
     */
     public function deleteRoom(RoomDeleteRequest $request)
     {
-        $ids = $request->validated('ids');
+        $ids = $request->validated('id');
 
         DB::transaction(function () use ($ids) {
             Room::query()
