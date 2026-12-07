@@ -24,6 +24,15 @@ use App\Http\Resources\Api\V1\Tenant\Issue\IssueShowDetailResource;
 
 class IssueController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   fetchActiveRooms
+    Summary     :   Get list of rooms with active bookings for the authenticated user
+    Description :   This endpoint returns a list of rooms that the authenticated user has
+                    currently active bookings for, including common areas and shared spaces.
+                    This endpoint is meant for dropdown list for issue reporting.
+    |--------------------------------------------------------------------------
+    */
     public function fetchActiveRooms()
     {
         $userId = Auth::id();
@@ -67,6 +76,14 @@ class IssueController extends Controller
         return FetchActiveRoomsResource::collection($rooms);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   issueReport
+    Summary     :   Report a new issue or problem
+    Description :   This endpoint allows authenticated users to report issues by providing
+                    title, description, location information and optional images.
+    |--------------------------------------------------------------------------
+    */
     public function issueReport(IssueReportRequest $request) 
     {
         $payload = $request->validated();
@@ -122,6 +139,14 @@ class IssueController extends Controller
         ], 201);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Get a paginated list of reported issues with filtering capabilities
+    Description :   This endpoint returns a paginated list of issues reported by the authenticated
+                    user with optional filtering by issue status.
+    |--------------------------------------------------------------------------
+    */
     public function showList(IssueShowListRequest $request) 
     {
         $payload = $request->validated();
@@ -147,6 +172,14 @@ class IssueController extends Controller
         return IssueShowListResource::collection($issues);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showDetail
+    Summary     :   Get detailed information about specific reported issues
+    Description :   This endpoint returns detailed information for specific reported issues
+                    including issue details, associated images, and administrator responses.
+    |--------------------------------------------------------------------------
+    */
     public function showDetail(IssueShowDetailRequest $request)
     {
         $payload = $request->validated();
