@@ -295,10 +295,9 @@ class BookingController extends Controller
         ], 201);
     }
 
-    public function cancel(BookingCancelRequest $request, string $id)
+    public function bookingCancel(BookingCancelRequest $request, string $id)
     {
-        $reason = $request->validated('reason');
-
+        $reason  = $request->validated('reason');
         $booking = BookingRecord::findOrFail($id);
         
         if ($booking->status === 'cancelled') {
@@ -307,7 +306,8 @@ class BookingController extends Controller
             );
         } else if ($booking->status !== 'pending') {
             throw new \Exception(
-                "Booking ID {$booking->id} cannot be cancelled because its status is '{$booking->status}'. Only pending status bookings can be approved."
+                "Booking ID {$booking->id} cannot be cancelled because its status is 
+                '{$booking->status}'. Only pending status bookings can be approved."
             );
         }
 
@@ -316,10 +316,12 @@ class BookingController extends Controller
         ]);
 
         BookingCancellation::query()->create([
-            'booking_record_id' => $booking->id,
-            'reason' => $reason
+            'reason' => $reason,
+            'booking_record_id' => $booking->id
         ]);
         
-        return (new BookingCancelResource($booking));
+        return response()->json([
+            'message' => 'Booking cancelled succesfully.'
+        ], 200);
     }
 }

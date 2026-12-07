@@ -140,7 +140,7 @@ Route::middleware('auth:api')->group(function () {
                     Route::get('/detail', 'detail');
                     Route::get('/{id}', 'showRoom');
                     Route::post('/{id}', 'book');
-                    Route::post('/cancel/{id}', 'cancel');
+                    Route::post('/cancel/{id}', 'bookingCancel');
                 });
 
 
