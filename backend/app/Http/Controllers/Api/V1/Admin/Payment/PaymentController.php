@@ -27,6 +27,14 @@ use Illuminate\Validation\ValidationException;
 
 class PaymentController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Retrieve list of payment records
+    Description :   This endpoint allows administrators to retrieve a paginated 
+                    list of payment records with related booking and room information.
+    |--------------------------------------------------------------------------
+    */
     public function showList()
     {
         $paymentRecords = PaymentRecord::query()
@@ -53,6 +61,14 @@ class PaymentController extends Controller
             ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showDetail
+    Summary     :   Retrieve detailed information of payment records
+    Description :   This endpoint allows administrators to retrieve detailed 
+                    information about specific payment records by their IDs.
+    |--------------------------------------------------------------------------
+    */
     public function showDetail(Request $request)
     {
         $ids = $request->input('id');
@@ -85,6 +101,15 @@ class PaymentController extends Controller
             ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   listBookings
+    Summary     :   Retrieve list of bookings for payment
+    Description :   This endpoint allows administrators to retrieve a list of 
+                    bookings that are eligible for payment with their related 
+                    room and bill information.
+    |--------------------------------------------------------------------------
+    */
     public function listBookings()
     {
         $bookings = BookingRecord::query()
@@ -116,6 +141,14 @@ class PaymentController extends Controller
             ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   recordPayment
+    Summary     :   Record a new payment
+    Description :   This endpoint allows administrators to record payments for 
+                    bookings, updating room bills and booking statuses accordingly.
+    |--------------------------------------------------------------------------
+    */
     public function recordPayment(RecordPaymentRequest $request)
     {
         $payload = $request->validated();
@@ -229,6 +262,15 @@ class PaymentController extends Controller
         ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   export
+    Summary     :   Export payment records to CSV
+    Description :   This endpoint allows administrators to export payment records 
+                    to a CSV file with filtering capabilities by date range, status,
+                    and room ID.
+    |--------------------------------------------------------------------------
+    */
     public function export(PaymentExportRequest $request)
     {
         $payload  = $request->validated();
