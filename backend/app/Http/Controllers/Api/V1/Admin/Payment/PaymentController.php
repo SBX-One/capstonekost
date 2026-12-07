@@ -231,14 +231,25 @@ class PaymentController extends Controller
 
     public function export(PaymentExportRequest $request)
     {
-        $payload = $request->validated();
+        $payload  = $request->validated();
 
         $payments = RoomBill::query()
-            ->select('id', 'booking_record_id', 'payment_plan', 'amount_left', 'current_month_bill', 'status', 'created_at')
+            ->select(
+                'id', 'booking_record_id', 'payment_plan', 
+                'amount_left', 'current_month_bill', 'status', 
+                'created_at'
+            )
             ->with([
-                'bookingRecord' => fn ($q) => $q->select('id', 'room_id', 'total'),
-                'bookingRecord.room' => fn ($q) => $q->select('id', 'name'),
-                'latestPaymentRecord' => fn ($q) => $q->select('id', 'room_bill_id', 'amount', 'payment_date')
+                'bookingRecord'       => fn ($q) => $q->select(
+                    'id', 'room_id', 'total'
+                ),
+                'bookingRecord.room'  => fn ($q) => $q->select(
+                    'id', 'name'
+                ),
+                'latestPaymentRecord' => fn ($q) => $q->select(
+                    'id', 'room_bill_id', 'amount', 
+                    'payment_date'
+                )
             ])
             ->withSum('paymentRecord as total_paid', 'amount')
             ->whereDate('created_at', '>=', $payload['start_date'])
