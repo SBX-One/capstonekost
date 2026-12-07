@@ -18,14 +18,13 @@ class FacilityController extends Controller
     {
         $payload = $request->validated();
 
-
         $facility = DB::transaction(function () use ($payload) {
-            $facility = Facility::query()
-                ->create([
-                    'name' => $payload['name'],
-                    'information' => $payload['information'],
-                    'icon_name' => $payload['icon_name']
-                ]);
+            $facility = Facility::query()->create([
+                'name'        => $payload['name'],
+                'icon_name'   => $payload['icon_name'],
+                'information' => $payload['information']
+
+            ]);
 
             return $facility;
         });
