@@ -218,9 +218,13 @@ class BookingController extends Controller
         $ids = $request->validated('id');
 
         $bookings = BookingRecord::query()
-            ->select('id', 'room_id', 'status', 'total')
+            ->select(
+                'id', 'room_id', 'status', 'total'
+            )
             ->with([
-                'room' => fn ($q) => $q->select('id', 'price')
+                'room' => fn ($q) => $q->select(
+                    'id', 'price'
+                )
             ])
             ->whereIn('id', $ids)
             ->get();
@@ -232,7 +236,8 @@ class BookingController extends Controller
                 );
             } elseif ($booking->status !== 'pending') {
                 throw new \Exception(
-                    "Booking ID {$booking->ids} cannot be approved because its status is '{$booking->status}'. Only pending status bookings can be approved."
+                    "Booking ID {$booking->ids} cannot be approved because its status is 
+                    '{$booking->status}'. Only pending status bookings can be approved."
                 );
             }
         }
@@ -244,18 +249,16 @@ class BookingController extends Controller
                 ]);
 
                 RoomBill::create([
-                    'booking_record_id' => $booking->id,
-                    'amount_left' => $booking->total,
-                    'current_month_bill' => $booking->room->price,
-                    'status' => 'unpaid',
+                    'status'        => 'unpaid',
+                    'amount_left'   => $booking->total,
                     'next_due_date' => now()->addDay(),
+                    'booking_record_id'  => $booking->id,
+                    'current_month_bill' => $booking->room->price,
                 ]);
             }
         });
 
-        return (new BookingApproveResource($bookings))
-                ->response()
-                ->setStatusCode(200);
+        return (new BookingApproveResource($bookings))->response()->setStatusCode(200);
     }
 
     /*

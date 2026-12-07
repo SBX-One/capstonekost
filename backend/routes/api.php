@@ -90,8 +90,8 @@ Route::middleware('auth:api')->group(function () {
             // Bookings
             Route::prefix('bookings')->controller(AdminBookingController::class)
                 ->group(function () {
-                    Route::get('/', 'index');
-                    Route::get('/detail', 'show');
+                    Route::get('/', 'showList');
+                    Route::get('/detail', 'showDetail');
                     Route::get('/export', 'export');
                 });
 
