@@ -35,31 +35,79 @@ use App\Http\Requests\Api\V1\Tenant\Booking\BookingIndexRequest;
 
 class BookingController extends Controller
 {
-    public function index(BookingIndexRequest $request) 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Get a paginated list of bookings with filtering and search capabilities
+    Description :   This endpoint returns a paginated list of bookings for the authenticated user
+                    with optional filtering by search term. It includes room details, booking contact,
+                    and recent booking information.
+    |--------------------------------------------------------------------------
+    */
+    public function showList(BookingIndexRequest $request) 
     {
         $userId = Auth::id();
-
         $search = $request->validated('search');
 
+        $room         = fn ($q) => $q->select(
+            'id', 'room_type_id', 'name', 'floor', 
+            'price', 'status', 'overview', 'description', 
+            'rules'
+        );
+
+        $contact      = fn ($q) => $q->select(
+            'id', 'booking_record_id', 'name', 
+            'phone_number', 'email'
+        );
+
+        $user         = fn ($q) => $q->select(
+            'id', 'name', 'email'
+        );
+
+        $roomType     = fn ($q) => $q->select(
+            'id', 'name'
+        );
+
+        $facilities   = fn ($q) => $q->select(
+            'facilities.id', 'facilities.name', 
+            'facilities.icon_name'
+        );
+
+        $utilities    = fn ($q) => $q->select(
+            'utilities.id', 'utilities.name', 
+            'utilities.icon_name'
+        );
+
+        $imagePaths   = fn ($q) => $q->select(
+            'id', 'room_id', 'image_path', 
+            'sort_order'
+        );
+
         $bookings = BookingRecord::query()
+            ->select([
+                'id', 'room_id', 'user_id', 'move_in', 
+                'move_out', 'rental_duration', 'status', 
+                'total', 'created_at'
+            ])
+            ->with([
+                'room'    => $room,
+                'contact' => $contact,
+                'user'    => $user,
+                'room.roomType'   => $roomType,
+                'room.facilities' => $facilities,
+                'room.utilities'  => $utilities,
+                'room.imagePaths' => $imagePaths,
+
+            ])
             ->where('user_id', $userId)
-            ->when(request()->filled('search'), function ($q) use ($search) {
-                $q->where(function ($q) use ($search) {
-                    $q->whereHas('room', function ($q) use ($search) {
-                        $q->where('name', 'like', "%{$search}%");
+            ->when(request()->filled('search'), function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    $query->whereHas('room', function ($query) use ($search) {
+                        $query->where('name', 'like', "%{$search}%");
                     });
                 });
             })
-            ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total', 'created_at')
-            ->with([
-                'room' => fn ($q) => $q->select('id', 'room_type_id', 'name', 'floor', 'price', 'status', 'overview', 'description', 'rules'),
-                'room.roomType' => fn ($q) => $q->select('id', 'name'),
-                'room.facilities' => fn ($q) => $q->select('facilities.id', 'facilities.name', 'facilities.icon_name'),
-                'room.utilities' => fn ($q) => $q->select('utilities.id', 'utilities.name', 'utilities.icon_name'),
-                'room.imagePaths' => fn ($q) => $q->select('id', 'room_id', 'image_path', 'sort_order'),
-                'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'phone_number', 'email'),
-                'user' => fn ($q) => $q->select('id', 'name', 'email'),
-            ])
+
             ->orderByDesc('created_at')
             ->paginate(3)
             ->withQueryString();
@@ -70,15 +118,19 @@ class BookingController extends Controller
             $recentBooking = BookingRecord::query()
                 ->where('user_id', $userId)
                 ->latest('created_at')
-                ->select('id', 'room_id', 'user_id', 'move_in', 'move_out', 'rental_duration', 'status', 'total', 'created_at')
+                ->select([
+                    'id', 'room_id', 'user_id', 'move_in', 
+                    'move_out', 'rental_duration', 'status', 
+                    'total', 'created_at'
+                ])
                 ->with([
-                    'room' => fn ($q) => $q->select('id', 'room_type_id', 'name', 'floor', 'price', 'status', 'overview', 'description', 'rules'),
-                    'room.roomType' => fn ($q) => $q->select('id', 'name'),
-                    'room.facilities' => fn ($q) => $q->select('facilities.id', 'facilities.name', 'facilities.icon_name'),
-                    'room.utilities' => fn ($q) => $q->select('utilities.id', 'utilities.name', 'utilities.icon_name'),
-                    'room.imagePaths' => fn ($q) => $q->select('id', 'room_id', 'image_path', 'sort_order'),
-                    'contact' => fn ($q) => $q->select('id', 'booking_record_id', 'name', 'phone_number', 'email'),
-                    'user' => fn ($q) => $q->select('id', 'name', 'email'),
+                    'room'    => $room,
+                    'user'    => $user,
+                    'contact' => $contact,
+                    'room.roomType'   => $roomType,
+                    'room.facilities' => $facilities,
+                    'room.utilities'  => $utilities,
+                    'room.imagePaths' => $imagePaths,
                 ])
                 ->first();
         }
