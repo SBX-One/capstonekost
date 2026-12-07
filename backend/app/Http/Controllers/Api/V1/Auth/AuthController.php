@@ -28,10 +28,10 @@ class AuthController extends Controller
 {
     public function register(AuthRegisterRequest $request)
     {
-        $user            = $request->validated();
+        $payload            = $request->validated();
         $phoneNumberUtil = PhoneNumberUtil::getInstance();     
-           
-        $number          = $phoneNumberUtil->parse($user['phone'], 'ID');
+
+        $number          = $phoneNumberUtil->parse($payload['phone'], 'ID');
 
         if (!$phoneNumberUtil->isValidNumber($number)) {
             throw new \InvalidArgumentException('Invalid phone number format.');
@@ -47,11 +47,11 @@ class AuthController extends Controller
             ], 422);
         } 
 
-        $user['phone']    = $phone;
-        $user['password'] = Hash::make($user['password']);
-        $user['role']     = 'tenant'; 
+        $payload['phone']    = $phone;
+        $payload['password'] = Hash::make($payload['password']);
+        $payload['role']     = 'tenant'; 
 
-        $user  = User::query()->create($user)->refresh();
+        $user  = User::query()->create($payload)->refresh();
         $token = Auth::tokenById($user->id);
 
         return (new AuthRegisterResource([
@@ -73,14 +73,9 @@ class AuthController extends Controller
         $user = Auth::user();
 
         return (new AuthLoginResource([
-                'token' => $token,
-                'id' => $user->id,
-                'name'=> $user->name,
-                'email'=> $user->email,
-                'role'=> $user->role
-            ]))
-            ->response()
-            ->setStatusCode(200);
+            'token' => $token,
+            'user' => $user
+        ]))->response()->setStatusCode(200);
     }
 
     public function refresh()
