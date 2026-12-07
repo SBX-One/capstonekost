@@ -28,50 +28,36 @@ class AuthController extends Controller
 {
     public function register(AuthRegisterRequest $request)
     {
-        $user = $request->validated();
-
-        $phoneNumberUtil = PhoneNumberUtil::getInstance();        
-
-        $number = $phoneNumberUtil->parse($user['phone'], 'ID');
+        $user            = $request->validated();
+        $phoneNumberUtil = PhoneNumberUtil::getInstance();     
+           
+        $number          = $phoneNumberUtil->parse($user['phone'], 'ID');
 
         if (!$phoneNumberUtil->isValidNumber($number)) {
             throw new \InvalidArgumentException('Invalid phone number format.');
         }
 
-        $phone = $phoneNumberUtil->format(
-            $number,
-            PhoneNumberFormat::E164
-        );
+        $phone = $phoneNumberUtil->format($number,PhoneNumberFormat::E164);
 
-        $existing_number = User::query()
-                               ->where('phone', $phone)
-                               ->first();
+        $existingNumber = User::query()->where('phone', $phone)->first();
 
-        if ($existing_number) {
+        if ($existingNumber) {
             return response()->json([
                 'message' => 'Phone number has already been taken.'
             ], 422);
         } 
 
-        $user['phone'] = $phone;
-
+        $user['phone']    = $phone;
         $user['password'] = Hash::make($user['password']);
+        $user['role']     = 'tenant'; 
 
-        $user['role'] = 'tenant'; 
-
-        $user = User::query()->create($user)->refresh();
-
+        $user  = User::query()->create($user)->refresh();
         $token = Auth::tokenById($user->id);
 
         return (new AuthRegisterResource([
-                'token' => $token,
-                'id' => $user->id,
-                'name'=> $user->name,
-                'email'=> $user->email,
-                'role'=> $user->role
-            ]))
-            ->response()
-            ->setStatusCode(201);
+            'token' => $token,
+            'user'  => $user
+        ]))->response()->setStatusCode(201);
     }
 
     public function login(AuthLoginRequest $request)
