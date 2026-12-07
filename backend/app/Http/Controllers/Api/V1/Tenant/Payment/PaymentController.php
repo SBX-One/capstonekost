@@ -22,6 +22,14 @@ use App\Http\Resources\Api\V1\Tenant\Payment\PaymentCurrentResource;
 
 class PaymentController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Get a paginated list of room bills with filtering capabilities
+    Description :   This endpoint returns a paginated list of room bills for the authenticated
+                    user with optional filtering by bill status.
+    |--------------------------------------------------------------------------
+    */
     public function showList(PaymentShowListRequest $request)
     {
         $userId  = Auth::id();
@@ -62,6 +70,14 @@ class PaymentController extends Controller
         return PaymentShowListResource::collection($roomBills);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showCurrentPayment
+    Summary     :   Get detailed information about a specific room bill
+    Description :   This endpoint returns detailed information about a specific room bill
+                    including payment plan, status, and due date.
+    |--------------------------------------------------------------------------
+    */
     public function showCurrentPayment(string $id)
     {
         $userId = Auth::id();
@@ -87,6 +103,14 @@ class PaymentController extends Controller
         return (new PaymentCurrentResource($detail));
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   confirmPlan
+    Summary     :   Confirm or update payment plan for a room bill
+    Description :   This endpoint allows authenticated users to confirm or update
+                    the payment plan for a specific room bill.
+    |--------------------------------------------------------------------------
+    */
     public function confirmPlan(PaymentConfirmPlanRequest $request)
     {
          $userId   = Auth::id();
@@ -116,6 +140,14 @@ class PaymentController extends Controller
         ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showDetail
+    Summary     :   Get detailed payment information for specific booking(s)
+    Description :   This endpoint returns detailed payment information for specific
+                    booking(s) including room details, payment status, and billing history.
+    |--------------------------------------------------------------------------
+    */
     public function showDetail(PaymentShowDetailRequest $request)
     {
         $ids    = $request->validated('id');
