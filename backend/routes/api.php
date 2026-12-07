@@ -77,7 +77,7 @@ Route::middleware('auth:api')->group(function () {
                     Route::get('/{id}', 'showRoom');
                     Route::get('/detail/{id}', 'detail');
                     Route::patch('/update/{id}', 'updateRoom');
-                    Route::delete('/delete', 'delete');
+                    Route::delete('/delete', 'deleteRoom');
                 });
 
             // Room Facilities

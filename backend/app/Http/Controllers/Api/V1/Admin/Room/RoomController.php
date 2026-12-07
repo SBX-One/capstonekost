@@ -243,20 +243,19 @@ class RoomController extends Controller
         ], 200);
     }
 
-    public function delete(RoomDeleteRequest $request)
+    public function deleteRoom(RoomDeleteRequest $request)
     {
-        $ids = $request->validated('id');
+        $ids = $request->validated('ids');
 
-        foreach ($ids as $id) {
-            $room = Room::findOrFail($id);
-            $room->delete();
-        }
+        DB::transaction(function () use ($ids) {
+            Room::query()
+                ->whereIn('id', $ids)
+                ->delete();
+        });
 
-        return (new RoomDeleteResource([
-                'toReturn' => null
-            ]))
-            ->response()
-            ->setStatusCode(200);
+        return response()->json([
+            'message' => 'Rooms deleted successfully.',
+        ], 200);
     }
 
     public function detail (Request $request, string $id)
