@@ -18,6 +18,16 @@ use App\Models\RoomBill;
 
 class RoomsMetaController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   meta
+    Summary     :   Get metadata for rooms including types, facilities, and utilities
+    Description :   This endpoint returns comprehensive metadata needed for room-related
+                    operations. It provides lists of room types, facilities, utilities,
+                    and all available rooms to support features like room creation forms,
+                    filters, and selection interfaces in the admin panel.
+    |--------------------------------------------------------------------------
+    */
     public function meta() 
     {
         $rooms  = Room::query()
