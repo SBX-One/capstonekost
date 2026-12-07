@@ -31,7 +31,9 @@ class IssueController extends Controller
         $rooms = BookingRecord::query()
             ->select('id', 'user_id', 'room_id', 'status')
             ->with([
-                'room' => fn ($q) => $q->select('id', 'name')
+                'room' => fn ($q) => $q->select(
+                    'id', 'name'
+                )
             ])
             ->where('user_id', $userId)
             ->where('status', 'active')
@@ -52,12 +54,12 @@ class IssueController extends Controller
 
         foreach ($additionalPlaces as $name) {
             $rooms[] = (object) [
-                'id' => null,
-                'user_id' => $userId,
-                'room_id' => null,
-                'status' => 'active',
-                'room' => (object) [
-                    'id' => null,
+                'id'       => null,
+                'user_id'  => $userId,
+                'room_id'  => null,
+                'status'   => 'active',
+                'room'     => (object) [
+                    'id'   => null,
                     'name' => $name,
                 ],
             ];
