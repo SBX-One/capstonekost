@@ -28,6 +28,14 @@ use App\Exceptions\Api\V1\Admin\Issue\IssueResolveFailException;
 
 class IssueController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showList
+    Summary     :   Retrieve list of issues
+    Description :   This endpoint allows administrators to retrieve a paginated list 
+                    of issues with filtering capabilities by status.
+    |--------------------------------------------------------------------------
+    */
     public function showList(IssueShowListRequest $request)
     {
         $payload = $request->validated();
@@ -54,6 +62,14 @@ class IssueController extends Controller
         return IssueShowListResource::collection($issues);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   showDetail
+    Summary     :   Retrieve detailed information of issues
+    Description :   This endpoint allows administrators to retrieve detailed 
+                    information about specific issues by their IDs.
+    |--------------------------------------------------------------------------
+    */
     public function showDetail(IssueShowDetailRequest $request) 
     {
         $payload = $request->validated();
@@ -92,6 +108,15 @@ class IssueController extends Controller
         return IssueShowDetailResource::collection($issues);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   issueHandle
+    Summary     :   Handle an issue
+    Description :   This endpoint allows administrators to handle issues by 
+                    creating a response with optional images and updating the 
+                    issue status to 'progress'.
+    |--------------------------------------------------------------------------
+    */
     public function issueHandle(IssueHandleRequest $request)  
     {
         $payload = $request->validated();
@@ -142,6 +167,15 @@ class IssueController extends Controller
         ]);
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    Name        :   issueResolve
+    Summary     :   Resolve an issue
+    Description :   This endpoint allows administrators to resolve issues by 
+                    updating the response with final information, removing 
+                    specified images, and marking the issue as 'resolved'.
+    |--------------------------------------------------------------------------
+    */
     public function issueResolve(IssueResolveRequest $request) 
     {
         $payload = $request->validated();
