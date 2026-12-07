@@ -121,17 +121,14 @@ class PaymentController extends Controller
         $payload = $request->validated();
 
         $payment = DB::transaction(function () use ($payload) {
-
             $booking = BookingRecord::query()
-                ->select('id', 'status', 'total')
+                ->select(
+                    'id', 'status', 'total'
+                )
                 ->with([
                     'roomBill' => fn ($q) => $q->select(
-                        'id',
-                        'booking_record_id',
-                        'amount_left',
-                        'payment_plan',
-                        'current_month_bill',
-                        'next_due_date'
+                        'id', 'booking_record_id', 'amount_left',
+                        'payment_plan', 'current_month_bill', 'next_due_date'
                     )
                 ])
                 ->findOrFail($payload['bookings_id']);
@@ -165,8 +162,7 @@ class PaymentController extends Controller
                 ]);
             }
 
-            if (
-                $roomBill->payment_plan === 'full' &&
+            if ($roomBill->payment_plan === 'full' &&
                 $payload['amount'] != $roomBill->amount_left
             ) {
                 throw ValidationException::withMessages([
@@ -179,7 +175,6 @@ class PaymentController extends Controller
             $newAmountLeft = $roomBill->amount_left - $payload['amount'];
 
             if ($booking->status === 'overdue') {
-
                 if ($payload['amount'] < $roomBill->current_month_bill) {
                     throw ValidationException::withMessages([
                         'amount' => [
@@ -189,32 +184,31 @@ class PaymentController extends Controller
                 }
 
                 $roomBill->update([
+                    'status'      => $newAmountLeft == 0 ? 'paid' : 'partial',
                     'amount_left' => $newAmountLeft,
                     'current_month_bill' => 0,
-                    'status' => $newAmountLeft == 0 ? 'paid' : 'partial',
                 ]);
 
             } else {
-
                 $newMonthlyBill = max(
                     0,
                     $roomBill->current_month_bill - $payload['amount']
                 );
 
                 $roomBill->update([
+                    'status'      => $newAmountLeft == 0 ? 'paid' : 'partial',
                     'amount_left' => $newAmountLeft,
                     'current_month_bill' => $newMonthlyBill,
-                    'status' => $newAmountLeft == 0 ? 'paid' : 'partial',
                 ]);
             }
 
             $payment = PaymentRecord::query()
                 ->create([
-                    'booking_record_id' => $booking->id,
-                    'room_bill_id' => $roomBill->id,
                     'amount' => $payload['amount'],
                     'method' => $payload['method'],
+                    'room_bill_id' => $roomBill->id,
                     'payment_date' => $payload['payment_date'],
+                    'booking_record_id' => $booking->id,
                 ]);
 
             if ($booking->status === 'overdue') {
