@@ -145,13 +145,12 @@ class IssueController extends Controller
     public function issueResolve(IssueResolveRequest $request) 
     {
         $payload = $request->validated();
-        $images = $request->file('images', []);
+        $images  = $request->file('images', []);
 
         $uploadedImages = [];
         $imagesToDelete = [];
 
-        $issue = Issue::query()
-            ->findOrFail($payload['issue_id']);
+        $issue = Issue::query()->findOrFail($payload['issue_id']);
 
         if ($issue->status != 'progress') {
             throw ValidationException::withMessages([
@@ -185,8 +184,7 @@ class IssueController extends Controller
                 &$imagesToDelete, 
                 &$uploadedImages
             ) {
-                $response = IssueResponse::query()
-                    ->findOrFail($payload['response_id']);
+                $response = IssueResponse::query()->findOrFail($payload['response_id']);
                     
                 $response->update([
                     'response' => $payload['description']
@@ -217,12 +215,12 @@ class IssueController extends Controller
                         ]);
                     }
 
-                    $image_path = $image->store('responses', 'public');
+                    $imagePath = $image->store('responses', 'public');
 
-                    $uploadedImages[] = $image_path;
+                    $uploadedImages[] = $imagePath;
 
                     $response->imagePaths()->create([
-                        'image_path' => $image_path,
+                        'image_path' => $imagePath,
                         'sort_order' => $sortOrder,
                     ]);
 
