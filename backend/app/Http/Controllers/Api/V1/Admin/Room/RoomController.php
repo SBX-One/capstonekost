@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Admin\Room;
 
+// Laravel Imports
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
