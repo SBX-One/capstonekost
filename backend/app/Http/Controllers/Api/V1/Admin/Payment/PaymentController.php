@@ -222,6 +222,25 @@ class PaymentController extends Controller
                     'current_month_bill' => 0,
                 ]);
 
+            } else if ($booking->status === 'approved') {
+                if ($payload['amount'] < $roomBill->current_month_bill) {
+                    throw ValidationException::withMessages([
+                        'amount' => [
+                            'Initial payment must cover the initial bill amount.',
+                        ],
+                    ]);
+                }
+
+                $roomBill->update([
+                    'status'             => $newAmountLeft == 0 ? 'paid' : 'partial',
+                    'amount_left'        => $newAmountLeft,
+                    'next_due_date'      => Carbon::parse($booking->move_in)->addMonth(),
+                    'current_month_bill' => 0,
+                ]);
+
+                $booking->update([
+                    'status' => 'active',
+                ]);
             } else {
                 $newMonthlyBill = max(
                     0,
@@ -243,16 +262,6 @@ class PaymentController extends Controller
                     'payment_date' => $payload['payment_date'],
                     'booking_record_id' => $booking->id,
                 ]);
-
-            if ($booking->status === 'overdue') {
-                $booking->update([
-                    'status' => 'active',
-                ]);
-            } elseif ($newAmountLeft == 0) {
-                $booking->update([
-                    'status' => 'completed',
-                ]);
-            }
 
             return $payment;
         });
