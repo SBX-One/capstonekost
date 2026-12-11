@@ -2,8 +2,9 @@
 > This is a simple documentation written by hand by Albin von Ivandito-Versternberg on how to install and deploy the backend side of the Kosanmu Capstone Project
 ## Table of Contents 
 - [Features](#features)
-- [Installation Guide](#installation-guide)
 - [Changes](#changes)
+- [Installation Guide](#installation-guide)
+- [Deployment Guide](#deployment-guide)
 ## Changes
 - **v1.0** Initial writing of this README.md project installation and deployment guide.
 ## Features
@@ -47,3 +48,59 @@ Please run these commands **(INSIDE THE `/backend` FOLDER)** :
 composer run setup
 ```
 This command alone will install all of the dependencies, libraries, and a single `.env` file in which you can edit later on.
+### 3. Configure `.env` File
+Modify these variables inside the `.env` file. **MAKE SURE ITS ALL ACCORDING TO YOUR MYSQL SETTINGS**
+```bash
+DB_CONNECTION=mysql
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+```
+**IF** you don't have this variable yet inside the `.env` file (This should already be included inside so please check it): 
+```bash
+JWT_SECRET=thisisjwtsecretkeyhahaha
+JWT_ALGO=HS256
+```
+You **MUST** run this command first:
+```bash
+php artisan jwt:secret
+```
+### 4. Run the Server 
+Run this command to run the Laravel Backend Server: 
+```bash
+php artisan serve
+```
+**MAKE SURE YOUR MYSQL SERVER IS ALSO RUNNING**
+## Deployment Guide
+The deployment process is very much still simple, you just need to modify a few variables inside some files like the `.env` file. 
+### 1. Modify `.env` File
+Modify these variables inside the `.env` file to set them up for deployment ready state: 
+```bash
+APP_DEBUG=false #TO PREVENT BACKEND SECRETS LEAKING
+APP_URL=(YOUR APP URL HERE)
+```
+### 2. Modify `config/cors.php` File
+Please modify these variables according to your deployment CORS safety standard: 
+```php
+'paths' => ['*'],
+
+'allowed_methods' => ['*'],
+
+'allowed_origins' => ['*'],
+
+'allowed_origins_patterns' => [],
+
+'allowed_headers' => ['*'],
+
+'exposed_headers' => [],
+
+'max_age' => 0,
+
+'supports_credentials' => false,
+```
+### 3. Import the Data
+I've provided a sample database `.sql` file, please import it to the database you've created for the backend. The file name is : 
+
+`kosanmu-fix-db.sql`
