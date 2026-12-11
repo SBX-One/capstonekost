@@ -3,6 +3,9 @@
 ## Table of Contents 
 - [Features](#features)
 - [Installation Guide](#installation-guide)
+- [Changes](#changes)
+## Changes
+- **v1.0** Initial writing of this README.md project installation and deployment guide.
 ## Features
 - **Auth:** 
 Kosanmu Backend has user authentication and role based user authorization for security purposes. It has 2 main user roles: `Admin` and `Tenant`. 
