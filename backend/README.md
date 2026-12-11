@@ -1,58 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+# Kosanmu Backend 
+> This is a simple documentation written by hand by Albin von Ivandito-Versternberg on how to install and deploy the backend side of the Kosanmu Capstone Project
+## Table of Contents 
+- [Features](#features)
+- [Changes](#changes)
+- [Installation Guide](#installation-guide)
+- [Deployment Guide](#deployment-guide)
+## Changes
+- **v1.0** Initial writing of this README.md project installation and deployment guide.
+## Features
+- **Auth:** 
+Kosanmu Backend has user authentication and role based user authorization for security purposes. It has 2 main user roles: `Admin` and `Tenant`. 
+- **Public:** 
+Kosanmu Backend has a couple public endpoints that can be accessed by anyone. These endpoints are used for the frontend to retrieve data from the backend. Such public data that are to be delivered to the frontend side are of the list of rooms, metadata for data filtering purposes.
+- **Admin:** 
+Kosanmu backend has an Admin based authorised endpoints. These endpoints offer features such as: 
+    1. Room Management
+    2. Payment Management and Recording
+    3. Issue Management and Handling
+    4. Booking Management 
+    5. Data Export
+    6. Dashboard for Summarised Data
+- **Tenant:**
+Kosanmu backend has a Tenant based authorised endpoints. These endpoints offer features such as: 
+    1. Room Browsing 
+    2. Room Booking
+    3. Room Complain Issue
+    4. Room Billing and Payment Plan Selection
+    5. Dashboard for Summarised Data
+## Installation Guide 
+### Requirements
+| Name  | Version | Notes |
+| :-----: | ----- | :---- | 
+| PHP   | v8.5.10  | Installed together with Laragon (v8.6.1) |
+| MySQL | v8.4.3   | Installed together with Laragon (v8.6.1) |
+| NodeJS | v22.21.1 |
+| npm | v11.7.0 |
+### 1. Clone the Repository
+Please run these commands
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/SBX-One/capstonekost.git
+cd capstonekost/backend
 ```
+The backend files of course lives in the `/backend` folder so please do run the command `cd capstonekost/backend`.
+### 2. Run Set-Up Scripts
+Please run these commands **(INSIDE THE `/backend` FOLDER)** : 
+```bash
+composer run setup
+```
+This command alone will install all of the dependencies, libraries, and a single `.env` file in which you can edit later on.
+### 3. Configure `.env` File
+Modify these variables inside the `.env` file. **MAKE SURE ITS ALL ACCORDING TO YOUR MYSQL SETTINGS**
+```bash
+DB_CONNECTION=mysql
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+```
+**IF** you don't have this variable yet inside the `.env` file (This should already be included inside so please check it): 
+```bash
+JWT_SECRET=thisisjwtsecretkeyhahaha
+JWT_ALGO=HS256
+```
+You **MUST** run this command first:
+```bash
+php artisan jwt:secret
+```
+### 4. Run the Server 
+Run this command to run the Laravel Backend Server: 
+```bash
+php artisan serve
+```
+**MAKE SURE YOUR MYSQL SERVER IS ALSO RUNNING**
+## Deployment Guide
+The deployment process is very much still simple, you just need to modify a few variables inside some files like the `.env` file. 
+### 1. Modify `.env` File
+Modify these variables inside the `.env` file to set them up for deployment ready state: 
+```bash
+APP_DEBUG=false #TO PREVENT BACKEND SECRETS LEAKING
+APP_URL=(YOUR APP URL HERE)
+```
+### 2. Modify `config/cors.php` File
+Please modify these variables according to your deployment CORS safety standard: 
+```php
+'paths' => ['*'],
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+'allowed_methods' => ['*'],
 
-## Contributing
+'allowed_origins' => ['*'],
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+'allowed_origins_patterns' => [],
 
-## Code of Conduct
+'allowed_headers' => ['*'],
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+'exposed_headers' => [],
 
-## Security Vulnerabilities
+'max_age' => 0,
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+'supports_credentials' => false,
+```
+### 3. Import the Data
+I've provided a sample database `.sql` file, please import it to the database you've created for the backend. The file name is : 
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+`kosanmu-fix-db.sql`
